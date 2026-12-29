@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "rootDir": ".",
+    "baseUrl": ".",
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "paths": {
+      "@product/portal-sdk": ["packages/portal-sdk/src/lib/index.ts"],
+      "@product/configurations-shared": ["packages/configurations/shared/src/index.ts"],
+      "@product/configurations-agent": ["packages/configurations/agent/src/index.ts"],
+      "@product/configurations-customer": ["packages/configurations/customer/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}

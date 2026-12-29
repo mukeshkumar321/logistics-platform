@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "allowJs": true, "noEmit": true, "incremental": true, "types": ["jest", "node"] },
+  "include": ["**/*.ts", "**/*.tsx", "**/*.js", "next-env.d.ts"],
+  "exclude": ["node_modules", "jest.config.ts"]
+}

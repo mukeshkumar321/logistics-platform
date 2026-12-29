@@ -1,0 +1,10 @@
+{
+  "name": "configurations-agent",
+  "sourceRoot": "packages/configurations/agent/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "test": { "executor": "@nx/jest:jest", "options": { "jestConfig": "packages/configurations/agent/jest.config.ts" } },
+    "lint": { "executor": "@nx/eslint:lint" }
+  }
+}

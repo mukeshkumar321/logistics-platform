@@ -1,0 +1,10 @@
+{
+  "name": "configurations-customer",
+  "sourceRoot": "packages/configurations/customer/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "test": { "executor": "@nx/jest:jest", "options": { "jestConfig": "packages/configurations/customer/jest.config.ts" } },
+    "lint": { "executor": "@nx/eslint:lint" }
+  }
+}

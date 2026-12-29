@@ -1,0 +1,10 @@
+{
+  "name": "portal-sdk",
+  "sourceRoot": "packages/portal-sdk/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "test": { "executor": "@nx/jest:jest", "options": { "jestConfig": "packages/portal-sdk/jest.config.ts" } },
+    "lint": { "executor": "@nx/eslint:lint" }
+  }
+}
