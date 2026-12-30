@@ -1,0 +1,10 @@
+{
+  "name": "http",
+  "sourceRoot": "packages/http/src",
+  "projectType": "library",
+  "tags": ["type:shared", "scope:shared"],
+  "targets": {
+    "test": { "executor": "@nx/jest:jest", "options": { "jestConfig": "packages/http/jest.config.ts" } },
+    "lint": { "executor": "@nx/eslint:lint" }
+  }
+}

@@ -12,6 +12,14 @@ export const routes: SegmentsType = {
     props: { configuration: 'Core.CoreLayout.Configuration' },
     name: 'root',
     id: 'root',
-    children: [],
+    children: ['CustomerTracking.Tracking.Route'],
+  },
+  'CustomerTracking.Tracking.Route': {
+    path: '/tracking',
+    type: 'RowLayout',
+    isActive: true,
+    props: { configuration: 'CustomerTracking.TrackingLayout.Configuration' },
+    name: 'Tracking',
+    id: 'CustomerTracking.Tracking.Route',
   },
 };

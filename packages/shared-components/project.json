@@ -1,0 +1,17 @@
+{
+  "name": "shared-components",
+  "sourceRoot": "packages/shared-components/src",
+  "projectType": "library",
+  "tags": [
+    "type:shared",
+    "scope:shared"
+  ],
+  "targets": {
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "packages/shared-components/jest.config.ts"
+      }
+    }
+  }
+}

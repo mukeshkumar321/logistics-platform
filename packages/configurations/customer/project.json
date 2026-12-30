@@ -2,9 +2,19 @@
   "name": "configurations-customer",
   "sourceRoot": "packages/configurations/customer/src",
   "projectType": "library",
-  "tags": [],
+  "tags": [
+    "type:config",
+    "scope:customer"
+  ],
   "targets": {
-    "test": { "executor": "@nx/jest:jest", "options": { "jestConfig": "packages/configurations/customer/jest.config.ts" } },
-    "lint": { "executor": "@nx/eslint:lint" }
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "packages/configurations/customer/jest.config.ts"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
   }
 }

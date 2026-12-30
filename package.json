@@ -3,33 +3,52 @@
   "version": "0.0.1",
   "private": true,
   "license": "UNLICENSED",
-  "workspaces": ["apps/*", "packages/*", "packages/configurations/*", "packages/modules/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "packages/configurations/*",
+    "packages/modules/*"
+  ],
   "scripts": {
-    "agent-portal:serve": "nx serve agent-portal",
-    "agent-portal:build": "nx run agent-portal:build",
-    "agent-portal:test": "nx run agent-portal:test",
+    "operations-portal:serve": "nx serve operations-portal",
+    "operations-portal:build": "nx run operations-portal:build",
+    "operations-portal:test": "nx run operations-portal:test",
     "customer-portal:serve": "nx serve customer-portal",
     "customer-portal:build": "nx run customer-portal:build",
     "customer-portal:test": "nx run customer-portal:test",
-    "nx:reset": "nx reset"
+    "nx:reset": "nx reset",
+    "lint": "nx run-many -t lint",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit -p apps/operations-portal/tsconfig.json && tsc --noEmit -p apps/customer-portal/tsconfig.json"
   },
   "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^6",
     "next": "^15.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "styled-components": "^6.1.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@nx/eslint": "latest",
+    "@nx/eslint-plugin": "^24.2.1",
     "@nx/jest": "latest",
     "@nx/next": "latest",
     "@nx/rollup": "latest",
     "@types/node": "^22.0.0",
     "@types/react": "^18.3.0",
+    "eslint": "^10.17.0",
     "jest": "^29.7.0",
     "nx": "latest",
     "prettier": "^3.0.0",
-    "typescript": "~5.6.0"
+    "typescript": "~5.6.0",
+    "typescript-eslint": "^8.79.0"
   },
-  "engines": { "node": ">=24.0.0" }
+  "engines": {
+    "node": ">=24.0.0"
+  }
 }
