@@ -13,10 +13,16 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "paths": {
-      "@product/portal-sdk": ["packages/portal-sdk/src/lib/index.ts"],
-      "@product/configurations-shared": ["packages/configurations/shared/src/index.ts"],
-      "@product/configurations-agent": ["packages/configurations/agent/src/index.ts"],
-      "@product/configurations-customer": ["packages/configurations/customer/src/index.ts"]
+      "@product/shared-components": ["./packages/shared-components/src/index.ts"],
+      "@product/operations-shipments-module": ["./packages/modules/operations-shipments/src/index.ts"],
+      "@product/customer-tracking-module": ["./packages/modules/customer-tracking/src/index.ts"],
+      "@product/logger": ["./packages/logger/src/index.ts"],
+      "@product/http": ["./packages/http/src/index.ts"],
+      "@product/utils": ["./packages/utils/src/index.ts"],
+      "@product/portal-sdk": ["./packages/portal-sdk/src/lib/index.ts"],
+      "@product/configurations-shared": ["./packages/configurations/shared/src/index.ts"],
+      "@product/configurations-operations": ["./packages/configurations/operations/src/index.ts"],
+      "@product/configurations-customer": ["./packages/configurations/customer/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "dist"]

@@ -2,9 +2,19 @@
   "name": "configurations-shared",
   "sourceRoot": "packages/configurations/shared/src",
   "projectType": "library",
-  "tags": [],
+  "tags": [
+    "type:config",
+    "scope:shared"
+  ],
   "targets": {
-    "test": { "executor": "@nx/jest:jest", "options": { "jestConfig": "packages/configurations/shared/jest.config.ts" } },
-    "lint": { "executor": "@nx/eslint:lint" }
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "packages/configurations/shared/jest.config.ts"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
   }
 }

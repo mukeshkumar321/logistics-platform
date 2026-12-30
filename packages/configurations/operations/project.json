@@ -1,0 +1,20 @@
+{
+  "name": "configurations-operations",
+  "sourceRoot": "packages/configurations/operations/src",
+  "projectType": "library",
+  "tags": [
+    "type:config",
+    "scope:operations"
+  ],
+  "targets": {
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "packages/configurations/operations/jest.config.ts"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

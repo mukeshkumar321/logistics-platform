@@ -2,16 +2,30 @@
   "name": "customer-portal",
   "sourceRoot": "apps/customer-portal",
   "projectType": "application",
-  "tags": [],
+  "tags": [
+    "type:app",
+    "scope:customer"
+  ],
   "targets": {
     "build": {
       "executor": "nx:run-commands",
-      "options": { "command": "next build", "cwd": "apps/customer-portal" }
+      "options": {
+        "command": "next build",
+        "cwd": "apps/customer-portal"
+      }
     },
     "serve": {
       "executor": "nx:run-commands",
-      "options": { "command": "next dev -p 4201", "cwd": "apps/customer-portal" }
+      "options": {
+        "command": "next dev -p 4201",
+        "cwd": "apps/customer-portal"
+      }
     },
-    "test": { "executor": "@nx/jest:jest", "options": { "jestConfig": "apps/customer-portal/jest.config.ts" } }
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "apps/customer-portal/jest.config.ts"
+      }
+    }
   }
 }

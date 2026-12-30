@@ -1,6 +1,6 @@
 # Business modules
 
-One package per module: `packages/modules/<module>/` (e.g. `agent-claims`).
+One package per module: `packages/modules/<module>/` (e.g. `operations-shipments`).
 
 ```
 <module>/
@@ -11,5 +11,5 @@ One package per module: `packages/modules/<module>/` (e.g. `agent-claims`).
 └── project.json
 ```
 
-Namespace comes from the module folder name (`agent-claims` → `AgentClaims`), never from the portal.
+Namespace comes from the module folder name (`operations-shipments` → `OperationsShipments`), never from the portal.
 Components are added gradually.

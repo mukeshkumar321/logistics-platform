@@ -12,7 +12,7 @@ export type Segment = {
 /** Flat map of route segments, keyed by route id. `root` is the entry point. */
 export type SegmentsType = Record<string, Segment>;
 
-export type RouteNode = Segment & { children?: RouteNode[] };
+export type RouteNode = Omit<Segment, 'children'> & { children?: RouteNode[] };
 
 export const routerUtils = {
   /** Expands the flat segment map into a tree starting at the given ids. */
