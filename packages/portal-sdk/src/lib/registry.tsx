@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import type { CSSProperties } from 'react';
+import { Stack, Text } from '@product/shared-components';
 import type { AppModuleModel, ComponentExportModel } from './module';
 import type { SegmentsType } from './router';
 
@@ -33,9 +33,8 @@ export const registry = () => {
     const layout = key ? state.layouts[key] : undefined;
     if (!layout || depth > 5) return null;
     const registered = components();
-    const gap: CSSProperties = { display: 'flex', flexDirection: 'column', gap: layout.gap === 'none' ? 0 : 16 };
     return (
-      <div style={gap}>
+      <Stack gap={layout.gap === 'none' ? 0 : 2}>
         {[...(layout.elements ?? [])]
           .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
           .map((el) => {
@@ -46,10 +45,10 @@ export const registry = () => {
             return Component ? (
               <Component key={el.id} />
             ) : (
-              <div key={el.id} style={{ color: '#b00' }}>Unknown component: {el.type}</div>
+              <Text key={el.id} error>Unknown component: {el.type}</Text>
             );
           })}
-      </div>
+      </Stack>
     );
   };
 
@@ -63,17 +62,17 @@ export const registry = () => {
     void pathname;
 
     return (
-      <div style={{ fontFamily: 'system-ui, sans-serif' }}>
+      <Stack>
         {renderLayout(root?.props?.configuration as string | undefined)}
-        <nav style={{ display: 'flex', gap: 16, padding: '12px 24px', borderBottom: '1px solid #ddd' }}>
+        <Stack as="nav" direction="row" gap={2} px={3} py={1.5} divider>
           {routes.map((r) => (
             <a key={r.id} href={prefix + r.path}>{r.name ?? r.id}</a>
           ))}
-        </nav>
-        <main style={{ padding: 24 }}>
-          {match ? renderLayout(match.props?.configuration as string | undefined) : <p>Select a page from the menu.</p>}
-        </main>
-      </div>
+        </Stack>
+        <Stack as="main" px={3} py={3}>
+          {match ? renderLayout(match.props?.configuration as string | undefined) : <Text>Select a page from the menu.</Text>}
+        </Stack>
+      </Stack>
     );
   };
 

@@ -4,4 +4,5 @@ export type TextProps = {
   children: ReactNode;
   variant?: 'body' | 'caption' | 'title';
   muted?: boolean;
+  error?: boolean;
 };
