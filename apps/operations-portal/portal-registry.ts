@@ -1,5 +1,10 @@
 import { registry } from '@product/portal-sdk';
-import { modules, layouts, routes } from '@product/configurations-operations';
+import {
+  bundledConfigurations,
+  modules,
+  layouts,
+  routes,
+} from '@product/configurations-operations';
 
 const portalType = 'operations';
 
@@ -11,5 +16,9 @@ export const portalRegistry = Promise.resolve(
       cacheTimeToLive: Number(process.env.CACHE_TIME) || 120,
     })
     .registerModules(modules)
-    .registerConfiguration({ routes, layouts }),
+    .registerConfiguration({
+      routes,
+      layouts,
+      configurations: bundledConfigurations,
+    }),
 );

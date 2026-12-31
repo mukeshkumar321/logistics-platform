@@ -9,14 +9,14 @@ import { UserMenu } from './user-menu.component';
 
 export const USER_MENU_CONFIGURATION: ConfigurationExportModel = {
   type: 'CONFIGURATION',
-  id: 'OperationsCore.UserMenu.Configuration',
+  id: 'Shared.UserMenu.Configuration',
   displayName: 'User Menu',
   value: userMenuFallbackConfig,
 };
 
 export const USER_MENU_TRANSLATIONS: TranslationExportModel = {
   type: 'TRANSLATION',
-  id: 'OperationsCore.UserMenu.Translations',
+  id: 'Shared.UserMenu.Translations',
   value: {
     fallback: fallbackTranslations,
   },
@@ -24,7 +24,7 @@ export const USER_MENU_TRANSLATIONS: TranslationExportModel = {
 
 export const USER_MENU_COMPONENT: ComponentExportModel = {
   type: 'COMPONENT',
-  id: 'OperationsCore.UserMenu.Component',
+  id: 'Shared.UserMenu.Component',
   component: UserMenu,
   defaults: {
     configuration: USER_MENU_CONFIGURATION,

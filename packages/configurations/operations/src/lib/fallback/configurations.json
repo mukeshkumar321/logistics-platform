@@ -1,0 +1,214 @@
+{
+  "OperationsAdministration.ComingSoon.Configuration": {
+    "icon": {
+      "type": "emoji",
+      "value": "⚙️"
+    }
+  },
+  "OperationsCustomers.ComingSoon.Configuration": {
+    "icon": {
+      "type": "emoji",
+      "value": "👥"
+    }
+  },
+  "OperationsDashboard.ComingSoon.Configuration": {
+    "icon": {
+      "type": "emoji",
+      "value": "📊"
+    }
+  },
+  "OperationsDispatch.ComingSoon.Configuration": {
+    "icon": {
+      "type": "emoji",
+      "value": "🧭"
+    }
+  },
+  "OperationsFleet.ComingSoon.Configuration": {
+    "icon": {
+      "type": "emoji",
+      "value": "🚚"
+    }
+  },
+  "OperationsNotifications.ComingSoon.Configuration": {
+    "icon": {
+      "type": "emoji",
+      "value": "🔔"
+    }
+  },
+  "OperationsReports.ComingSoon.Configuration": {
+    "icon": {
+      "type": "emoji",
+      "value": "📈"
+    }
+  },
+  "OperationsShipments.ComingSoon.Configuration": {
+    "icon": {
+      "type": "emoji",
+      "value": "📦"
+    }
+  },
+  "Shared.Brand.Configuration": {
+    "logoSrc": "/favicon.svg"
+  },
+  "Shared.ProgressBar.Configuration": {
+    "height": 3
+  },
+  "Shared.Sidebar.Configuration": {
+    "collapsible": true,
+    "collapsedByDefault": false,
+    "collapsedOnRoutes": [],
+    "toggleIcons": {
+      "collapse": {
+        "type": "emoji",
+        "value": "«"
+      },
+      "expand": {
+        "type": "emoji",
+        "value": "»"
+      }
+    },
+    "top": [
+      {
+        "id": "Shared.Brand",
+        "type": "Shared.Brand.Component",
+        "position": 0
+      }
+    ],
+    "bottom": [
+      {
+        "id": "Shared.UserMenu",
+        "type": "Shared.UserMenu.Component",
+        "position": 0,
+        "permissions": [
+          "authenticated"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "key": "dashboard",
+        "position": 0,
+        "icon": {
+          "type": "emoji",
+          "value": "📊"
+        },
+        "target": "OperationsDashboard.Dashboard.Route"
+      },
+      {
+        "key": "shipments",
+        "position": 1,
+        "icon": {
+          "type": "emoji",
+          "value": "📦"
+        },
+        "target": "OperationsShipments.Shipments.Route"
+      },
+      {
+        "key": "dispatch",
+        "position": 2,
+        "icon": {
+          "type": "emoji",
+          "value": "🧭"
+        },
+        "target": "OperationsDispatch.Dispatch.Route"
+      },
+      {
+        "key": "fleet",
+        "position": 3,
+        "icon": {
+          "type": "emoji",
+          "value": "🚚"
+        },
+        "target": "OperationsFleet.Fleet.Route"
+      },
+      {
+        "key": "customers",
+        "position": 4,
+        "icon": {
+          "type": "emoji",
+          "value": "👥"
+        },
+        "target": "OperationsCustomers.Customers.Route"
+      },
+      {
+        "key": "reports",
+        "position": 5,
+        "icon": {
+          "type": "emoji",
+          "value": "📈"
+        },
+        "target": "OperationsReports.Reports.Route"
+      },
+      {
+        "key": "notifications",
+        "position": 6,
+        "icon": {
+          "type": "emoji",
+          "value": "🔔"
+        },
+        "target": "OperationsNotifications.Notifications.Route"
+      },
+      {
+        "key": "administration",
+        "position": 7,
+        "icon": {
+          "type": "emoji",
+          "value": "⚙️"
+        },
+        "target": "OperationsAdministration.Administration.Route"
+      }
+    ]
+  },
+  "Shared.UserMenu.Configuration": {
+    "kebabIcon": {
+      "type": "emoji",
+      "value": "⋮"
+    },
+    "items": [
+      {
+        "key": "settings",
+        "position": 0,
+        "icon": {
+          "type": "emoji",
+          "value": "⚙️"
+        },
+        "action": {
+          "type": "navigate",
+          "target": "OperationsAdministration.Administration.Route"
+        }
+      },
+      {
+        "key": "profile",
+        "position": 1,
+        "icon": {
+          "type": "emoji",
+          "value": "👤"
+        },
+        "action": {
+          "type": "event",
+          "name": "profile:open"
+        }
+      },
+      {
+        "key": "faq",
+        "position": 2,
+        "icon": {
+          "type": "emoji",
+          "value": "❓"
+        },
+        "action": {
+          "type": "event",
+          "name": "faq:open"
+        }
+      },
+      {
+        "key": "logout",
+        "position": 3,
+        "emphasis": true,
+        "action": {
+          "type": "logout"
+        }
+      }
+    ]
+  }
+}

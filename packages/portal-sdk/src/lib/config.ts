@@ -1,6 +1,6 @@
 import { logger } from '@product/logger';
 import type { SegmentsType } from './router';
-import type { ConfigOverrides } from './overrides';
+import { deepMerge, type ConfigOverrides } from './overrides';
 
 export type LayoutElement = {
   id: string;
@@ -22,6 +22,16 @@ export type PortalConfig = {
   routes: SegmentsType;
   layouts: Layouts;
 } & ConfigOverrides;
+
+const mergeConfigurations = (
+  bundled: Record<string, unknown> = {},
+  overrides: Record<string, unknown> = {},
+): Record<string, unknown> =>
+  Object.fromEntries(
+    [...new Set([...Object.keys(bundled), ...Object.keys(overrides)])].map(
+      (id) => [id, deepMerge(bundled[id] ?? {}, overrides[id])],
+    ),
+  );
 
 export const loadPortalConfig = async (
   portal: string,
@@ -46,7 +56,10 @@ export const loadPortalConfig = async (
       layouts: { ...fallback.layouts, ...config.layouts },
       locale,
       translations: config.translations ?? fallback.translations ?? {},
-      configurations: config.configurations ?? fallback.configurations ?? {},
+      configurations: mergeConfigurations(
+        fallback.configurations,
+        config.configurations,
+      ),
     };
   } catch (error) {
     logger.warn(

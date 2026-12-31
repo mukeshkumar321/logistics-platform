@@ -1,5 +1,5 @@
 export default {
   displayName: 'shared-module',
-  preset: 'ts-jest',
-  testEnvironment: 'node',
+  preset: '../../../jest.preset.js',
+  setupFilesAfterEnv: ['<rootDir>/../../../jest.setup.ts'],
 };

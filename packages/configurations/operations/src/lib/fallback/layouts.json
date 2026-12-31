@@ -9,9 +9,9 @@
         "position": 0
       },
       {
-        "id": "OperationsCore.Body.Layout",
+        "id": "Shared.Body.Layout",
         "type": "Layout",
-        "configuration": "OperationsCore.BodyLayout.Configuration",
+        "configuration": "Shared.BodyLayout.Configuration",
         "position": 1
       }
     ]
@@ -22,23 +22,6 @@
         "id": "OperationsAdministration.ComingSoon.Layout",
         "type": "OperationsAdministration.ComingSoon.Component",
         "position": 0
-      }
-    ]
-  },
-  "OperationsCore.BodyLayout.Configuration": {
-    "gap": "none",
-    "direction": "row",
-    "grow": true,
-    "elements": [
-      {
-        "id": "OperationsCore.Sidebar.Layout",
-        "type": "OperationsCore.Sidebar.Component",
-        "position": 0
-      },
-      {
-        "id": "OperationsCore.Outlet",
-        "type": "Outlet",
-        "position": 1
       }
     ]
   },
@@ -102,6 +85,23 @@
         "id": "OperationsShipments.ComingSoon.Layout",
         "type": "OperationsShipments.ComingSoon.Component",
         "position": 0
+      }
+    ]
+  },
+  "Shared.BodyLayout.Configuration": {
+    "gap": "none",
+    "direction": "row",
+    "grow": true,
+    "elements": [
+      {
+        "id": "Shared.Sidebar.Layout",
+        "type": "Shared.Sidebar.Component",
+        "position": 0
+      },
+      {
+        "id": "Shared.Outlet",
+        "type": "Outlet",
+        "position": 1
       }
     ]
   }

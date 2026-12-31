@@ -1,6 +1,10 @@
 import type { GetServerSideProps } from 'next';
 import { loadPortalConfig, matchRoute, stripPrefix } from '@product/portal-sdk';
-import { layouts, routes } from '@product/configurations-operations';
+import {
+  bundledConfigurations,
+  layouts,
+  routes,
+} from '@product/configurations-operations';
 import { portalRegistry } from '../portal-registry';
 
 export default (await portalRegistry)?.PortalRenderer;
@@ -13,6 +17,7 @@ export const getServerSideProps: GetServerSideProps = async ({
   const portalConfig = await loadPortalConfig('operations', {
     routes,
     layouts,
+    configurations: bundledConfigurations,
   });
   if (!matchRoute(portalConfig.routes, stripPrefix(resolvedUrl)))
     res.statusCode = 404;

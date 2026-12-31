@@ -9,14 +9,14 @@ import { Brand } from './brand.component';
 
 export const BRAND_CONFIGURATION: ConfigurationExportModel = {
   type: 'CONFIGURATION',
-  id: 'OperationsCore.Brand.Configuration',
+  id: 'Shared.Brand.Configuration',
   displayName: 'Brand',
   value: brandFallbackConfig,
 };
 
 export const BRAND_TRANSLATIONS: TranslationExportModel = {
   type: 'TRANSLATION',
-  id: 'OperationsCore.Brand.Translations',
+  id: 'Shared.Brand.Translations',
   value: {
     fallback: fallbackTranslations,
   },
@@ -24,7 +24,7 @@ export const BRAND_TRANSLATIONS: TranslationExportModel = {
 
 export const BRAND_COMPONENT: ComponentExportModel = {
   type: 'COMPONENT',
-  id: 'OperationsCore.Brand.Component',
+  id: 'Shared.Brand.Component',
   component: Brand,
   defaults: {
     configuration: BRAND_CONFIGURATION,

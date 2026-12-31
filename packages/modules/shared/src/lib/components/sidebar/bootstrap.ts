@@ -9,14 +9,14 @@ import { Sidebar } from './sidebar.component';
 
 export const SIDEBAR_CONFIGURATION: ConfigurationExportModel = {
   type: 'CONFIGURATION',
-  id: 'OperationsCore.Sidebar.Configuration',
+  id: 'Shared.Sidebar.Configuration',
   displayName: 'Sidebar',
   value: sidebarFallbackConfig,
 };
 
 export const SIDEBAR_TRANSLATIONS: TranslationExportModel = {
   type: 'TRANSLATION',
-  id: 'OperationsCore.Sidebar.Translations',
+  id: 'Shared.Sidebar.Translations',
   value: {
     fallback: fallbackTranslations,
   },
@@ -24,7 +24,7 @@ export const SIDEBAR_TRANSLATIONS: TranslationExportModel = {
 
 export const SIDEBAR_COMPONENT: ComponentExportModel = {
   type: 'COMPONENT',
-  id: 'OperationsCore.Sidebar.Component',
+  id: 'Shared.Sidebar.Component',
   component: Sidebar,
   defaults: {
     configuration: SIDEBAR_CONFIGURATION,

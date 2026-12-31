@@ -42,9 +42,6 @@
         "./packages/modules/operations-reports/src/index.ts"
       ],
       "@product/shared-module": ["./packages/modules/shared/src/index.ts"],
-      "@product/operations-core-module": [
-        "./packages/modules/operations-core/src/index.ts"
-      ],
       "@product/operations-shipments-module": [
         "./packages/modules/operations-shipments/src/index.ts"
       ],

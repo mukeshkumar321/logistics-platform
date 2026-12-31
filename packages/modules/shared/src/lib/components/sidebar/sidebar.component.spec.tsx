@@ -41,7 +41,11 @@ const registry = {
   datasources: {},
 };
 
-const mount = (configuration: unknown, permissions = ['authenticated']) =>
+const mount = (
+  configuration: unknown,
+  permissions = ['authenticated'],
+  userMenu?: unknown,
+) =>
   render(
     <RegistryContext.Provider value={registry}>
       <PermissionsProvider permissions={permissions}>
@@ -50,7 +54,10 @@ const mount = (configuration: unknown, permissions = ['authenticated']) =>
             {
               routes,
               configurations: {
-                'OperationsCore.Sidebar.Configuration': configuration,
+                'Shared.Sidebar.Configuration': configuration,
+                ...(userMenu
+                  ? { 'Shared.UserMenu.Configuration': userMenu }
+                  : {}),
               },
             } satisfies ConfigOverrides
           }
@@ -188,6 +195,22 @@ describe('Sidebar (configuration driven)', () => {
     ).not.toBeInTheDocument();
   });
 
+  it('lets a portal add account menu entries through its configuration', () => {
+    mount({ items: [] }, ['authenticated'], {
+      items: [
+        {
+          key: 'settings',
+          position: 0,
+          action: { type: 'event', name: 'settings:open' },
+        },
+      ],
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Account menu' }));
+    expect(
+      screen.getAllByRole('menuitem').map((item) => item.textContent),
+    ).toEqual(['Settings']);
+  });
+
   it('opens the account menu upwards with its items and runs the configured action', () => {
     const seen = jest.fn();
     const off = subscribe('profile:open', seen);
@@ -196,7 +219,6 @@ describe('Sidebar (configuration driven)', () => {
     expect(
       screen.getAllByRole('menuitem').map((item) => item.textContent),
     ).toEqual([
-      expect.stringContaining('Settings'),
       expect.stringContaining('My Profile'),
       expect.stringContaining('FAQ'),
       'Logout',

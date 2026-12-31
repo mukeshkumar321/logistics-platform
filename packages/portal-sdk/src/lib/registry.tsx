@@ -90,10 +90,12 @@ export const registry = () => {
     modules: AppModuleModel[];
     routes: SegmentsType;
     layouts: Layouts;
+    configurations: Record<string, unknown>;
   } = {
     modules: [],
     routes: {},
     layouts: {},
+    configurations: {},
   };
   let componentRegistry: ComponentRegistry | undefined;
 
@@ -106,7 +108,11 @@ export const registry = () => {
     const routeMap = portalConfig?.routes ?? state.routes;
     const layouts = portalConfig?.layouts ?? state.layouts;
     const config = useMemo(
-      () => ({ ...portalConfig, routes: routeMap }),
+      () => ({
+        ...portalConfig,
+        routes: routeMap,
+        configurations: portalConfig?.configurations ?? state.configurations,
+      }),
       [portalConfig, routeMap],
     );
     componentRegistry ??= buildRegistry(state.modules);
@@ -207,9 +213,10 @@ export const registry = () => {
       componentRegistry = undefined;
       return api;
     },
-    registerConfiguration({ routes, layouts }: PortalConfig) {
+    registerConfiguration({ routes, layouts, configurations }: PortalConfig) {
       state.routes = routes;
       state.layouts = layouts;
+      state.configurations = configurations ?? {};
       return api;
     },
     PortalRenderer,
