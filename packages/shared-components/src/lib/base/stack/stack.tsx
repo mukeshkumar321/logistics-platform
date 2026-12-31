@@ -20,6 +20,8 @@ export function Stack({
   gap = 0,
   px,
   py,
+  pt,
+  pb,
   divider,
   as = 'div',
   align,
@@ -37,12 +39,17 @@ export function Stack({
         gap,
         px,
         py,
+        pt,
+        pb,
         ...(align && { alignItems: alignMap[align] }),
         ...(justify && { justifyContent: justifyMap[justify] }),
         ...(wrap && { flexWrap: 'wrap' }),
         ...(grow && { flex: 1, minWidth: 0 }),
         ...(fullHeight && { minHeight: '100vh' }),
-        ...(divider && { borderBottom: 1, borderColor: 'divider' }),
+        ...(divider && {
+          [divider === 'top' ? 'borderTop' : 'borderBottom']: 1,
+          borderColor: 'divider',
+        }),
       }}
     >
       {children}

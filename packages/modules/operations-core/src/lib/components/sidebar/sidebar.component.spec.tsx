@@ -8,6 +8,8 @@ import {
   type ConfigOverrides,
   type SegmentsType,
 } from '@product/portal-sdk';
+import { BRAND_COMPONENT } from '../brand/bootstrap';
+import { USER_MENU_COMPONENT } from '../user-menu/bootstrap';
 import { SIDEBAR_COMPONENT } from './bootstrap';
 
 const push = jest.fn();
@@ -30,7 +32,11 @@ const routes: SegmentsType = {
 };
 
 const registry = {
-  components: { [SIDEBAR_COMPONENT.id]: SIDEBAR_COMPONENT },
+  components: {
+    [SIDEBAR_COMPONENT.id]: SIDEBAR_COMPONENT,
+    [BRAND_COMPONENT.id]: BRAND_COMPONENT,
+    [USER_MENU_COMPONENT.id]: USER_MENU_COMPONENT,
+  },
   configurations: {},
   datasources: {},
 };
@@ -148,6 +154,55 @@ describe('Sidebar (configuration driven)', () => {
     ).toBeInTheDocument();
     document.body.innerHTML = '';
     mount({ collapsible: false, items: [] });
-    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /(Collapse|Expand) menu/ }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('places the brand at the top and the account menu at the bottom, from configuration', () => {
+    mount({ items: [] });
+    expect(screen.getByText('Acme Logistics')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Account menu' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Dispatcher')).toBeInTheDocument();
+  });
+
+  it('shows only the logo and avatar when collapsed, and still offers the menu', () => {
+    mount({ collapsedByDefault: true, items: [] });
+    expect(screen.queryByText('Acme Logistics')).not.toBeInTheDocument();
+    expect(screen.queryByText('Dispatcher')).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Account menu' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Expand menu' }),
+    ).toBeInTheDocument();
+  });
+
+  it('lets a client leave the slots empty', () => {
+    mount({ top: [], bottom: [], items: [] });
+    expect(screen.queryByText('Acme Logistics')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Account menu' }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('opens the account menu upwards with its items and runs the configured action', () => {
+    const seen = jest.fn();
+    const off = subscribe('profile:open', seen);
+    mount({ items: [] });
+    fireEvent.click(screen.getByRole('button', { name: 'Account menu' }));
+    expect(
+      screen.getAllByRole('menuitem').map((item) => item.textContent),
+    ).toEqual([
+      expect.stringContaining('Settings'),
+      expect.stringContaining('My Profile'),
+      expect.stringContaining('FAQ'),
+      'Logout',
+    ]);
+    fireEvent.click(screen.getByRole('menuitem', { name: /My Profile/ }));
+    off();
+    expect(seen).toHaveBeenCalled();
   });
 });

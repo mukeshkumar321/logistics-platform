@@ -6,7 +6,9 @@ export type StackProps = {
   gap?: number;
   px?: number;
   py?: number;
-  divider?: boolean;
+  pt?: number;
+  pb?: number;
+  divider?: boolean | 'top' | 'bottom';
   as?: 'div' | 'nav' | 'main' | 'section' | 'header' | 'footer';
   align?: 'start' | 'center' | 'end' | 'stretch';
   justify?: 'start' | 'center' | 'end' | 'between';

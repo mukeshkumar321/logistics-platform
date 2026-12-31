@@ -1,7 +1,8 @@
 {
   "userName": "Dispatcher",
-  "userRole": "Operations",
   "menuLabel": "Account menu",
   "item.settings": "Settings",
-  "item.logout": "Log out"
+  "item.profile": "My Profile",
+  "item.faq": "FAQ",
+  "item.logout": "Logout"
 }

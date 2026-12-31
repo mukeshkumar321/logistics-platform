@@ -4,6 +4,7 @@ import {
   useTranslations,
   type ComponentProps,
 } from '@product/portal-sdk';
+import { useSidebarCollapsed } from '../../sidebar-state';
 import type { BrandConfiguration } from './brand.types';
 
 // TODO: company logo and name come from the tenant (session) once auth exists.
@@ -11,10 +12,15 @@ export function Brand({ id }: ComponentProps) {
   const { configuration } = useConfiguration<BrandConfiguration>(id);
   const { logoSrc } = configuration;
   const t = useTranslations(id);
+  const collapsed = useSidebarCollapsed();
   return (
-    <Stack direction="row" align="center" gap={2}>
+    <Stack direction="row" align="center" gap={1.5}>
       <Logo src={logoSrc} alt={t.brand} />
-      <Text variant="title">{t.brand}</Text>
+      {!collapsed && (
+        <Text variant="title" noWrap>
+          {t.brand}
+        </Text>
+      )}
     </Stack>
   );
 }

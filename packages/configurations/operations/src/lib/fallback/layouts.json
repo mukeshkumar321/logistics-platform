@@ -4,20 +4,15 @@
     "fullHeight": true,
     "elements": [
       {
-        "id": "OperationsCore.Header.Layout",
-        "type": "OperationsCore.Header.Component",
-        "position": 0
-      },
-      {
         "id": "Shared.ProgressBar.Layout",
         "type": "Shared.ProgressBar.Component",
-        "position": 1
+        "position": 0
       },
       {
         "id": "OperationsCore.Body.Layout",
         "type": "Layout",
         "configuration": "OperationsCore.BodyLayout.Configuration",
-        "position": 2
+        "position": 1
       }
     ]
   },

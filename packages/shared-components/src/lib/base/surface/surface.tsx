@@ -22,6 +22,7 @@ export function Surface({
       component={as}
       sx={{
         bgcolor: tone === 'subtle' ? 'action.hover' : 'background.paper',
+        position: 'relative',
         display: 'flex',
         flexDirection: 'column',
         flexShrink: 0,

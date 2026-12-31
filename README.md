@@ -44,7 +44,7 @@ packages/
     customer/               same for the customer portal
     shared/                 helpers used by every configuration package
   modules/
-    operations-core/        OperationsCore — app shell: header + sidebar
+    operations-core/        OperationsCore — app shell: sidebar with brand, navigation and user menu
     operations-shipments/   OperationsShipments — shipment screens (staff)
     operations-dispatch/    OperationsDispatch — assign drivers/vehicles (skeleton)
     operations-fleet/       OperationsFleet — drivers, vehicles (skeleton)

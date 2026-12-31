@@ -5,4 +5,5 @@ export type IconButtonProps = {
   label: string;
   onClick?: () => void;
   badge?: number;
+  variant?: 'plain' | 'floating';
 };

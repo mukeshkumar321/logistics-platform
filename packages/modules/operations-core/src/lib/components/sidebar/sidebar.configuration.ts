@@ -8,6 +8,21 @@ export const sidebarFallbackConfig: SidebarConfiguration = {
   collapsedByDefault: false,
   collapsedOnRoutes: [],
   toggleIcons: { collapse: emoji('«'), expand: emoji('»') },
+  top: [
+    {
+      id: 'OperationsCore.Brand',
+      type: 'OperationsCore.Brand.Component',
+      position: 0,
+    },
+  ],
+  bottom: [
+    {
+      id: 'OperationsCore.UserMenu',
+      type: 'OperationsCore.UserMenu.Component',
+      position: 0,
+      permissions: ['authenticated'],
+    },
+  ],
   items: [
     {
       key: 'dashboard',

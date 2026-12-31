@@ -32,6 +32,7 @@ export function Text({
   error,
   align,
   inverse,
+  noWrap,
 }: TextProps) {
   const color = error ? 'error.main' : muted ? 'text.secondary' : undefined;
   const sx = {
@@ -46,6 +47,7 @@ export function Text({
       variant={variants[variant]}
       color={color}
       textAlign={align}
+      noWrap={noWrap}
       sx={sx}
     >
       {children}

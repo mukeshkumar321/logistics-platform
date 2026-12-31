@@ -7,4 +7,5 @@ export type TextProps = {
   error?: boolean;
   align?: 'left' | 'center' | 'right';
   inverse?: boolean;
+  noWrap?: boolean;
 };

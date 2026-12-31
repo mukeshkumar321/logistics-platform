@@ -6,6 +6,10 @@ export type UserMenuItem = {
   position?: number;
   icon?: IconConfig;
   action: ActionConfig;
+  emphasis?: boolean;
   permissions?: string[];
 };
-export type UserMenuConfiguration = { items: UserMenuItem[] };
+export type UserMenuConfiguration = {
+  kebabIcon: IconConfig;
+  items: UserMenuItem[];
+};
