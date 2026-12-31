@@ -5,3 +5,5 @@ Namespace `Shared`, tag `scope:shared`: components any portal can use. A portal 
 | Component          | Id                             | Configuration |
 | ------------------ | ------------------------------ | ------------- |
 | Route progress bar | `Shared.ProgressBar.Component` | `height` (px) |
+
+The bar takes no layout space: it is drawn over the top 3 px of whatever follows it, only while a page is loading.
