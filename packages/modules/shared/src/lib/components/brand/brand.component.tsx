@@ -1,4 +1,4 @@
-import { Logo, Stack, Text } from '@product/shared-components';
+import { Logo, Container, Text } from '@product/shared-components';
 import {
   useConfiguration,
   useTranslations,
@@ -14,13 +14,13 @@ export function Brand({ id }: ComponentProps) {
   const t = useTranslations(id);
   const collapsed = useSidebarCollapsed();
   return (
-    <Stack direction="row" align="center" gap={1.5}>
+    <Container direction="row" align="center" gap={1.5}>
       <Logo src={logoSrc} alt={t.brand} />
       {!collapsed && (
         <Text variant="title" noWrap>
           {t.brand}
         </Text>
       )}
-    </Stack>
+    </Container>
   );
 }

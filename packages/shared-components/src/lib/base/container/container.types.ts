@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type StackProps = {
+export type ContainerProps = {
   children: ReactNode;
   direction?: 'row' | 'column';
   gap?: number;

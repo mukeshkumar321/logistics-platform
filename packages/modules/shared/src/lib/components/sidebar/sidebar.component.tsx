@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { IconButton, Stack, Surface } from '@product/shared-components';
+import { IconButton, Container, Surface } from '@product/shared-components';
 import {
   Slot,
   useConfiguration,
@@ -51,17 +51,17 @@ export function Sidebar({ id }: ComponentProps) {
         px={1.5}
         py={1.5}
       >
-        <Stack grow justify="between" gap={2}>
-          <Stack gap={2}>
-            <Stack direction="row" align="center" justify="between" gap={1}>
-              <Stack
+        <Container grow justify="between" gap={2}>
+          <Container gap={2}>
+            <Container direction="row" align="center" justify="between" gap={1}>
+              <Container
                 direction="row"
                 align="center"
                 justify={collapsed ? 'center' : 'start'}
                 grow
               >
                 {slots(top)}
-              </Stack>
+              </Container>
               {collapsible && (
                 <IconButton
                   variant={collapsed ? 'floating' : 'plain'}
@@ -70,8 +70,8 @@ export function Sidebar({ id }: ComponentProps) {
                   onClick={() => setCollapsed((value) => !value)}
                 />
               )}
-            </Stack>
-            <Stack as="nav" gap={0.5}>
+            </Container>
+            <Container as="nav" gap={0.5}>
               {items
                 .filter((item) => has(item.permissions))
                 .sort(byPosition)
@@ -83,12 +83,12 @@ export function Sidebar({ id }: ComponentProps) {
                     collapsed={collapsed}
                   />
                 ))}
-            </Stack>
-          </Stack>
-          <Stack divider="top" pt={1.5}>
+            </Container>
+          </Container>
+          <Container divider="top" pt={1.5}>
             {slots(bottom)}
-          </Stack>
-        </Stack>
+          </Container>
+        </Container>
       </Surface>
     </SidebarStateProvider>
   );

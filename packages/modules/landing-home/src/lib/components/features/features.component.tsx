@@ -3,7 +3,7 @@ import {
   Card,
   IconBadge,
   Section,
-  Stack,
+  Container,
   Text,
 } from '@product/shared-components';
 import {
@@ -19,27 +19,27 @@ export function Features({ id }: ComponentProps) {
   const t = useTranslations(id);
   return (
     <Section id="features">
-      <Stack gap={5}>
-        <Stack align="center" gap={1}>
+      <Container gap={5}>
+        <Container align="center" gap={1}>
           <Text variant="heading" align="center">
             {t.title}
           </Text>
           <Text variant="lead" muted align="center">
             {t.subtitle}
           </Text>
-        </Stack>
+        </Container>
         <AutoGrid minColumnWidth={300} gap={3}>
           {items.map((f) => (
             <Card key={f.key}>
-              <Stack gap={2}>
+              <Container gap={2}>
                 <IconBadge>{f.icon}</IconBadge>
                 <Text variant="title">{t[`${f.key}Title`]}</Text>
                 <Text muted>{t[`${f.key}Body`]}</Text>
-              </Stack>
+              </Container>
             </Card>
           ))}
         </AutoGrid>
-      </Stack>
+      </Container>
     </Section>
   );
 }

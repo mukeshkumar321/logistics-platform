@@ -1,5 +1,5 @@
 import { Box } from '@mui/material';
-import type { StackProps } from './stack.types';
+import type { ContainerProps } from './container.types';
 
 const alignMap = {
   start: 'flex-start',
@@ -14,7 +14,7 @@ const justifyMap = {
   between: 'space-between',
 } as const;
 
-export function Stack({
+export function Container({
   children,
   direction = 'column',
   gap = 0,
@@ -29,7 +29,7 @@ export function Stack({
   wrap,
   grow,
   fullHeight,
-}: StackProps) {
+}: ContainerProps) {
   return (
     <Box
       component={as}

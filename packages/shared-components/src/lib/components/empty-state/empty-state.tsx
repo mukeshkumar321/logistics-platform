@@ -1,4 +1,4 @@
-import { Card, Chip, Icon, IconBadge, Stack, Text } from '../../base';
+import { Card, Chip, Icon, IconBadge, Container, Text } from '../../base';
 import type { EmptyStateProps } from './empty-state.types';
 
 export function EmptyState({
@@ -9,7 +9,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <Card>
-      <Stack align="center" gap={2} py={6}>
+      <Container align="center" gap={2} py={6}>
         {icon && (
           <IconBadge>
             <Icon icon={icon} size={24} />
@@ -24,7 +24,7 @@ export function EmptyState({
           </Text>
         )}
         {badge && <Chip label={badge} />}
-      </Stack>
+      </Container>
     </Card>
   );
 }

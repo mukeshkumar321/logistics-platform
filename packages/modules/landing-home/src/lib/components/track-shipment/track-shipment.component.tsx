@@ -3,7 +3,7 @@ import {
   Button,
   Card,
   Section,
-  Stack,
+  Container,
   StatusBadge,
   Text,
   TextField,
@@ -55,16 +55,16 @@ export function TrackShipment({ id }: ComponentProps) {
 
   return (
     <Section id="track" width="narrow">
-      <Stack gap={3}>
-        <Stack align="center" gap={1}>
+      <Container gap={3}>
+        <Container align="center" gap={1}>
           <Text variant="heading" align="center">
             {translations.title}
           </Text>
           <Text variant="lead" muted align="center">
             {translations.subtitle}
           </Text>
-        </Stack>
-        <Stack direction="row" gap={2} align="start">
+        </Container>
+        <Container direction="row" gap={2} align="start">
           <TextField
             fullWidth
             label={translations.label}
@@ -77,7 +77,7 @@ export function TrackShipment({ id }: ComponentProps) {
           <Button size="large" onClick={search} disabled={!query.trim()}>
             {translations.button}
           </Button>
-        </Stack>
+        </Container>
         {result && (
           <Card
             title={result.reference}
@@ -88,7 +88,7 @@ export function TrackShipment({ id }: ComponentProps) {
               />
             }
           >
-            <Stack gap={1.5}>
+            <Container gap={1.5}>
               <Text>
                 <b>{translations.route}</b> {result.origin} →{' '}
                 {result.destination}
@@ -99,10 +99,10 @@ export function TrackShipment({ id }: ComponentProps) {
               <Text muted>
                 {translations.update} {latestUpdate(result)}
               </Text>
-            </Stack>
+            </Container>
           </Card>
         )}
-      </Stack>
+      </Container>
     </Section>
   );
 }

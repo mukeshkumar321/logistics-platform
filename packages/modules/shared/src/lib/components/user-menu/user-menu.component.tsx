@@ -1,4 +1,10 @@
-import { Icon, IconBadge, Menu, Stack, Text } from '@product/shared-components';
+import {
+  Icon,
+  IconBadge,
+  Menu,
+  Container,
+  Text,
+} from '@product/shared-components';
 import {
   useActionRunner,
   useConfiguration,
@@ -36,7 +42,7 @@ export function UserMenu({ id }: ComponentProps) {
       placement="top-start"
       fullWidth
       trigger={
-        <Stack
+        <Container
           direction="row"
           align="center"
           justify={collapsed ? 'center' : 'start'}
@@ -48,15 +54,15 @@ export function UserMenu({ id }: ComponentProps) {
           </IconBadge>
           {!collapsed && (
             <>
-              <Stack grow>
+              <Container grow>
                 <Text noWrap align="left">
                   {t.userName}
                 </Text>
-              </Stack>
+              </Container>
               <Icon icon={kebabIcon} />
             </>
           )}
-        </Stack>
+        </Container>
       }
     />
   );

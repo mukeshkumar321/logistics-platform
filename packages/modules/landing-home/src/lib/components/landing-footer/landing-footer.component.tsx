@@ -1,4 +1,4 @@
-import { Button, Section, Stack, Text } from '@product/shared-components';
+import { Button, Section, Container, Text } from '@product/shared-components';
 import { useTranslations, type ComponentProps } from '@product/portal-sdk';
 import { interpolate } from '@product/utils';
 import { CUSTOMER_PORTAL_URL, OPERATIONS_PORTAL_URL } from '../../portal-urls';
@@ -7,14 +7,14 @@ export function LandingFooter({ id }: ComponentProps) {
   const translations = useTranslations(id);
   return (
     <Section tone="brand" width="narrow">
-      <Stack align="center" gap={3}>
+      <Container align="center" gap={3}>
         <Text variant="heading" align="center">
           {translations.title}
         </Text>
         <Text variant="lead" inverse align="center">
           {translations.subtitle}
         </Text>
-        <Stack direction="row" justify="center" wrap gap={2}>
+        <Container direction="row" justify="center" wrap gap={2}>
           <Button variant="inverse" size="large" href={CUSTOMER_PORTAL_URL}>
             {translations.customer}
           </Button>
@@ -25,11 +25,11 @@ export function LandingFooter({ id }: ComponentProps) {
           >
             {translations.staff}
           </Button>
-        </Stack>
+        </Container>
         <Text variant="caption" inverse align="center">
           {interpolate(translations.copy, { year: new Date().getFullYear() })}
         </Text>
-      </Stack>
+      </Container>
     </Section>
   );
 }

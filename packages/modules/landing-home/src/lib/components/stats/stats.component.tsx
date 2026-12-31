@@ -1,4 +1,4 @@
-import { AutoGrid, Section, Stack, Text } from '@product/shared-components';
+import { AutoGrid, Section, Container, Text } from '@product/shared-components';
 import {
   useConfiguration,
   useTranslations,
@@ -14,14 +14,14 @@ export function Stats({ id }: ComponentProps) {
     <Section tone="tinted" compact>
       <AutoGrid minColumnWidth={200} gap={3}>
         {items.map((s) => (
-          <Stack key={s.key} align="center" gap={0.5}>
+          <Container key={s.key} align="center" gap={0.5}>
             <Text variant="heading" align="center">
               {s.value}
             </Text>
             <Text muted align="center">
               {labels[s.key]}
             </Text>
-          </Stack>
+          </Container>
         ))}
       </AutoGrid>
     </Section>

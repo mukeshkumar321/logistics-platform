@@ -1,4 +1,4 @@
-import { Button, Section, Stack, Text } from '@product/shared-components';
+import { Button, Section, Container, Text } from '@product/shared-components';
 import { useTranslations, type ComponentProps } from '@product/portal-sdk';
 import { CUSTOMER_PORTAL_URL } from '../../portal-urls';
 
@@ -6,7 +6,7 @@ export function Hero({ id }: ComponentProps) {
   const translations = useTranslations(id);
   return (
     <Section tone="brand" width="medium">
-      <Stack align="center" gap={3}>
+      <Container align="center" gap={3}>
         <Text variant="caption" inverse align="center">
           {translations.eyebrow}
         </Text>
@@ -16,7 +16,7 @@ export function Hero({ id }: ComponentProps) {
         <Text variant="lead" inverse align="center">
           {translations.subtitle}
         </Text>
-        <Stack direction="row" justify="center" wrap gap={2}>
+        <Container direction="row" justify="center" wrap gap={2}>
           <Button variant="inverse" size="large" href="#track">
             {translations.primary}
           </Button>
@@ -27,8 +27,8 @@ export function Hero({ id }: ComponentProps) {
           >
             {translations.secondary}
           </Button>
-        </Stack>
-      </Stack>
+        </Container>
+      </Container>
     </Section>
   );
 }

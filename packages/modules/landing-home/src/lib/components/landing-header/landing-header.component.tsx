@@ -1,4 +1,10 @@
-import { Button, Logo, Section, Stack, Text } from '@product/shared-components';
+import {
+  Button,
+  Logo,
+  Section,
+  Container,
+  Text,
+} from '@product/shared-components';
 import {
   useConfiguration,
   useTranslations,
@@ -13,12 +19,12 @@ export function LandingHeader({ id }: ComponentProps) {
   const translations = useTranslations(id);
   return (
     <Section compact>
-      <Stack direction="row" justify="between" align="center" wrap gap={2}>
-        <Stack direction="row" align="center" gap={1.5}>
+      <Container direction="row" justify="between" align="center" wrap gap={2}>
+        <Container direction="row" align="center" gap={1.5}>
           <Logo src={logoSrc} alt={translations.brand} />
           <Text variant="title">{translations.brand}</Text>
-        </Stack>
-        <Stack direction="row" align="center" wrap gap={1}>
+        </Container>
+        <Container direction="row" align="center" wrap gap={1}>
           <Button variant="text" href="#features">
             {translations.features}
           </Button>
@@ -31,8 +37,8 @@ export function LandingHeader({ id }: ComponentProps) {
           <Button variant="secondary" href={CUSTOMER_PORTAL_URL}>
             {translations.login}
           </Button>
-        </Stack>
-      </Stack>
+        </Container>
+      </Container>
     </Section>
   );
 }

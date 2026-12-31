@@ -1,6 +1,6 @@
 import { Fragment, useMemo } from 'react';
 import Link from 'next/link';
-import { Stack } from '@product/shared-components';
+import { Container } from '@product/shared-components';
 import {
   RegistryContext,
   Slot,
@@ -60,7 +60,7 @@ const renderLayout = (
   const layout = key ? layouts[key] : undefined;
   if (!layout || depth > 5) return null;
   return (
-    <Stack
+    <Container
       gap={layout.gap === 'none' ? 0 : 2}
       direction={layout.direction}
       grow={layout.grow}
@@ -80,7 +80,7 @@ const renderLayout = (
           }
           return <Slot key={el.id} element={el} />;
         })}
-    </Stack>
+    </Container>
   );
 };
 
@@ -167,14 +167,14 @@ export const registry = () => {
 
     const shell = hasOutlet(layouts, rootKey);
     const outlet = (
-      <Stack
+      <Container
         as="main"
         grow={shell}
         px={fullWidth ? 0 : 3}
         py={fullWidth ? 0 : 3}
       >
         {page}
-      </Stack>
+      </Container>
     );
 
     return (
@@ -184,19 +184,26 @@ export const registry = () => {
           {shell ? (
             renderLayout(layouts, rootKey, outlet)
           ) : (
-            <Stack>
+            <Container>
               {renderLayout(layouts, rootKey, null)}
               {showNav && (
-                <Stack as="nav" direction="row" gap={2} px={3} py={1.5} divider>
+                <Container
+                  as="nav"
+                  direction="row"
+                  gap={2}
+                  px={3}
+                  py={1.5}
+                  divider
+                >
                   {routes.map((r) => (
                     <Link key={r.id} href={prefix + r.path}>
                       {r.name ?? r.id}
                     </Link>
                   ))}
-                </Stack>
+                </Container>
               )}
               {outlet}
-            </Stack>
+            </Container>
           )}
         </ConfigOverridesProvider>
       </RegistryContext.Provider>

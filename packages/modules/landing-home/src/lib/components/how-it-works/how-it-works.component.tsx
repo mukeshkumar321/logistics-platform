@@ -2,7 +2,7 @@ import {
   AutoGrid,
   IconBadge,
   Section,
-  Stack,
+  Container,
   Text,
 } from '@product/shared-components';
 import {
@@ -18,25 +18,25 @@ export function HowItWorks({ id }: ComponentProps) {
   const t = useTranslations(id);
   return (
     <Section tone="tinted" id="how">
-      <Stack gap={5}>
-        <Stack align="center" gap={1}>
+      <Container gap={5}>
+        <Container align="center" gap={1}>
           <Text variant="heading" align="center">
             {t.title}
           </Text>
           <Text variant="lead" muted align="center">
             {t.subtitle}
           </Text>
-        </Stack>
+        </Container>
         <AutoGrid minColumnWidth={260} gap={4}>
           {steps.map((step, i) => (
-            <Stack key={step} gap={2}>
+            <Container key={step} gap={2}>
               <IconBadge>{i + 1}</IconBadge>
               <Text variant="title">{t[`${step}Title`]}</Text>
               <Text muted>{t[`${step}Body`]}</Text>
-            </Stack>
+            </Container>
           ))}
         </AutoGrid>
-      </Stack>
+      </Container>
     </Section>
   );
 }
