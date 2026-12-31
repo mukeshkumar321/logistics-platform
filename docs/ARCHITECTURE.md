@@ -1,6 +1,6 @@
 # Architecture
 
-Multi-tenant logistics & shipment platform. Two portals share one set of modules, renderers and runtime.
+Multi-tenant logistics & shipment platform. Two portals (the customer portal also serves the public landing page) share one set of modules, renderers and runtime.
 
 ```
 apps/                         one Next.js app per portal (thin: catch-all route + portal-registry)
@@ -9,7 +9,7 @@ apps/                         one Next.js app per portal (thin: catch-all route 
 packages/
   portal-sdk/                 types + runtime (registry, router) — stub today
   shared-components/          the ONLY place that imports MUI — layered: theme / base / components / renderers
-  configurations/<portal>/    routes.ts + layouts/ + configurations/ + services.ts per portal
+  configurations/<portal>/    bundled routes/layouts (fallback/*.json) + configurations/ + services.ts per portal
   configurations/shared/      helpers every configuration package uses
   modules/<module>/           business modules (components, datasources, translations)
   http/ logger/ utils/        framework-free shared libraries
@@ -19,10 +19,18 @@ docs/                         you are here
 ## How a screen appears
 1. `pages/[[...slug]].tsx` catches every URL and hands it to the registry's `PortalRenderer`.
 2. The renderer matches the URL to a segment in the portal's `routes.ts`.
-3. The segment points at a layout (`layouts/<domain>.ts`) — a list of elements, each naming a component id.
+3. The segment points at a layout (layouts, bundled or from Mongo) — a list of elements, each naming a component id.
 4. Component ids (`<Namespace>.<Name>.Component`) are exported by modules and registered in the portal's `configurations/configurations.ts`.
 
 Routes and layouts live in the configuration packages today; the plan is to serve them from MongoDB through a NestJS API (see ROADMAP).
+
+## Runtime config and backend
+
+Routes, layouts and translation strings are JSON. The base is bundled in code (config packages' `fallback/*.json`; component `*.translations.json`). The sibling repo `config-product` is seeded into MongoDB and the backend serves it at `/config/<portal>`. Each page's `getServerSideProps` calls `loadPortalConfig(portal, bundled)`: with `CONFIG_SOURCE=api` the Mongo entries override the bundled ones key by key; if the API is down the bundled config is used. `PortalRenderer` renders the merged config, and components read strings through `useTranslations(componentId, bundled)`. The backend is the JSON Server mock today (`apps/mock-server`), the NestJS + MongoDB API later; both share types from `@product/contracts`.
+
+## App shell
+
+A portal's shell is configuration too. The root layout (`Core.CoreLayout.Configuration`) can contain an `Outlet` element — the place where the matched route's page renders. Operations uses it: header on top, then a row layout of sidebar + Outlet (`OperationsCore.BodyLayout.Configuration`). Layouts accept `direction: "row"`, `grow` and `fullHeight`. A portal whose root layout has no Outlet (customer, for now) gets a simple top menu built from its routes. Sidebar items, labels and the header text are component configuration/translations, so a client can change them from `config-product`.
 
 ## Dependency rules (enforced by ESLint)
 | Type | May depend on |
@@ -33,7 +41,7 @@ Routes and layouts live in the configuration packages today; the plan is to serv
 | `type:sdk` | shared |
 | `type:shared` | shared |
 
-`scope:operations` and `scope:customer` code never import each other; both may use `scope:shared`.
+`scope:operations` and `scope:customer` code never import each other; all may use `scope:shared`.
 Each project declares one `type:*` and one `scope:*` tag in its `project.json`.
 
 ## Multi-tenancy / branding

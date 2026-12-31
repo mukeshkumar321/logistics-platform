@@ -11,5 +11,15 @@ export type StackProps = {
   /** Draws a bottom border using the theme divider colour. */
   divider?: boolean;
   /** Semantic element to render. */
-  as?: 'div' | 'nav' | 'main' | 'section';
+  as?: 'div' | 'nav' | 'main' | 'section' | 'header' | 'footer';
+  /** Cross-axis alignment. */
+  align?: 'start' | 'center' | 'end' | 'stretch';
+  /** Main-axis distribution. */
+  justify?: 'start' | 'center' | 'end' | 'between';
+  /** Allow children to wrap onto new lines. */
+  wrap?: boolean;
+  /** Fill the remaining space of a flex parent. */
+  grow?: boolean;
+  /** At least the full viewport height. */
+  fullHeight?: boolean;
 };

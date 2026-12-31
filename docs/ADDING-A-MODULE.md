@@ -9,6 +9,9 @@ Pick the portal first — it decides the folder prefix, the scope tag and which 
 | Configuration package | `packages/configurations/operations` | `packages/configurations/customer` |
 | Namespace example | `OperationsFleet` | `CustomerInvoices` |
 
+The public landing page is the `landing-home` module registered in the customer portal (`scope:customer`); its routes (`/`) are in the customer config with `navigation: false` / `fullWidth: true` route props.
+
+
 Walkthrough example: `operations-fleet` with a `vehicles-list` component. For the customer portal, replace
 `operations` with `customer` (e.g. `customer-invoices`) and edit the customer configuration package instead.
 
@@ -17,8 +20,8 @@ Walkthrough example: `operations-fleet` with a `vehicles-list` component. For th
 3. **Path alias** — in `tsconfig.base.json` add `"@product/operations-fleet-module": ["./packages/modules/operations-fleet/src/index.ts"]`.
 4. **Component** — create `src/lib/components/vehicles-list/` (see [CONVENTIONS](CONVENTIONS.md)) and add `VEHICLES_LIST_COMPONENT` to the module's `exports`.
 5. **Register** — add the module to `modules` in `packages/configurations/<portal>/src/lib/configurations/configurations.ts`.
-6. **Layout** — `layouts/fleet.ts` with key `OperationsFleet.FleetLayout.Configuration`; import it and spread it in `layouts/index.ts`.
-7. **Route** — add `OperationsFleet.Fleet.Route` (`path: '/fleet'`) to `routes.ts` and to `root.children`.
+6. **Layout** — add the layout key `OperationsFleet.FleetLayout.Configuration` (elements naming component ids) to the bundled `fallback/layouts.json` of the portal's configuration package, and as `src/operations/layouts/<key>.json` in `config-product` (then `yarn sync-fallback` there keeps them identical).
+7. **Route** — same for `OperationsFleet.Fleet.Route` (`path: "/fleet"`): `fallback/routes.json` and `config-product/src/operations/routes/<id>.json`, and add it to `root.children`.
 8. **Restart the dev server** (the new path alias is only read at startup) and open `/fleet`.
 9. **Check** — `yarn lint` and `yarn typecheck`.
 

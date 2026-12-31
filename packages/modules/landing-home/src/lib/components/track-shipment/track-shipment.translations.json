@@ -1,0 +1,22 @@
+{
+  "title": "Track a shipment",
+  "subtitle": "No account needed. Enter your tracking number, for example SHP-1001.",
+  "label": "Tracking number",
+  "placeholder": "SHP-1001",
+  "button": "Track",
+  "notFound": "We couldn't find that tracking number. Check it and try again.",
+  "unavailable": "Tracking is temporarily unavailable. Please try again in a moment.",
+  "route": "Route:",
+  "eta": "Estimated delivery:",
+  "update": "Latest update:",
+  "noUpdates": "No updates yet",
+  "status.Draft": "Draft",
+  "status.Planned": "Planned",
+  "status.Picked up": "Picked up",
+  "status.In transit": "In transit",
+  "status.Out for delivery": "Out for delivery",
+  "status.Delivered": "Delivered",
+  "status.Delayed": "Delayed",
+  "status.Exception": "Exception",
+  "status.Cancelled": "Cancelled"
+}

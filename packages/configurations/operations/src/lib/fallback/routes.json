@@ -1,0 +1,103 @@
+{
+  "OperationsAdministration.Administration.Route": {
+    "path": "/administration",
+    "type": "RowLayout",
+    "isActive": true,
+    "props": {
+      "configuration": "OperationsAdministration.AdministrationLayout.Configuration"
+    },
+    "name": "Administration",
+    "id": "OperationsAdministration.Administration.Route"
+  },
+  "OperationsCustomers.Customers.Route": {
+    "path": "/customers",
+    "type": "RowLayout",
+    "isActive": true,
+    "props": {
+      "configuration": "OperationsCustomers.CustomersLayout.Configuration"
+    },
+    "name": "Customers",
+    "id": "OperationsCustomers.Customers.Route"
+  },
+  "OperationsDashboard.Dashboard.Route": {
+    "path": "/dashboard",
+    "type": "RowLayout",
+    "isActive": true,
+    "props": {
+      "configuration": "OperationsDashboard.DashboardLayout.Configuration"
+    },
+    "name": "Dashboard",
+    "id": "OperationsDashboard.Dashboard.Route"
+  },
+  "OperationsDispatch.Dispatch.Route": {
+    "path": "/dispatch",
+    "type": "RowLayout",
+    "isActive": true,
+    "props": {
+      "configuration": "OperationsDispatch.DispatchLayout.Configuration"
+    },
+    "name": "Dispatch",
+    "id": "OperationsDispatch.Dispatch.Route"
+  },
+  "OperationsFleet.Fleet.Route": {
+    "path": "/fleet",
+    "type": "RowLayout",
+    "isActive": true,
+    "props": {
+      "configuration": "OperationsFleet.FleetLayout.Configuration"
+    },
+    "name": "Fleet",
+    "id": "OperationsFleet.Fleet.Route"
+  },
+  "OperationsNotifications.Notifications.Route": {
+    "path": "/notifications",
+    "type": "RowLayout",
+    "isActive": true,
+    "props": {
+      "configuration": "OperationsNotifications.NotificationsLayout.Configuration"
+    },
+    "name": "Notifications",
+    "id": "OperationsNotifications.Notifications.Route"
+  },
+  "OperationsReports.Reports.Route": {
+    "path": "/reports",
+    "type": "RowLayout",
+    "isActive": true,
+    "props": {
+      "configuration": "OperationsReports.ReportsLayout.Configuration"
+    },
+    "name": "Reports",
+    "id": "OperationsReports.Reports.Route"
+  },
+  "OperationsShipments.Shipments.Route": {
+    "path": "/shipments",
+    "type": "RowLayout",
+    "isActive": true,
+    "props": {
+      "configuration": "OperationsShipments.ShipmentsLayout.Configuration"
+    },
+    "name": "Shipments",
+    "id": "OperationsShipments.Shipments.Route"
+  },
+  "root": {
+    "path": "",
+    "type": "RowLayout",
+    "isActive": true,
+    "props": {
+      "configuration": "Core.CoreLayout.Configuration",
+      "title": "Logistics Ops"
+    },
+    "name": "root",
+    "id": "root",
+    "children": [
+      "OperationsShipments.Shipments.Route",
+      "OperationsDashboard.Dashboard.Route",
+      "OperationsDispatch.Dispatch.Route",
+      "OperationsFleet.Fleet.Route",
+      "OperationsCustomers.Customers.Route",
+      "OperationsReports.Reports.Route",
+      "OperationsNotifications.Notifications.Route",
+      "OperationsAdministration.Administration.Route"
+    ]
+  }
+}

@@ -26,7 +26,7 @@ export function Table<Row>({ columns, rows, getRowKey, renderCell, onRowClick, e
           {rows.length === 0 && (
             <TableRow>
               <TableCell colSpan={columns.length} align="center">
-                {emptyMessage ?? 'No data'}
+                {emptyMessage}
               </TableCell>
             </TableRow>
           )}

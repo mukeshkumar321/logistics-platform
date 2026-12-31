@@ -7,7 +7,7 @@ The shared UI layer. Modules import from `@product/shared-components` only — n
 ```
 src/lib/
   theme/        ThemeProvider, brands, fonts, corner radius, status palette       (may import MUI)
-  base/         thin wrappers over MUI: Button, Card, Chip, Table, Text, AutoGrid  (may import MUI)
+  base/         thin wrappers over MUI: Button, Card, Chip, Table, Text, TextField, Stack, Section, IconBadge, AutoGrid  (may import MUI)
   components/   shared composed pieces built from base/: StatusBadge              (no MUI)
   renderers/    config-driven: TableRenderer, CardRenderer (+ common/ types & formatting)  (no MUI)
 ```

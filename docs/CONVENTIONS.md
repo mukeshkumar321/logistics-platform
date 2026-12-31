@@ -10,7 +10,7 @@
 | Constants | upper-snake of the component folder + `_COMPONENT` / `_CONFIGURATION` | `shipments-list` → `SHIPMENTS_LIST_COMPONENT`, `SHIPMENTS_LIST_CONFIGURATION` |
 | Route id | `<Namespace>.<Feature>.Route` | `OperationsShipments.Shipments.Route` |
 | Layout key | `<Namespace>.<Feature>Layout.Configuration` | `OperationsShipments.ShipmentsLayout.Configuration` |
-| Layout file | `<domain>.ts` (module name without portal prefix) | `layouts/shipments.ts` |
+| Layout config | one key per page in `fallback/layouts.json` (and `config-product/src/<portal>/layouts/<key>.json`) | `OperationsShipments.ShipmentsLayout.Configuration` |
 | Package name | `@product/<folder>` (modules: `@product/<module>-module`) | `@product/operations-shipments-module` |
 
 ## Component folder

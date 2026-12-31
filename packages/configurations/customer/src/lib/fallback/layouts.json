@@ -1,0 +1,55 @@
+{
+  "Core.CoreLayout.Configuration": {
+    "gap": "none",
+    "elements": []
+  },
+  "CustomerTracking.TrackingLayout.Configuration": {
+    "elements": [
+      {
+        "id": "CustomerTracking.ComingSoon.Layout",
+        "type": "CustomerTracking.ComingSoon.Component",
+        "position": 0
+      }
+    ]
+  },
+  "LandingHome.HomeLayout.Configuration": {
+    "gap": "none",
+    "elements": [
+      {
+        "id": "LandingHome.LandingHeader.Layout",
+        "type": "LandingHome.LandingHeader.Component",
+        "position": 0
+      },
+      {
+        "id": "LandingHome.Hero.Layout",
+        "type": "LandingHome.Hero.Component",
+        "position": 1
+      },
+      {
+        "id": "LandingHome.Stats.Layout",
+        "type": "LandingHome.Stats.Component",
+        "position": 2
+      },
+      {
+        "id": "LandingHome.Features.Layout",
+        "type": "LandingHome.Features.Component",
+        "position": 3
+      },
+      {
+        "id": "LandingHome.HowItWorks.Layout",
+        "type": "LandingHome.HowItWorks.Component",
+        "position": 4
+      },
+      {
+        "id": "LandingHome.TrackShipment.Layout",
+        "type": "LandingHome.TrackShipment.Component",
+        "position": 5
+      },
+      {
+        "id": "LandingHome.LandingFooter.Layout",
+        "type": "LandingHome.LandingFooter.Component",
+        "position": 6
+      }
+    ]
+  }
+}

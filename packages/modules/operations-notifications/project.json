@@ -1,0 +1,17 @@
+{
+  "name": "operations-notifications-module",
+  "sourceRoot": "packages/modules/operations-notifications/src",
+  "projectType": "library",
+  "tags": [
+    "type:module",
+    "scope:operations"
+  ],
+  "targets": {
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "packages/modules/operations-notifications/jest.config.ts"
+      }
+    }
+  }
+}

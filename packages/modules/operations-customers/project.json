@@ -1,0 +1,17 @@
+{
+  "name": "operations-customers-module",
+  "sourceRoot": "packages/modules/operations-customers/src",
+  "projectType": "library",
+  "tags": [
+    "type:module",
+    "scope:operations"
+  ],
+  "targets": {
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "packages/modules/operations-customers/jest.config.ts"
+      }
+    }
+  }
+}

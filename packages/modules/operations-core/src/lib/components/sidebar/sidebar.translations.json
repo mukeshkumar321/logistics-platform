@@ -1,0 +1,10 @@
+{
+  "dashboard": "Dashboard",
+  "shipments": "Shipments",
+  "dispatch": "Dispatch",
+  "fleet": "Fleet",
+  "customers": "Customers",
+  "reports": "Reports",
+  "notifications": "Notifications",
+  "administration": "Administration"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "operations-administration-module",
+  "sourceRoot": "packages/modules/operations-administration/src",
+  "projectType": "library",
+  "tags": [
+    "type:module",
+    "scope:operations"
+  ],
+  "targets": {
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "packages/modules/operations-administration/jest.config.ts"
+      }
+    }
+  }
+}

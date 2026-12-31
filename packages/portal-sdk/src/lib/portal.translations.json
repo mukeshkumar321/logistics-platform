@@ -1,0 +1,5 @@
+{
+  "notFoundTitle": "Page not found",
+  "notFound": "This page is not available yet.",
+  "unknownComponent": "Unknown component: {type}"
+}

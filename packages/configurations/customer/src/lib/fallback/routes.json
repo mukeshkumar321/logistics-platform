@@ -1,0 +1,39 @@
+{
+  "CustomerTracking.Tracking.Route": {
+    "path": "/tracking",
+    "type": "RowLayout",
+    "isActive": true,
+    "props": {
+      "configuration": "CustomerTracking.TrackingLayout.Configuration"
+    },
+    "name": "Tracking",
+    "id": "CustomerTracking.Tracking.Route"
+  },
+  "LandingHome.Home.Route": {
+    "path": "/",
+    "type": "RowLayout",
+    "isActive": true,
+    "props": {
+      "configuration": "LandingHome.HomeLayout.Configuration",
+      "navigation": false,
+      "fullWidth": true
+    },
+    "name": "Home",
+    "id": "LandingHome.Home.Route"
+  },
+  "root": {
+    "path": "",
+    "type": "RowLayout",
+    "isActive": true,
+    "props": {
+      "configuration": "Core.CoreLayout.Configuration",
+      "title": "Logistics Tracking"
+    },
+    "name": "root",
+    "id": "root",
+    "children": [
+      "LandingHome.Home.Route",
+      "CustomerTracking.Tracking.Route"
+    ]
+  }
+}

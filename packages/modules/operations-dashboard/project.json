@@ -1,0 +1,17 @@
+{
+  "name": "operations-dashboard-module",
+  "sourceRoot": "packages/modules/operations-dashboard/src",
+  "projectType": "library",
+  "tags": [
+    "type:module",
+    "scope:operations"
+  ],
+  "targets": {
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "packages/modules/operations-dashboard/jest.config.ts"
+      }
+    }
+  }
+}

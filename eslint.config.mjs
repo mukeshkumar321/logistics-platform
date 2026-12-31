@@ -8,7 +8,7 @@ import tseslint from 'typescript-eslint';
  *   type:module  -> type:sdk, type:shared          (modules never import other modules — use pubsub/routes)
  *   type:sdk     -> type:shared
  *   type:shared  -> type:shared
- *   scope:<portal> -> same scope or scope:shared   (operations code never imports customer code)
+ *   scope:<portal> -> same scope or scope:shared   (operations / customer code never import each other)
  */
 
 const noMui = { group: ['@mui/*', '@emotion/*'], message: 'UI libraries are only used inside shared-components/base and /theme. Import from @product/shared-components instead.' };

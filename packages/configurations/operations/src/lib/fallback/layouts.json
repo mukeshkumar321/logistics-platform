@@ -1,0 +1,108 @@
+{
+  "Core.CoreLayout.Configuration": {
+    "gap": "none",
+    "fullHeight": true,
+    "elements": [
+      {
+        "id": "OperationsCore.Header.Layout",
+        "type": "OperationsCore.Header.Component",
+        "position": 0
+      },
+      {
+        "id": "OperationsCore.Body.Layout",
+        "type": "Layout",
+        "configuration": "OperationsCore.BodyLayout.Configuration",
+        "position": 1
+      }
+    ]
+  },
+  "OperationsAdministration.AdministrationLayout.Configuration": {
+    "elements": [
+      {
+        "id": "OperationsAdministration.ComingSoon.Layout",
+        "type": "OperationsAdministration.ComingSoon.Component",
+        "position": 0
+      }
+    ]
+  },
+  "OperationsCore.BodyLayout.Configuration": {
+    "gap": "none",
+    "direction": "row",
+    "grow": true,
+    "elements": [
+      {
+        "id": "OperationsCore.Sidebar.Layout",
+        "type": "OperationsCore.Sidebar.Component",
+        "position": 0
+      },
+      {
+        "id": "OperationsCore.Outlet",
+        "type": "Outlet",
+        "position": 1
+      }
+    ]
+  },
+  "OperationsCustomers.CustomersLayout.Configuration": {
+    "elements": [
+      {
+        "id": "OperationsCustomers.ComingSoon.Layout",
+        "type": "OperationsCustomers.ComingSoon.Component",
+        "position": 0
+      }
+    ]
+  },
+  "OperationsDashboard.DashboardLayout.Configuration": {
+    "elements": [
+      {
+        "id": "OperationsDashboard.ComingSoon.Layout",
+        "type": "OperationsDashboard.ComingSoon.Component",
+        "position": 0
+      }
+    ]
+  },
+  "OperationsDispatch.DispatchLayout.Configuration": {
+    "elements": [
+      {
+        "id": "OperationsDispatch.ComingSoon.Layout",
+        "type": "OperationsDispatch.ComingSoon.Component",
+        "position": 0
+      }
+    ]
+  },
+  "OperationsFleet.FleetLayout.Configuration": {
+    "elements": [
+      {
+        "id": "OperationsFleet.ComingSoon.Layout",
+        "type": "OperationsFleet.ComingSoon.Component",
+        "position": 0
+      }
+    ]
+  },
+  "OperationsNotifications.NotificationsLayout.Configuration": {
+    "elements": [
+      {
+        "id": "OperationsNotifications.ComingSoon.Layout",
+        "type": "OperationsNotifications.ComingSoon.Component",
+        "position": 0
+      }
+    ]
+  },
+  "OperationsReports.ReportsLayout.Configuration": {
+    "elements": [
+      {
+        "id": "OperationsReports.ComingSoon.Layout",
+        "type": "OperationsReports.ComingSoon.Component",
+        "position": 0
+      }
+    ]
+  },
+  "OperationsShipments.ShipmentsLayout.Configuration": {
+    "elements": [
+      {
+        "id": "OperationsShipments.ComingSoon.Layout",
+        "type": "OperationsShipments.ComingSoon.Component",
+        "position": 0
+      }
+    ]
+  }
+}

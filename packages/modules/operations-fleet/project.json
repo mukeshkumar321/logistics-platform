@@ -1,0 +1,17 @@
+{
+  "name": "operations-fleet-module",
+  "sourceRoot": "packages/modules/operations-fleet/src",
+  "projectType": "library",
+  "tags": [
+    "type:module",
+    "scope:operations"
+  ],
+  "targets": {
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "packages/modules/operations-fleet/jest.config.ts"
+      }
+    }
+  }
+}
