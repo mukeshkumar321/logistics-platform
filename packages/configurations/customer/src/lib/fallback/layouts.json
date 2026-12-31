@@ -1,7 +1,13 @@
 {
   "Core.CoreLayout.Configuration": {
     "gap": "none",
-    "elements": []
+    "elements": [
+      {
+        "id": "Shared.ProgressBar.Layout",
+        "type": "Shared.ProgressBar.Component",
+        "position": 0
+      }
+    ]
   },
   "CustomerTracking.TrackingLayout.Configuration": {
     "elements": [

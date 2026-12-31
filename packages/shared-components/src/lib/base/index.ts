@@ -8,6 +8,7 @@ export * from './icon-button';
 export * from './logo';
 export * from './menu';
 export * from './nav-link';
+export * from './progress-bar';
 export * from './section';
 export * from './stack';
 export * from './surface';

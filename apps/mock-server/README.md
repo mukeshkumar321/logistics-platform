@@ -6,6 +6,8 @@ Temporary backend built on [JSON Server](https://github.com/typicode/json-server
 yarn mock-server        # http://localhost:5050
 ```
 
+Settings come from `apps/mock-server/.env` (copy `.env.example`): `MONGO_URI` and `MONGO_DB` make it serve the config from MongoDB (seeded by `config-product`); leave them out to read the `config-product` files directly.
+
 | URL                             | What                                                                                                                                                                                                                                                                                             |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `GET /health`                   | liveness                                                                                                                                                                                                                                                                                         |

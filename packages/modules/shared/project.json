@@ -1,0 +1,14 @@
+{
+  "name": "shared-module",
+  "sourceRoot": "packages/modules/shared/src",
+  "projectType": "library",
+  "tags": ["type:module", "scope:shared"],
+  "targets": {
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "packages/modules/shared/jest.config.ts"
+      }
+    }
+  }
+}

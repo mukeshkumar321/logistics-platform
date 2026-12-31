@@ -21,7 +21,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit -p apps/operations-portal/tsconfig.json && tsc --noEmit -p apps/customer-portal/tsconfig.json",
-    "mock-server": "node apps/mock-server/server.mjs",
+    "mock-server": "node --env-file-if-exists=apps/mock-server/.env apps/mock-server/server.mjs",
     "test": "jest"
   },
   "dependencies": {

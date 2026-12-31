@@ -10,6 +10,7 @@ import { matchRoute, type Layouts, type PortalConfig } from './config';
 import type { AppModuleModel } from './module';
 import { usePortalPath } from './navigation';
 import { ConfigOverridesProvider } from './overrides';
+import { usePortalDebug } from './portal-debug';
 import { DocumentTitle, NotFoundMessage } from './portal-ui';
 import type { SegmentsType } from './router';
 
@@ -122,6 +123,22 @@ export const registry = () => {
     const fullWidth = pageProps.fullWidth === true;
 
     const rootKey = root?.props?.configuration as string | undefined;
+    const pageKey = match?.props?.configuration as string | undefined;
+    usePortalDebug({
+      config: config,
+      layouts: layouts,
+      registry: componentRegistry,
+      route: match && {
+        id: match.id,
+        path: match.path,
+        name: match.name,
+        props: match.props,
+      },
+      routes: routeMap,
+      pageLayoutKey: pageKey,
+      shellLayoutKey: rootKey,
+      pathname: path,
+    });
     const siteTitle =
       typeof root?.props?.title === 'string' ? root.props.title : undefined;
     const titleOverride =
