@@ -5,7 +5,7 @@ One package per module: `packages/modules/<module>/` (e.g. `operations-shipments
 ```
 <module>/
 ├── src/
-│   ├── lib/components/<name>/   bootstrap.ts, <name>.configuration.tsx, <name>.datasource.ts, <name>.translations.json
+│   ├── lib/components/<name>/   bootstrap.ts, <name>.configuration.ts, <name>.types.ts, <name>.datasource.ts, <name>.translations.json
 │   └── index.ts                 exports `<Module>Module = { title, description, exports[] }`
 ├── package.json                 name: @product/<module>-module
 └── project.json

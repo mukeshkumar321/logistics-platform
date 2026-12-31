@@ -2,7 +2,13 @@ import { Box } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import type { SectionProps } from './section.types';
 
-export function Section({ children, tone = 'default', id, width = 'wide', compact }: SectionProps) {
+export function Section({
+  children,
+  tone = 'default',
+  id,
+  width = 'wide',
+  compact,
+}: SectionProps) {
   return (
     <Box
       component="section"
@@ -19,7 +25,15 @@ export function Section({ children, tone = 'default', id, width = 'wide', compac
               : theme.palette.background.default,
       })}
     >
-      <Box sx={{ maxWidth: { narrow: 760, medium: 920, wide: 1120 }[width], mx: 'auto', px: { xs: 2, md: 3 } }}>{children}</Box>
+      <Box
+        sx={{
+          maxWidth: { narrow: 760, medium: 920, wide: 1120 }[width],
+          mx: 'auto',
+          px: { xs: 2, md: 3 },
+        }}
+      >
+        {children}
+      </Box>
     </Box>
   );
 }

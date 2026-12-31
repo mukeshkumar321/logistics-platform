@@ -4,7 +4,10 @@
   "projectType": "library",
   "tags": ["type:shared", "scope:shared"],
   "targets": {
-    "test": { "executor": "@nx/jest:jest", "options": { "jestConfig": "packages/utils/jest.config.ts" } },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": { "jestConfig": "packages/utils/jest.config.ts" }
+    },
     "lint": { "executor": "@nx/eslint:lint" }
   }
 }

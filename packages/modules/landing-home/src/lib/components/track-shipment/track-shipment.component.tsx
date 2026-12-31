@@ -1,23 +1,44 @@
 import { useState } from 'react';
-import { Button, Card, Section, Stack, StatusBadge, Text, TextField } from '@product/shared-components';
-import type { StatusColor } from '@product/shared-components';
-import { useConfiguration, useLocale, useMutation, useTranslations } from '@product/portal-sdk';
+import {
+  Button,
+  Card,
+  Section,
+  Stack,
+  StatusBadge,
+  Text,
+  TextField,
+} from '@product/shared-components';
+import {
+  useConfiguration,
+  useLocale,
+  useMutation,
+  useTranslations,
+  type ComponentProps,
+} from '@product/portal-sdk';
 import type { PublicShipment } from './track-shipment.datasource';
+import type { TrackShipmentConfiguration } from './track-shipment.types';
 
-export function TrackShipment() {
-  const { statusColors } = useConfiguration<{ statusColors: Record<string, StatusColor> }>();
-  const translations = useTranslations();
+export function TrackShipment({ id }: ComponentProps) {
+  const { configuration } = useConfiguration<TrackShipmentConfiguration>(id);
+  const { statusColors } = configuration;
+  const translations = useTranslations(id);
   const locale = useLocale();
   const [query, setQuery] = useState('');
-  const { trigger, reset } = useMutation<PublicShipment | null, string>();
+  const { trigger, reset } = useMutation<PublicShipment | null, string>(id);
   const [result, setResult] = useState<PublicShipment | null>(null);
   const [error, setError] = useState<string>();
 
-  const statusLabel = (status: string) => translations[`status.${status}`] ?? status;
+  const statusLabel = (status: string) =>
+    translations[`status.${status}`] ?? status;
   const formatDate = (iso: string) =>
-    new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(iso));
+    new Intl.DateTimeFormat(locale, {
+      dateStyle: 'medium',
+      timeZone: 'UTC',
+    }).format(new Date(iso));
   const latestUpdate = ({ latest }: PublicShipment) =>
-    latest ? `${statusLabel(latest.status)} — ${latest.location}${latest.notes ? ` (${latest.notes})` : ''}` : translations.noUpdates;
+    latest
+      ? `${statusLabel(latest.status)} — ${latest.location}${latest.notes ? ` (${latest.notes})` : ''}`
+      : translations.noUpdates;
 
   const search = async () => {
     if (!query.trim()) return;
@@ -36,8 +57,12 @@ export function TrackShipment() {
     <Section id="track" width="narrow">
       <Stack gap={3}>
         <Stack align="center" gap={1}>
-          <Text variant="heading" align="center">{translations.title}</Text>
-          <Text variant="lead" muted align="center">{translations.subtitle}</Text>
+          <Text variant="heading" align="center">
+            {translations.title}
+          </Text>
+          <Text variant="lead" muted align="center">
+            {translations.subtitle}
+          </Text>
         </Stack>
         <Stack direction="row" gap={2} align="start">
           <TextField
@@ -49,14 +74,31 @@ export function TrackShipment() {
             onEnter={search}
             error={error}
           />
-          <Button size="large" onClick={search} disabled={!query.trim()}>{translations.button}</Button>
+          <Button size="large" onClick={search} disabled={!query.trim()}>
+            {translations.button}
+          </Button>
         </Stack>
         {result && (
-          <Card title={result.reference} action={<StatusBadge label={statusLabel(result.status)} color={statusColors[result.status]} />}>
+          <Card
+            title={result.reference}
+            action={
+              <StatusBadge
+                label={statusLabel(result.status)}
+                color={statusColors[result.status]}
+              />
+            }
+          >
             <Stack gap={1.5}>
-              <Text><b>{translations.route}</b> {result.origin} → {result.destination}</Text>
-              <Text><b>{translations.eta}</b> {formatDate(result.plannedDelivery)}</Text>
-              <Text muted>{translations.update} {latestUpdate(result)}</Text>
+              <Text>
+                <b>{translations.route}</b> {result.origin} →{' '}
+                {result.destination}
+              </Text>
+              <Text>
+                <b>{translations.eta}</b> {formatDate(result.plannedDelivery)}
+              </Text>
+              <Text muted>
+                {translations.update} {latestUpdate(result)}
+              </Text>
             </Stack>
           </Card>
         )}

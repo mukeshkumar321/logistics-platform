@@ -11,13 +11,13 @@ are mostly configuration, not new code.
 
 ## Tech stack
 
-| Area | Choice |
-|---|---|
-| Monorepo | Nx + Yarn workspaces |
-| Frontend | Next.js 15 (pages router), React 18, TypeScript |
-| UI | MUI behind our own `@product/shared-components` (modules never import MUI) |
-| Quality | ESLint with Nx module-boundary rules, Jest, Prettier, Conventional Commits |
-| Planned | NestJS + MongoDB backend, NextAuth + roles, live tracking, CI, Docker |
+| Area     | Choice                                                                     |
+| -------- | -------------------------------------------------------------------------- |
+| Monorepo | Nx + Yarn workspaces                                                       |
+| Frontend | Next.js 15 (pages router), React 18, TypeScript                            |
+| UI       | MUI behind our own `@product/shared-components` (modules never import MUI) |
+| Quality  | ESLint with Nx module-boundary rules, Jest, Prettier, Conventional Commits |
+| Planned  | NestJS + MongoDB backend, NextAuth + roles, live tracking, CI, Docker      |
 
 ## Key ideas
 
@@ -79,29 +79,29 @@ yarn customer-portal:serve       # http://localhost:4201/  (public landing page)
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `yarn operations-portal:serve` / `yarn customer-portal:serve` | Start a portal in dev mode |
-| `yarn operations-portal:build` / `yarn customer-portal:build` | Production build |
-| `yarn mock-server` | Start the mock backend on :5050 (JSON Server) |
-| `yarn typecheck` | TypeScript check for both portals |
-| `yarn test` | Jest specs (SDK, utils, operations shell) |
-| `yarn lint` | ESLint through Nx (includes module-boundary rules) |
-| `yarn format` | Prettier |
-| `yarn nx reset` | Clear the Nx cache if lint or the project graph looks stale |
+| Command                                                       | What it does                                                |
+| ------------------------------------------------------------- | ----------------------------------------------------------- |
+| `yarn operations-portal:serve` / `yarn customer-portal:serve` | Start a portal in dev mode                                  |
+| `yarn operations-portal:build` / `yarn customer-portal:build` | Production build                                            |
+| `yarn mock-server`                                            | Start the mock backend on :5050 (JSON Server)               |
+| `yarn typecheck`                                              | TypeScript check for both portals                           |
+| `yarn test`                                                   | Jest specs (SDK, utils, operations shell)                   |
+| `yarn lint`                                                   | ESLint through Nx (includes module-boundary rules)          |
+| `yarn format`                                                 | Prettier                                                    |
+| `yarn nx reset`                                               | Clear the Nx cache if lint or the project graph looks stale |
 
 ## Configuration (per portal `.env`)
 
-| Variable | Purpose |
-|---|---|
-| `CONFIGURATION` | Which configuration package the portal uses (`operations` / `customer`) |
-| `NEXT_PUBLIC_CUSTOMER_PORTAL_URL`, `NEXT_PUBLIC_OPERATIONS_PORTAL_URL` | Customer portal (landing page): where the login buttons point |
-| `NEXT_PUBLIC_BACKEND_URL` | Backend base URL (used by `@product/http` datasources and the config API), e.g. `http://localhost:5050` |
-| `CONFIG_SOURCE` | `api` = on every request fetch `GET <backend>/config/<portal>` and let it override the bundled config key by key (routes, layouts, translation strings). Unset = bundled only. If the API is down the bundled config is used |
-| `PATH_BASED`, `PATH_BASED_PREFIX` | Serve the portal under a path prefix |
-| `NEXT_PUBLIC_THEME_BRAND` | `default` \| `forest` \| `sapphire` (add brands in `shared-components/src/lib/theme/themes.ts`) |
-| `NEXT_PUBLIC_THEME_FONT` | `system` \| `poppins` \| `serif` \| `mono` |
-| `NEXT_PUBLIC_THEME_CORNER` | `sharp` \| `rounded` \| `pill` |
+| Variable                                                               | Purpose                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CONFIGURATION`                                                        | Which configuration package the portal uses (`operations` / `customer`)                                                                                                                                                      |
+| `NEXT_PUBLIC_CUSTOMER_PORTAL_URL`, `NEXT_PUBLIC_OPERATIONS_PORTAL_URL` | Customer portal (landing page): where the login buttons point                                                                                                                                                                |
+| `NEXT_PUBLIC_BACKEND_URL`                                              | Backend base URL (used by `@product/http` datasources and the config API), e.g. `http://localhost:5050`                                                                                                                      |
+| `CONFIG_SOURCE`                                                        | `api` = on every request fetch `GET <backend>/config/<portal>` and let it override the bundled config key by key (routes, layouts, translation strings). Unset = bundled only. If the API is down the bundled config is used |
+| `PATH_BASED`, `PATH_BASED_PREFIX`                                      | Serve the portal under a path prefix                                                                                                                                                                                         |
+| `NEXT_PUBLIC_THEME_BRAND`                                              | `default` \| `forest` \| `sapphire` (add brands in `shared-components/src/lib/theme/themes.ts`)                                                                                                                              |
+| `NEXT_PUBLIC_THEME_FONT`                                               | `system` \| `poppins` \| `serif` \| `mono`                                                                                                                                                                                   |
+| `NEXT_PUBLIC_THEME_CORNER`                                             | `sharp` \| `rounded` \| `pill`                                                                                                                                                                                               |
 
 ## Backend and runtime config
 

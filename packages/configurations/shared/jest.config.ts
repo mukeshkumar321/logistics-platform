@@ -1,1 +1,5 @@
-export default { displayName: 'configurations-shared', preset: 'ts-jest', testEnvironment: 'node' };
+export default {
+  displayName: 'configurations-shared',
+  preset: 'ts-jest',
+  testEnvironment: 'node',
+};

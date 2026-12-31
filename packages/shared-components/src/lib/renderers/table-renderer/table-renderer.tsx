@@ -19,15 +19,26 @@ export function TableRenderer<Row extends Record<string, unknown>>({
   const columns = fields.map((f) => ({
     key: f.field,
     header: labelFor(f, translations),
-    align: f.align ?? (f.type === 'currency' || f.type === 'number' ? ('right' as const) : undefined),
+    align:
+      f.align ??
+      (f.type === 'currency' || f.type === 'number'
+        ? ('right' as const)
+        : undefined),
   }));
 
   return (
     <Table
       columns={columns}
       rows={data}
-      getRowKey={(row, i) => String(row[configuration.rowKey ?? fields[0].field] ?? i)}
-      renderCell={(row, col) => formatField(fields.find((f) => f.field === col.key)!, row)}
+      getRowKey={(row, i) =>
+        String(row[configuration.rowKey ?? fields[0].field] ?? i)
+      }
+      renderCell={(row, col) =>
+        formatField(
+          fields.find((f) => f.field === col.key)!,
+          row,
+        )
+      }
       onRowClick={onRowClick}
       emptyMessage={configuration.emptyMessage}
     />

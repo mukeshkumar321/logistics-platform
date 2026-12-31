@@ -1,0 +1,9 @@
+node_modules
+.next
+.nx
+dist
+coverage
+yarn.lock
+*.tsbuildinfo
+next-env.d.ts
+packages/configurations/*/src/lib/fallback

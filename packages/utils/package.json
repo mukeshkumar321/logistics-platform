@@ -1,1 +1,5 @@
-{ "name": "@product/utils", "version": "0.0.1", "private": true }
+{
+  "name": "@product/utils",
+  "version": "0.0.1",
+  "private": true
+}

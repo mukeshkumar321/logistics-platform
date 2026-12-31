@@ -1,1 +1,8 @@
-{ "name": "@product/operations-portal", "version": "0.0.1", "private": true, "scripts": { "start": "next start" } }
+{
+  "name": "@product/operations-portal",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "start": "next start"
+  }
+}

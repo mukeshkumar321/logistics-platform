@@ -11,9 +11,16 @@ import tseslint from 'typescript-eslint';
  *   scope:<portal> -> same scope or scope:shared   (operations / customer code never import each other)
  */
 
-const noMui = { group: ['@mui/*', '@emotion/*'], message: 'UI libraries are only used inside shared-components/base and /theme. Import from @product/shared-components instead.' };
-const restrict = (...patterns) => ({ 'no-restricted-imports': ['error', { patterns: patterns }] });
-const layer = (dir) => `packages/shared-components/src/lib/${dir}/**/*.{ts,tsx}`;
+const noMui = {
+  group: ['@mui/*', '@emotion/*'],
+  message:
+    'UI libraries are only used inside shared-components/base and /theme. Import from @product/shared-components instead.',
+};
+const restrict = (...patterns) => ({
+  'no-restricted-imports': ['error', { patterns: patterns }],
+});
+const layer = (dir) =>
+  `packages/shared-components/src/lib/${dir}/**/*.{ts,tsx}`;
 
 /**
  * shared-components layers:  theme <- base <- components <- renderers   (a layer only imports the ones to its left)
@@ -21,14 +28,55 @@ const layer = (dir) => `packages/shared-components/src/lib/${dir}/**/*.{ts,tsx}`
  */
 const layerRules = [
   { files: ['**/*.ts', '**/*.tsx'], rules: restrict(noMui) },
-  { files: [layer('base')], rules: restrict({ group: ['../../components', '../../components/**', '../../renderers', '../../renderers/**'], message: 'base/ is the lowest layer: it cannot import components/ or renderers/.' }) },
-  { files: [layer('theme')], rules: restrict({ group: ['../base', '../base/**', '../components', '../components/**', '../renderers', '../renderers/**'], message: 'theme/ cannot import other layers.' }) },
-  { files: [layer('components')], rules: restrict(noMui, { group: ['../../renderers', '../../renderers/**'], message: 'components/ cannot import renderers/.' }) },
+  {
+    files: [layer('base')],
+    rules: restrict({
+      group: [
+        '../../components',
+        '../../components/**',
+        '../../renderers',
+        '../../renderers/**',
+      ],
+      message:
+        'base/ is the lowest layer: it cannot import components/ or renderers/.',
+    }),
+  },
+  {
+    files: [layer('theme')],
+    rules: restrict({
+      group: [
+        '../base',
+        '../base/**',
+        '../components',
+        '../components/**',
+        '../renderers',
+        '../renderers/**',
+      ],
+      message: 'theme/ cannot import other layers.',
+    }),
+  },
+  {
+    files: [layer('components')],
+    rules: restrict(noMui, {
+      group: ['../../renderers', '../../renderers/**'],
+      message: 'components/ cannot import renderers/.',
+    }),
+  },
   { files: [layer('renderers')], rules: restrict(noMui) },
 ];
 
 export default [
-  { ignores: ['**/dist', '**/.next', '**/node_modules', '**/*.tsbuildinfo', '**/next-env.d.ts', '**/next.config.js', 'jest.preset.js'] },
+  {
+    ignores: [
+      '**/dist',
+      '**/.next',
+      '**/node_modules',
+      '**/*.tsbuildinfo',
+      '**/next-env.d.ts',
+      '**/next.config.js',
+      'jest.preset.js',
+    ],
+  },
   ...tseslint.configs.recommended,
   { plugins: { '@nx': nx } },
   {
@@ -40,19 +88,55 @@ export default [
           enforceBuildableLibDependency: false,
           allow: [],
           depConstraints: [
-            { sourceTag: 'type:app', onlyDependOnLibsWithTags: ['type:config', 'type:sdk', 'type:shared'] },
-            { sourceTag: 'type:config', onlyDependOnLibsWithTags: ['type:module', 'type:config', 'type:sdk', 'type:shared'] },
-            { sourceTag: 'type:module', onlyDependOnLibsWithTags: ['type:sdk', 'type:shared'] },
-            { sourceTag: 'type:sdk', onlyDependOnLibsWithTags: ['type:shared'] },
-            { sourceTag: 'type:shared', onlyDependOnLibsWithTags: ['type:shared'] },
-            { sourceTag: 'scope:operations', onlyDependOnLibsWithTags: ['scope:operations', 'scope:shared'] },
-            { sourceTag: 'scope:customer', onlyDependOnLibsWithTags: ['scope:customer', 'scope:shared'] },
-            { sourceTag: 'scope:shared', onlyDependOnLibsWithTags: ['scope:shared'] },
+            {
+              sourceTag: 'type:app',
+              onlyDependOnLibsWithTags: [
+                'type:config',
+                'type:sdk',
+                'type:shared',
+              ],
+            },
+            {
+              sourceTag: 'type:config',
+              onlyDependOnLibsWithTags: [
+                'type:module',
+                'type:config',
+                'type:sdk',
+                'type:shared',
+              ],
+            },
+            {
+              sourceTag: 'type:module',
+              onlyDependOnLibsWithTags: ['type:sdk', 'type:shared'],
+            },
+            {
+              sourceTag: 'type:sdk',
+              onlyDependOnLibsWithTags: ['type:shared'],
+            },
+            {
+              sourceTag: 'type:shared',
+              onlyDependOnLibsWithTags: ['type:shared'],
+            },
+            {
+              sourceTag: 'scope:operations',
+              onlyDependOnLibsWithTags: ['scope:operations', 'scope:shared'],
+            },
+            {
+              sourceTag: 'scope:customer',
+              onlyDependOnLibsWithTags: ['scope:customer', 'scope:shared'],
+            },
+            {
+              sourceTag: 'scope:shared',
+              onlyDependOnLibsWithTags: ['scope:shared'],
+            },
           ],
         },
       ],
       '@typescript-eslint/no-explicit-any': 'warn',
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_' },
+      ],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
     },
   },

@@ -1,1 +1,5 @@
-{ "name": "@product/logger", "version": "0.0.1", "private": true }
+{
+  "name": "@product/logger",
+  "version": "0.0.1",
+  "private": true
+}

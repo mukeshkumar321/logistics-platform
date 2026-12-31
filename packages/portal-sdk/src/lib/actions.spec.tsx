@@ -9,11 +9,31 @@ const push = jest.fn();
 jest.mock('next/router', () => ({ useRouter: () => ({ push, asPath: '/' }) }));
 
 const routes: SegmentsType = {
-  root: { id: 'root', path: '', name: 'root', type: 'RowLayout', isActive: true, props: {}, children: ['R.Login'] },
-  'R.Login': { id: 'R.Login', path: '/login', name: 'Login', type: 'RowLayout', isActive: true, props: {} },
+  root: {
+    id: 'root',
+    path: '',
+    name: 'root',
+    type: 'RowLayout',
+    isActive: true,
+    props: {},
+    children: ['R.Login'],
+  },
+  'R.Login': {
+    id: 'R.Login',
+    path: '/login',
+    name: 'Login',
+    type: 'RowLayout',
+    isActive: true,
+    props: {},
+  },
 };
-const wrapper = ({ children }: { children: ReactNode }) => <ConfigOverridesProvider overrides={{ routes }}>{children}</ConfigOverridesProvider>;
-const runner = () => renderHook(() => useActionRunner(), { wrapper }).result.current;
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <ConfigOverridesProvider overrides={{ routes }}>
+    {children}
+  </ConfigOverridesProvider>
+);
+const runner = () =>
+  renderHook(() => useActionRunner(), { wrapper }).result.current;
 
 beforeEach(() => push.mockReset());
 
@@ -24,7 +44,9 @@ describe('useActionRunner', () => {
   });
 
   it('ignores a navigate target that is not a route (and warns)', () => {
-    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const warn = jest
+      .spyOn(console, 'warn')
+      .mockImplementation(() => undefined);
     runner()({ type: 'navigate', target: 'R.Missing' });
     expect(push).not.toHaveBeenCalled();
     expect(warn).toHaveBeenCalled();
@@ -42,7 +64,11 @@ describe('useActionRunner', () => {
   it('opens an external link in a new tab without leaking the opener', () => {
     const open = jest.spyOn(window, 'open').mockImplementation(() => null);
     runner()({ type: 'external', url: 'https://example.com' });
-    expect(open).toHaveBeenCalledWith('https://example.com', '_blank', 'noopener,noreferrer');
+    expect(open).toHaveBeenCalledWith(
+      'https://example.com',
+      '_blank',
+      'noopener,noreferrer',
+    );
     open.mockRestore();
   });
 

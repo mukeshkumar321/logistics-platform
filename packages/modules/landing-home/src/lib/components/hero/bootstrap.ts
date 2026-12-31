@@ -1,8 +1,28 @@
-import type { ComponentExportModel } from '@product/portal-sdk';
-import { HERO_CONFIGURATION } from './hero.configuration';
+import type {
+  ComponentExportModel,
+  ConfigurationExportModel,
+  TranslationExportModel,
+} from '@product/portal-sdk';
+import { heroFallbackConfig } from './hero.configuration';
+import fallbackTranslations from './hero.translations.json';
+import deDeTranslations from './hero.translations.de-de.json';
 import { Hero } from './hero.component';
-import translations from './hero.translations.json';
-import deDeStrings from './hero.translations.de-de.json';
+
+export const HERO_CONFIGURATION: ConfigurationExportModel = {
+  type: 'CONFIGURATION',
+  id: 'LandingHome.Hero.Configuration',
+  displayName: 'Hero',
+  value: heroFallbackConfig,
+};
+
+export const HERO_TRANSLATIONS: TranslationExportModel = {
+  type: 'TRANSLATION',
+  id: 'LandingHome.Hero.Translations',
+  value: {
+    fallback: fallbackTranslations,
+    'de-de': deDeTranslations,
+  },
+};
 
 export const HERO_COMPONENT: ComponentExportModel = {
   type: 'COMPONENT',
@@ -10,6 +30,6 @@ export const HERO_COMPONENT: ComponentExportModel = {
   component: Hero,
   defaults: {
     configuration: HERO_CONFIGURATION,
-    translations: { value: translations, locales: { 'de-de': deDeStrings } },
+    translation: HERO_TRANSLATIONS,
   },
 };

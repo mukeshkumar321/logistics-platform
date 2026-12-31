@@ -17,6 +17,7 @@ docs/                         you are here
 ```
 
 ## How a screen appears
+
 1. `pages/[[...slug]].tsx` catches every URL and hands it to the registry's `PortalRenderer`.
 2. The renderer matches the URL to a segment in the portal's `routes.ts`.
 3. The segment points at a layout (layouts, bundled or from Mongo) — a list of elements, each naming a component id.
@@ -29,6 +30,7 @@ Routes and layouts live in the configuration packages today; the plan is to serv
 Routes, layouts and translation strings are JSON. The base is bundled in code (config packages' `fallback/*.json`; component `*.translations.json`). The sibling repo `config-product` is seeded into MongoDB and the backend serves it at `/config/<portal>`. Each page's `getServerSideProps` calls `loadPortalConfig(portal, bundled)`: with `CONFIG_SOURCE=api` the Mongo entries override the bundled ones key by key; if the API is down the bundled config is used. `PortalRenderer` renders the merged config; each component is rendered inside its own scope and reads strings, configuration and its datasource through hooks (see Plug and play in CONVENTIONS). The backend is the JSON Server mock today (`apps/mock-server`), the NestJS + MongoDB API later; both share types from `@product/contracts`.
 
 ## What portal-sdk is responsible for
+
 The runtime only (the UI kit is `shared-components`, business screens are modules): module registry and `PortalRenderer`; component scope hooks (`useTranslations`, `useConfiguration`, `useFetch`/`useMutation`); route-id helpers (`useRouteHref`, `useCurrentRoute`); the action runner; events; permissions; document title and not-found handling; `loadPortalConfig` (server side). Planned, as in code-life: auth, breadcrumbs, server-side dependency resolver, richer layouts.
 
 ## App shell
@@ -36,17 +38,19 @@ The runtime only (the UI kit is `shared-components`, business screens are module
 A portal's shell is configuration too. The root layout (`Core.CoreLayout.Configuration`) can contain an `Outlet` element — the place where the matched route's page renders. Operations uses it: header on top, then a row layout of sidebar + Outlet (`OperationsCore.BodyLayout.Configuration`). Layouts accept `direction: "row"`, `grow` and `fullHeight`. A portal whose root layout has no Outlet (customer, for now) gets a simple top menu built from its routes. The header only places components listed in its configuration (brand, notifications, user menu — each its own component, each with its own configuration). Sidebar items are `{ key, position, icon, target (route id), action, permissions }` plus options (`collapsible`, `collapsedByDefault`, `collapsedOnRoutes`). Nothing in the shell is hard-coded, so a client changes it from `config-product`.
 
 ## Dependency rules (enforced by ESLint)
-| Type | May depend on |
-|---|---|
-| `type:app` | config, sdk, shared |
-| `type:config` | module, config, sdk, shared |
+
+| Type          | May depend on                          |
+| ------------- | -------------------------------------- |
+| `type:app`    | config, sdk, shared                    |
+| `type:config` | module, config, sdk, shared            |
 | `type:module` | sdk, shared — **never another module** |
-| `type:sdk` | shared |
-| `type:shared` | shared |
+| `type:sdk`    | shared                                 |
+| `type:shared` | shared                                 |
 
 `scope:operations` and `scope:customer` code never import each other; all may use `scope:shared`.
 Each project declares one `type:*` and one `scope:*` tag in its `project.json`.
 
 ## Multi-tenancy / branding
+
 Theme is chosen per deployment through `NEXT_PUBLIC_THEME_BRAND|FONT|CORNER`; add a brand in
 `shared-components/src/lib/theme/themes.ts`. Tenant-specific routes/layouts come from the configuration selected by `CONFIGURATION=<portal>`.

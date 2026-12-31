@@ -3,5 +3,12 @@
   "sourceRoot": "packages/modules/landing-home/src",
   "projectType": "library",
   "tags": ["type:module", "scope:customer"],
-  "targets": { "test": { "executor": "@nx/jest:jest", "options": { "jestConfig": "packages/modules/landing-home/jest.config.ts" } } }
+  "targets": {
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "packages/modules/landing-home/jest.config.ts"
+      }
+    }
+  }
 }

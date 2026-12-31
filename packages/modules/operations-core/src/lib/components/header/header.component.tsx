@@ -1,9 +1,15 @@
 import { Stack, Surface } from '@product/shared-components';
-import { Slot, useConfiguration, usePermissions } from '@product/portal-sdk';
-import type { HeaderConfiguration, HeaderElement } from './header.configuration';
+import {
+  Slot,
+  useConfiguration,
+  usePermissions,
+  type ComponentProps,
+} from '@product/portal-sdk';
+import type { HeaderConfiguration, HeaderElement } from './header.types';
 
-export function Header() {
-  const { elements } = useConfiguration<HeaderConfiguration>();
+export function Header({ id }: ComponentProps) {
+  const { configuration } = useConfiguration<HeaderConfiguration>(id);
+  const { elements } = configuration;
   const { has } = usePermissions();
   const section = (name: HeaderElement['section']) =>
     elements
@@ -14,8 +20,12 @@ export function Header() {
   return (
     <Surface as="header" border="bottom" px={3} py={1.5}>
       <Stack direction="row" align="center" justify="between" gap={2}>
-        <Stack direction="row" align="center" gap={2}>{section('left')}</Stack>
-        <Stack direction="row" align="center" gap={1}>{section('right')}</Stack>
+        <Stack direction="row" align="center" gap={2}>
+          {section('left')}
+        </Stack>
+        <Stack direction="row" align="center" gap={1}>
+          {section('right')}
+        </Stack>
       </Stack>
     </Surface>
   );

@@ -14,25 +14,55 @@
     "jsx": "preserve",
     "paths": {
       "@product/contracts": ["./packages/contracts/src/index.ts"],
-      "@product/landing-home-module": ["./packages/modules/landing-home/src/index.ts"],
-      "@product/shared-components": ["./packages/shared-components/src/index.ts"],
-      "@product/operations-dispatch-module": ["./packages/modules/operations-dispatch/src/index.ts"],
-      "@product/operations-fleet-module": ["./packages/modules/operations-fleet/src/index.ts"],
-      "@product/operations-customers-module": ["./packages/modules/operations-customers/src/index.ts"],
-      "@product/operations-dashboard-module": ["./packages/modules/operations-dashboard/src/index.ts"],
-      "@product/operations-administration-module": ["./packages/modules/operations-administration/src/index.ts"],
-      "@product/operations-notifications-module": ["./packages/modules/operations-notifications/src/index.ts"],
-      "@product/operations-reports-module": ["./packages/modules/operations-reports/src/index.ts"],
-      "@product/operations-core-module": ["./packages/modules/operations-core/src/index.ts"],
-      "@product/operations-shipments-module": ["./packages/modules/operations-shipments/src/index.ts"],
-      "@product/customer-tracking-module": ["./packages/modules/customer-tracking/src/index.ts"],
+      "@product/landing-home-module": [
+        "./packages/modules/landing-home/src/index.ts"
+      ],
+      "@product/shared-components": [
+        "./packages/shared-components/src/index.ts"
+      ],
+      "@product/operations-dispatch-module": [
+        "./packages/modules/operations-dispatch/src/index.ts"
+      ],
+      "@product/operations-fleet-module": [
+        "./packages/modules/operations-fleet/src/index.ts"
+      ],
+      "@product/operations-customers-module": [
+        "./packages/modules/operations-customers/src/index.ts"
+      ],
+      "@product/operations-dashboard-module": [
+        "./packages/modules/operations-dashboard/src/index.ts"
+      ],
+      "@product/operations-administration-module": [
+        "./packages/modules/operations-administration/src/index.ts"
+      ],
+      "@product/operations-notifications-module": [
+        "./packages/modules/operations-notifications/src/index.ts"
+      ],
+      "@product/operations-reports-module": [
+        "./packages/modules/operations-reports/src/index.ts"
+      ],
+      "@product/operations-core-module": [
+        "./packages/modules/operations-core/src/index.ts"
+      ],
+      "@product/operations-shipments-module": [
+        "./packages/modules/operations-shipments/src/index.ts"
+      ],
+      "@product/customer-tracking-module": [
+        "./packages/modules/customer-tracking/src/index.ts"
+      ],
       "@product/logger": ["./packages/logger/src/index.ts"],
       "@product/http": ["./packages/http/src/index.ts"],
       "@product/utils": ["./packages/utils/src/index.ts"],
       "@product/portal-sdk": ["./packages/portal-sdk/src/lib/index.ts"],
-      "@product/configurations-shared": ["./packages/configurations/shared/src/index.ts"],
-      "@product/configurations-operations": ["./packages/configurations/operations/src/index.ts"],
-      "@product/configurations-customer": ["./packages/configurations/customer/src/index.ts"]
+      "@product/configurations-shared": [
+        "./packages/configurations/shared/src/index.ts"
+      ],
+      "@product/configurations-operations": [
+        "./packages/configurations/operations/src/index.ts"
+      ],
+      "@product/configurations-customer": [
+        "./packages/configurations/customer/src/index.ts"
+      ]
     }
   },
   "exclude": ["node_modules", "dist"]

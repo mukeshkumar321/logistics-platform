@@ -11,19 +11,43 @@ const variants = {
 } as const;
 
 const variantSx = {
-  display: { fontWeight: 800, lineHeight: 1.1, letterSpacing: '-0.02em', fontSize: { xs: '2.2rem', md: '3.5rem' } },
-  heading: { fontWeight: 700, letterSpacing: '-0.01em', fontSize: { xs: '1.6rem', md: '2.125rem' } },
+  display: {
+    fontWeight: 800,
+    lineHeight: 1.1,
+    letterSpacing: '-0.02em',
+    fontSize: { xs: '2.2rem', md: '3.5rem' },
+  },
+  heading: {
+    fontWeight: 700,
+    letterSpacing: '-0.01em',
+    fontSize: { xs: '1.6rem', md: '2.125rem' },
+  },
   lead: { fontWeight: 400, lineHeight: 1.5 },
 } as const;
 
-export function Text({ children, variant = 'body', muted, error, align, inverse }: TextProps) {
+export function Text({
+  children,
+  variant = 'body',
+  muted,
+  error,
+  align,
+  inverse,
+}: TextProps) {
   const color = error ? 'error.main' : muted ? 'text.secondary' : undefined;
   const sx = {
-    ...(variant === 'display' || variant === 'heading' || variant === 'lead' ? variantSx[variant] : {}),
+    ...(variant === 'display' || variant === 'heading' || variant === 'lead'
+      ? variantSx[variant]
+      : {}),
     ...(inverse && { opacity: 0.88, color: 'inherit' }),
   };
   return (
-    <Typography component="div" variant={variants[variant]} color={color} textAlign={align} sx={sx}>
+    <Typography
+      component="div"
+      variant={variants[variant]}
+      color={color}
+      textAlign={align}
+      sx={sx}
+    >
       {children}
     </Typography>
   );

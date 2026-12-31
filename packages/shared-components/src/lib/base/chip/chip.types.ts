@@ -1,1 +1,5 @@
-export type ChipProps = { label: string; textColor?: string; backgroundColor?: string };
+export type ChipProps = {
+  label: string;
+  textColor?: string;
+  backgroundColor?: string;
+};

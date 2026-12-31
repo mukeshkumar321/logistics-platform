@@ -1,24 +1,57 @@
-import { loadPortalConfig, matchRoute, stripPrefix, type PortalConfig } from './config';
+import {
+  loadPortalConfig,
+  matchRoute,
+  stripPrefix,
+  type PortalConfig,
+} from './config';
 import type { SegmentsType } from './router';
 
 const routes: SegmentsType = {
-  root: { path: '', type: 'RowLayout', isActive: true, props: {}, name: 'root', id: 'root', children: ['A.Home.Route', 'A.Fleet.Route'] },
-  'A.Home.Route': { path: '/', type: 'RowLayout', isActive: true, props: { configuration: 'home' }, name: 'Home', id: 'A.Home.Route' },
-  'A.Fleet.Route': { path: '/fleet', type: 'RowLayout', isActive: true, props: { configuration: 'fleet' }, name: 'Fleet', id: 'A.Fleet.Route' },
+  root: {
+    path: '',
+    type: 'RowLayout',
+    isActive: true,
+    props: {},
+    name: 'root',
+    id: 'root',
+    children: ['A.Home.Route', 'A.Fleet.Route'],
+  },
+  'A.Home.Route': {
+    path: '/',
+    type: 'RowLayout',
+    isActive: true,
+    props: { configuration: 'home' },
+    name: 'Home',
+    id: 'A.Home.Route',
+  },
+  'A.Fleet.Route': {
+    path: '/fleet',
+    type: 'RowLayout',
+    isActive: true,
+    props: { configuration: 'fleet' },
+    name: 'Fleet',
+    id: 'A.Fleet.Route',
+  },
 };
-const fallback: PortalConfig = { routes, layouts: { home: { elements: [] }, fleet: { elements: [] } } };
+const fallback: PortalConfig = {
+  routes,
+  layouts: { home: { elements: [] }, fleet: { elements: [] } },
+};
 
 describe('matchRoute', () => {
   it('matches by path, ignoring trailing slash, query and hash', () => {
     expect(matchRoute(routes, '/fleet/?a=1#x')?.id).toBe('A.Fleet.Route');
     expect(matchRoute(routes, '/')?.id).toBe('A.Home.Route');
   });
-  it('returns undefined for unknown paths', () => expect(matchRoute(routes, '/nope')).toBeUndefined());
+  it('returns undefined for unknown paths', () =>
+    expect(matchRoute(routes, '/nope')).toBeUndefined());
 });
 
 describe('stripPrefix', () => {
   const env = { ...process.env };
-  afterEach(() => { process.env = { ...env }; });
+  afterEach(() => {
+    process.env = { ...env };
+  });
   it('removes the prefix only when path based', () => {
     process.env.PATH_BASED = 'true';
     process.env.PATH_BASED_PREFIX = '/portal/ops';
@@ -57,26 +90,41 @@ describe('loadPortalConfig', () => {
     fetchMock.mockResolvedValue({
       ok: true,
       json: async () => ({
-        routes: { 'A.Fleet.Route': { ...routes['A.Fleet.Route'], name: 'Vehicles' } },
+        routes: {
+          'A.Fleet.Route': { ...routes['A.Fleet.Route'], name: 'Vehicles' },
+        },
         layouts: { fleet: { elements: [{ id: 'x', type: 'X' }] } },
         translations: { 'A.X.Component': { title: 'Hallo' } },
         configurations: { 'A.X.Configuration': { color: 'red' } },
       }),
     });
     const config = await loadPortalConfig('ops', fallback);
-    expect(fetchMock).toHaveBeenCalledWith('http://backend/config/ops?locale=de-de', { cache: 'no-store' });
+    expect(fetchMock).toHaveBeenCalledWith(
+      'http://backend/config/ops?locale=de-de',
+      { cache: 'no-store' },
+    );
     expect(config.routes['A.Fleet.Route'].name).toBe('Vehicles');
     expect(config.routes['A.Home.Route'].name).toBe('Home');
     expect(config.layouts.fleet.elements).toHaveLength(1);
     expect(config.layouts.home).toBe(fallback.layouts.home);
-    expect(config.translations).toEqual({ 'A.X.Component': { title: 'Hallo' } });
-    expect(config.configurations).toEqual({ 'A.X.Configuration': { color: 'red' } });
+    expect(config.translations).toEqual({
+      'A.X.Component': { title: 'Hallo' },
+    });
+    expect(config.configurations).toEqual({
+      'A.X.Configuration': { color: 'red' },
+    });
   });
 
   it.each([
     ['a network error', () => fetchMock.mockRejectedValue(new Error('down'))],
-    ['an HTTP error', () => fetchMock.mockResolvedValue({ ok: false, status: 503 })],
-    ['an unusable body', () => fetchMock.mockResolvedValue({ ok: true, json: async () => ({}) })],
+    [
+      'an HTTP error',
+      () => fetchMock.mockResolvedValue({ ok: false, status: 503 }),
+    ],
+    [
+      'an unusable body',
+      () => fetchMock.mockResolvedValue({ ok: true, json: async () => ({}) }),
+    ],
   ])('falls back to the bundled config on %s', async (_name, arrange) => {
     arrange();
     const config = await loadPortalConfig('ops', fallback);

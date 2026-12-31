@@ -1,9 +1,22 @@
 import { Box } from '@mui/material';
 import type { SurfaceProps } from './surface.types';
 
-const borderSide = { bottom: 'borderBottom', right: 'borderRight', top: 'borderTop', left: 'borderLeft' } as const;
+const borderSide = {
+  bottom: 'borderBottom',
+  right: 'borderRight',
+  top: 'borderTop',
+  left: 'borderLeft',
+} as const;
 
-export function Surface({ children, as = 'div', tone = 'default', border, width, px, py }: SurfaceProps) {
+export function Surface({
+  children,
+  as = 'div',
+  tone = 'default',
+  border,
+  width,
+  px,
+  py,
+}: SurfaceProps) {
   return (
     <Box
       component={as}

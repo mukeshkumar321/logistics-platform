@@ -1,1 +1,5 @@
-{ "name": "@product/portal-sdk", "version": "0.0.1", "private": true }
+{
+  "name": "@product/portal-sdk",
+  "version": "0.0.1",
+  "private": true
+}

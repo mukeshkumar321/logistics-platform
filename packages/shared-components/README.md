@@ -15,12 +15,13 @@ src/lib/
 Each component has its own folder: `<name>.tsx`, `<name>.types.ts`, `index.ts` (add `<name>.spec.tsx` / stories when test tooling is set up).
 
 ### Where does a new component go?
-| It is… | Put it in |
-|---|---|
-| a plain control that just restyles/wraps MUI (TextField, Dialog, Chip) | `base/` |
-| built from base pieces + our rules/palette (StatusBadge, PageHeader, EmptyState) | `components/` |
-| rendered from a configuration object (FormRenderer, ListRenderer) | `renderers/` |
-| used by one module only | that module's `components/` — promote here when a second module needs it |
+
+| It is…                                                                           | Put it in                                                                |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| a plain control that just restyles/wraps MUI (TextField, Dialog, Chip)           | `base/`                                                                  |
+| built from base pieces + our rules/palette (StatusBadge, PageHeader, EmptyState) | `components/`                                                            |
+| rendered from a configuration object (FormRenderer, ListRenderer)                | `renderers/`                                                             |
+| used by one module only                                                          | that module's `components/` — promote here when a second module needs it |
 
 ## Field config (shared by both renderers)
 
@@ -34,5 +35,6 @@ Status colours: `green red orange yellow purple blue forest neutral`.
 Header/label text comes from the component's translations (`translations[field]`), then `header`, then the field name.
 
 ## Theme
+
 `ThemeProvider` is mounted once in each app's `_app.tsx`. Brand / font / corner come from
 `NEXT_PUBLIC_THEME_BRAND|FONT|CORNER`. Add a brand in `theme/themes.ts`.

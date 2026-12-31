@@ -1,10 +1,16 @@
 import { Button, Logo, Section, Stack, Text } from '@product/shared-components';
-import { useConfiguration, useTranslations } from '@product/portal-sdk';
+import {
+  useConfiguration,
+  useTranslations,
+  type ComponentProps,
+} from '@product/portal-sdk';
 import { CUSTOMER_PORTAL_URL } from '../../portal-urls';
+import type { LandingHeaderConfiguration } from './landing-header.types';
 
-export function LandingHeader() {
-  const { logoSrc } = useConfiguration<{ logoSrc: string }>();
-  const translations = useTranslations();
+export function LandingHeader({ id }: ComponentProps) {
+  const { configuration } = useConfiguration<LandingHeaderConfiguration>(id);
+  const { logoSrc } = configuration;
+  const translations = useTranslations(id);
   return (
     <Section compact>
       <Stack direction="row" justify="between" align="center" wrap gap={2}>
@@ -13,10 +19,18 @@ export function LandingHeader() {
           <Text variant="title">{translations.brand}</Text>
         </Stack>
         <Stack direction="row" align="center" wrap gap={1}>
-          <Button variant="text" href="#features">{translations.features}</Button>
-          <Button variant="text" href="#how">{translations.how}</Button>
-          <Button variant="text" href="#track">{translations.track}</Button>
-          <Button variant="secondary" href={CUSTOMER_PORTAL_URL}>{translations.login}</Button>
+          <Button variant="text" href="#features">
+            {translations.features}
+          </Button>
+          <Button variant="text" href="#how">
+            {translations.how}
+          </Button>
+          <Button variant="text" href="#track">
+            {translations.track}
+          </Button>
+          <Button variant="secondary" href={CUSTOMER_PORTAL_URL}>
+            {translations.login}
+          </Button>
         </Stack>
       </Stack>
     </Section>

@@ -10,12 +10,18 @@ export type PublicShipment = {
   latest?: { status: string; location: string; notes?: string };
 };
 
-const http = createHttpClient({ baseUrl: process.env.NEXT_PUBLIC_BACKEND_URL ?? 'http://localhost:5050' });
+const http = createHttpClient({
+  baseUrl: process.env.NEXT_PUBLIC_BACKEND_URL ?? 'http://localhost:5050',
+});
 
 // TODO: the real backend should expose a dedicated public endpoint that returns only these fields. /
-export const trackPublicShipment = async (trackingNumber: string): Promise<PublicShipment | null> => {
+export const trackPublicShipment = async (
+  trackingNumber: string,
+): Promise<PublicShipment | null> => {
   const reference = encodeURIComponent(trackingNumber.trim().toUpperCase());
-  const [shipment] = await http.get<Shipment[]>(`/shipments?reference=${reference}`);
+  const [shipment] = await http.get<Shipment[]>(
+    `/shipments?reference=${reference}`,
+  );
   if (!shipment) return null;
 
   const [latest] = await http.get<TrackingEvent[]>(
@@ -28,6 +34,10 @@ export const trackPublicShipment = async (trackingNumber: string): Promise<Publi
     origin: shipment.origin,
     destination: shipment.destination,
     plannedDelivery: shipment.plannedDelivery,
-    latest: latest && { status: latest.status, location: latest.location, notes: latest.notes },
+    latest: latest && {
+      status: latest.status,
+      location: latest.location,
+      notes: latest.notes,
+    },
   };
 };

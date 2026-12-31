@@ -1,1 +1,5 @@
-{ "name": "@product/configurations-customer", "version": "0.0.1", "private": true }
+{
+  "name": "@product/configurations-customer",
+  "version": "0.0.1",
+  "private": true
+}

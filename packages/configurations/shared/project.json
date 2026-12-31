@@ -2,10 +2,7 @@
   "name": "configurations-shared",
   "sourceRoot": "packages/configurations/shared/src",
   "projectType": "library",
-  "tags": [
-    "type:config",
-    "scope:shared"
-  ],
+  "tags": ["type:config", "scope:shared"],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",

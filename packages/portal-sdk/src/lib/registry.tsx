@@ -1,7 +1,11 @@
 import { Fragment, useMemo } from 'react';
 import Link from 'next/link';
 import { Stack } from '@product/shared-components';
-import { RegistryContext, Slot, type ComponentRegistry } from './component-scope';
+import {
+  RegistryContext,
+  Slot,
+  type ComponentRegistry,
+} from './component-scope';
 import { matchRoute, type Layouts, type PortalConfig } from './config';
 import type { AppModuleModel } from './module';
 import { usePortalPath } from './navigation';
@@ -10,39 +14,68 @@ import { DocumentTitle, NotFoundMessage } from './portal-ui';
 import type { SegmentsType } from './router';
 
 const buildRegistry = (modules: AppModuleModel[]): ComponentRegistry => {
-  const registry: ComponentRegistry = { components: {}, configurations: {}, datasources: {} };
+  const registry: ComponentRegistry = {
+    components: {},
+    configurations: {},
+    datasources: {},
+  };
   for (const { exports } of modules) {
     for (const item of exports) {
       if (item.type === 'COMPONENT') {
         registry.components[item.id] = item;
         const { configuration, datasource } = item.defaults ?? {};
-        if (configuration) registry.configurations[configuration.id] = configuration.value;
+        if (configuration)
+          registry.configurations[configuration.id] = configuration.value;
         if (datasource) registry.datasources[datasource.id] = datasource.value;
-      } else if (item.type === 'CONFIGURATION') registry.configurations[item.id] = item.value;
-      else if (item.type === 'DATASOURCE') registry.datasources[item.id] = item.value;
+      } else if (item.type === 'CONFIGURATION')
+        registry.configurations[item.id] = item.value;
+      else if (item.type === 'DATASOURCE')
+        registry.datasources[item.id] = item.value;
     }
   }
   return registry;
 };
 
-const hasOutlet = (layouts: Layouts, key: string | undefined, depth = 0): boolean =>
+const hasOutlet = (
+  layouts: Layouts,
+  key: string | undefined,
+  depth = 0,
+): boolean =>
   !!key &&
   depth <= 5 &&
   (layouts[key]?.elements ?? []).some(
-    (el) => el.type === 'Outlet' || ((el.type === 'Layout' || el.type === 'RowLayout') && hasOutlet(layouts, el.configuration, depth + 1)),
+    (el) =>
+      el.type === 'Outlet' ||
+      ((el.type === 'Layout' || el.type === 'RowLayout') &&
+        hasOutlet(layouts, el.configuration, depth + 1)),
   );
 
-const renderLayout = (layouts: Layouts, key: string | undefined, outlet: JSX.Element | null, depth = 0): JSX.Element | null => {
+const renderLayout = (
+  layouts: Layouts,
+  key: string | undefined,
+  outlet: JSX.Element | null,
+  depth = 0,
+): JSX.Element | null => {
   const layout = key ? layouts[key] : undefined;
   if (!layout || depth > 5) return null;
   return (
-    <Stack gap={layout.gap === 'none' ? 0 : 2} direction={layout.direction} grow={layout.grow} fullHeight={layout.fullHeight}>
+    <Stack
+      gap={layout.gap === 'none' ? 0 : 2}
+      direction={layout.direction}
+      grow={layout.grow}
+      fullHeight={layout.fullHeight}
+    >
       {[...(layout.elements ?? [])]
         .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
         .map((el) => {
-          if (el.type === 'Outlet') return <Fragment key={el.id}>{outlet}</Fragment>;
+          if (el.type === 'Outlet')
+            return <Fragment key={el.id}>{outlet}</Fragment>;
           if (el.type === 'Layout' || el.type === 'RowLayout') {
-            return <Fragment key={el.id}>{renderLayout(layouts, el.configuration, outlet, depth + 1)}</Fragment>;
+            return (
+              <Fragment key={el.id}>
+                {renderLayout(layouts, el.configuration, outlet, depth + 1)}
+              </Fragment>
+            );
           }
           return <Slot key={el.id} element={el} />;
         })}
@@ -51,22 +84,37 @@ const renderLayout = (layouts: Layouts, key: string | undefined, outlet: JSX.Ele
 };
 
 export const registry = () => {
-  const state: { options?: Record<string, unknown>; modules: AppModuleModel[]; routes: SegmentsType; layouts: Layouts } = {
+  const state: {
+    options?: Record<string, unknown>;
+    modules: AppModuleModel[];
+    routes: SegmentsType;
+    layouts: Layouts;
+  } = {
     modules: [],
     routes: {},
     layouts: {},
   };
   let componentRegistry: ComponentRegistry | undefined;
 
-  const PortalRenderer = ({ portalConfig }: { portalConfig?: PortalConfig }) => {
+  const PortalRenderer = ({
+    portalConfig,
+  }: {
+    portalConfig?: PortalConfig;
+  }) => {
     const { path, prefix } = usePortalPath();
     const routeMap = portalConfig?.routes ?? state.routes;
     const layouts = portalConfig?.layouts ?? state.layouts;
-    const config = useMemo(() => ({ ...portalConfig, routes: routeMap }), [portalConfig, routeMap]);
+    const config = useMemo(
+      () => ({ ...portalConfig, routes: routeMap }),
+      [portalConfig, routeMap],
+    );
     componentRegistry ??= buildRegistry(state.modules);
 
     const root = routeMap['root'];
-    const routes = (root?.children ?? []).map((id) => ({ id, ...routeMap[id] }));
+    const routes = (root?.children ?? []).map((id) => ({
+      id,
+      ...routeMap[id],
+    }));
     const match = matchRoute(routeMap, path);
 
     const pageProps = { ...root?.props, ...match?.props };
@@ -74,14 +122,34 @@ export const registry = () => {
     const fullWidth = pageProps.fullWidth === true;
 
     const rootKey = root?.props?.configuration as string | undefined;
-    const siteTitle = typeof root?.props?.title === 'string' ? root.props.title : undefined;
-    const titleOverride = typeof match?.props?.title === 'string' ? match.props.title : undefined;
-    const page = match ? renderLayout(layouts, match.props?.configuration as string | undefined, null) : <NotFoundMessage />;
-    const title = <DocumentTitle route={match && { id: match.id, name: match.name, titleOverride }} siteTitle={siteTitle} />;
+    const siteTitle =
+      typeof root?.props?.title === 'string' ? root.props.title : undefined;
+    const titleOverride =
+      typeof match?.props?.title === 'string' ? match.props.title : undefined;
+    const page = match ? (
+      renderLayout(
+        layouts,
+        match.props?.configuration as string | undefined,
+        null,
+      )
+    ) : (
+      <NotFoundMessage />
+    );
+    const title = (
+      <DocumentTitle
+        route={match && { id: match.id, name: match.name, titleOverride }}
+        siteTitle={siteTitle}
+      />
+    );
 
     const shell = hasOutlet(layouts, rootKey);
     const outlet = (
-      <Stack as="main" grow={shell} px={fullWidth ? 0 : 3} py={fullWidth ? 0 : 3}>
+      <Stack
+        as="main"
+        grow={shell}
+        px={fullWidth ? 0 : 3}
+        py={fullWidth ? 0 : 3}
+      >
         {page}
       </Stack>
     );

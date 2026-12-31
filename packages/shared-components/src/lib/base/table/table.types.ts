@@ -1,6 +1,10 @@
 import type { ReactNode } from 'react';
 
-export type TableColumn = { key: string; header: string; align?: 'left' | 'right' | 'center' };
+export type TableColumn = {
+  key: string;
+  header: string;
+  align?: 'left' | 'right' | 'center';
+};
 
 export type TableProps<Row> = {
   columns: TableColumn[];

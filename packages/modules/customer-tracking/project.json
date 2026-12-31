@@ -2,10 +2,7 @@
   "name": "customer-tracking-module",
   "sourceRoot": "packages/modules/customer-tracking/src",
   "projectType": "library",
-  "tags": [
-    "type:module",
-    "scope:customer"
-  ],
+  "tags": ["type:module", "scope:customer"],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",

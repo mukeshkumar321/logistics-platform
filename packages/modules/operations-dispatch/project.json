@@ -2,10 +2,7 @@
   "name": "operations-dispatch-module",
   "sourceRoot": "packages/modules/operations-dispatch/src",
   "projectType": "library",
-  "tags": [
-    "type:module",
-    "scope:operations"
-  ],
+  "tags": ["type:module", "scope:operations"],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",

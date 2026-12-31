@@ -2,10 +2,7 @@
   "name": "operations-portal",
   "sourceRoot": "apps/operations-portal",
   "projectType": "application",
-  "tags": [
-    "type:app",
-    "scope:operations"
-  ],
+  "tags": ["type:app", "scope:operations"],
   "targets": {
     "build": {
       "executor": "nx:run-commands",

@@ -20,7 +20,9 @@ type DocumentTitleProps = {
 
 export function DocumentTitle({ route, siteTitle }: DocumentTitleProps) {
   const t = usePortalMessages();
-  const page = route ? (t[`route.${route.id}`] ?? route.titleOverride ?? route.name) : t.notFoundTitle;
+  const page = route
+    ? (t[`route.${route.id}`] ?? route.titleOverride ?? route.name)
+    : t.notFoundTitle;
   return (
     <Head>
       <title>{[page, siteTitle].filter(Boolean).join(' · ')}</title>

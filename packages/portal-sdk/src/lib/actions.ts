@@ -19,7 +19,8 @@ export const useActionRunner = () => {
   const goTo = useCallback(
     (routeId: string) => {
       const path = routes?.[routeId]?.path;
-      if (path === undefined) logger.warn(`Action target route "${routeId}" does not exist`);
+      if (path === undefined)
+        logger.warn(`Action target route "${routeId}" does not exist`);
       else void navigate(path);
     },
     [navigate, routes],
@@ -31,7 +32,11 @@ export const useActionRunner = () => {
         case 'navigate':
           return goTo(action.target);
         case 'external':
-          return void window.open(action.url, action.newTab === false ? '_self' : '_blank', 'noopener,noreferrer');
+          return void window.open(
+            action.url,
+            action.newTab === false ? '_self' : '_blank',
+            'noopener,noreferrer',
+          );
         case 'event':
           return publish(action.name, action.payload);
         case 'logout':

@@ -2,10 +2,7 @@
   "name": "operations-shipments-module",
   "sourceRoot": "packages/modules/operations-shipments/src",
   "projectType": "library",
-  "tags": [
-    "type:module",
-    "scope:operations"
-  ],
+  "tags": ["type:module", "scope:operations"],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",

@@ -9,7 +9,14 @@ import {
 } from '@mui/material';
 import type { TableProps } from './table.types';
 
-export function Table<Row>({ columns, rows, getRowKey, renderCell, onRowClick, emptyMessage }: TableProps<Row>) {
+export function Table<Row>({
+  columns,
+  rows,
+  getRowKey,
+  renderCell,
+  onRowClick,
+  emptyMessage,
+}: TableProps<Row>) {
   return (
     <TableContainer component={Paper} variant="outlined">
       <MuiTable size="small">

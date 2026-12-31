@@ -1,8 +1,16 @@
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
 
-const order: Record<LogLevel, number> = { debug: 10, info: 20, warn: 30, error: 40 };
+const order: Record<LogLevel, number> = {
+  debug: 10,
+  info: 20,
+  warn: 30,
+  error: 40,
+};
 const threshold = (): number =>
-  order[(process.env.NEXT_PUBLIC_LOG_LEVEL as LogLevel) ?? (process.env.NODE_ENV === 'production' ? 'info' : 'debug')] ?? 20;
+  order[
+    (process.env.NEXT_PUBLIC_LOG_LEVEL as LogLevel) ??
+      (process.env.NODE_ENV === 'production' ? 'info' : 'debug')
+  ] ?? 20;
 
 const log = (level: LogLevel, message: string, meta?: unknown) => {
   if (order[level] < threshold()) return;

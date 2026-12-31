@@ -2,10 +2,7 @@
   "name": "operations-notifications-module",
   "sourceRoot": "packages/modules/operations-notifications/src",
   "projectType": "library",
-  "tags": [
-    "type:module",
-    "scope:operations"
-  ],
+  "tags": ["type:module", "scope:operations"],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",

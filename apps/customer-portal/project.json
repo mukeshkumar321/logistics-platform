@@ -2,10 +2,7 @@
   "name": "customer-portal",
   "sourceRoot": "apps/customer-portal",
   "projectType": "application",
-  "tags": [
-    "type:app",
-    "scope:customer"
-  ],
+  "tags": ["type:app", "scope:customer"],
   "targets": {
     "build": {
       "executor": "nx:run-commands",

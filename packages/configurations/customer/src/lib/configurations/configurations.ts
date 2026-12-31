@@ -3,6 +3,9 @@ import { getConfigurations } from '@product/configurations-shared';
 import { CustomerTrackingModule } from '@product/customer-tracking-module';
 import { LandingHomeModule } from '@product/landing-home-module';
 
-export const modules: AppModuleModel[] = [LandingHomeModule, CustomerTrackingModule];
+export const modules: AppModuleModel[] = [
+  LandingHomeModule,
+  CustomerTrackingModule,
+];
 
 export const configurations = getConfigurations(modules);

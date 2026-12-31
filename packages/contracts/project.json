@@ -3,5 +3,10 @@
   "sourceRoot": "packages/contracts/src",
   "projectType": "library",
   "tags": ["type:shared", "scope:shared"],
-  "targets": { "test": { "executor": "@nx/jest:jest", "options": { "jestConfig": "packages/contracts/jest.config.ts" } } }
+  "targets": {
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": { "jestConfig": "packages/contracts/jest.config.ts" }
+    }
+  }
 }

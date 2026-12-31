@@ -1,1 +1,6 @@
-{ "countries": "Countries covered", "shipments": "Shipments delivered", "onTime": "On-time delivery", "support": "Operations support" }
+{
+  "countries": "Countries covered",
+  "shipments": "Shipments delivered",
+  "onTime": "On-time delivery",
+  "support": "Operations support"
+}

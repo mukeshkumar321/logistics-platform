@@ -1,1 +1,5 @@
-export default { displayName: 'customer-portal', preset: 'ts-jest', testEnvironment: 'jsdom' };
+export default {
+  displayName: 'customer-portal',
+  preset: 'ts-jest',
+  testEnvironment: 'jsdom',
+};

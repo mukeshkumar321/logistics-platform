@@ -1,3 +1,7 @@
 import type { ReactNode } from 'react';
 
-export type AutoGridProps = { children: ReactNode; minColumnWidth?: number; gap?: number };
+export type AutoGridProps = {
+  children: ReactNode;
+  minColumnWidth?: number;
+  gap?: number;
+};

@@ -1,15 +1,32 @@
-import { AutoGrid, Card, IconBadge, Section, Stack, Text } from '@product/shared-components';
-import { useConfiguration, useTranslations } from '@product/portal-sdk';
+import {
+  AutoGrid,
+  Card,
+  IconBadge,
+  Section,
+  Stack,
+  Text,
+} from '@product/shared-components';
+import {
+  useConfiguration,
+  useTranslations,
+  type ComponentProps,
+} from '@product/portal-sdk';
+import type { FeaturesConfiguration } from './features.types';
 
-export function Features() {
-  const { items } = useConfiguration<{ items: { key: string; icon: string }[] }>();
-  const t = useTranslations();
+export function Features({ id }: ComponentProps) {
+  const { configuration } = useConfiguration<FeaturesConfiguration>(id);
+  const { items } = configuration;
+  const t = useTranslations(id);
   return (
     <Section id="features">
       <Stack gap={5}>
         <Stack align="center" gap={1}>
-          <Text variant="heading" align="center">{t.title}</Text>
-          <Text variant="lead" muted align="center">{t.subtitle}</Text>
+          <Text variant="heading" align="center">
+            {t.title}
+          </Text>
+          <Text variant="lead" muted align="center">
+            {t.subtitle}
+          </Text>
         </Stack>
         <AutoGrid minColumnWidth={300} gap={3}>
           {items.map((f) => (

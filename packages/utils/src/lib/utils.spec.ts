@@ -10,7 +10,13 @@ describe('interpolate', () => {
 });
 
 describe('helpers', () => {
-  it('kebabToPascal', () => expect(kebabToPascal('operations-fleet')).toBe('OperationsFleet'));
-  it('isDefined', () => expect([0, null, undefined, ''].filter(isDefined)).toEqual([0, '']));
-  it('groupBy', () => expect(groupBy([1, 2, 3, 4], (n) => (n % 2 ? 'odd' : 'even'))).toEqual({ odd: [1, 3], even: [2, 4] }));
+  it('kebabToPascal', () =>
+    expect(kebabToPascal('operations-fleet')).toBe('OperationsFleet'));
+  it('isDefined', () =>
+    expect([0, null, undefined, ''].filter(isDefined)).toEqual([0, '']));
+  it('groupBy', () =>
+    expect(groupBy([1, 2, 3, 4], (n) => (n % 2 ? 'odd' : 'even'))).toEqual({
+      odd: [1, 3],
+      even: [2, 4],
+    }));
 });

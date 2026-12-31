@@ -2,10 +2,7 @@
   "name": "configurations-customer",
   "sourceRoot": "packages/configurations/customer/src",
   "projectType": "library",
-  "tags": [
-    "type:config",
-    "scope:customer"
-  ],
+  "tags": ["type:config", "scope:customer"],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",

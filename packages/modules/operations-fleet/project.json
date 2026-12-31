@@ -2,10 +2,7 @@
   "name": "operations-fleet-module",
   "sourceRoot": "packages/modules/operations-fleet/src",
   "projectType": "library",
-  "tags": [
-    "type:module",
-    "scope:operations"
-  ],
+  "tags": ["type:module", "scope:operations"],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",

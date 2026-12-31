@@ -10,7 +10,8 @@ import { LANDING_FOOTER_COMPONENT } from './lib/components/landing-footer/bootst
 export const LandingHomeModule: AppModuleModel = {
   id: 'LandingHome',
   title: 'Landing Home',
-  description: 'Public marketing site: hero, features, how it works, public tracking and footer',
+  description:
+    'Public marketing site: hero, features, how it works, public tracking and footer',
   exports: [
     LANDING_HEADER_COMPONENT,
     HERO_COMPONENT,

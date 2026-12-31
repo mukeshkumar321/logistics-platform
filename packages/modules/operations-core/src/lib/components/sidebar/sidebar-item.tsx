@@ -1,6 +1,10 @@
 import { NavLink } from '@product/shared-components';
-import { useActionRunner, useCurrentRoute, useRouteHref } from '@product/portal-sdk';
-import type { SidebarItem as SidebarItemConfig } from './sidebar.configuration';
+import {
+  useActionRunner,
+  useCurrentRoute,
+  useRouteHref,
+} from '@product/portal-sdk';
+import type { SidebarItem as SidebarItemConfig } from './sidebar.types';
 
 type Props = { item: SidebarItemConfig; label: string; collapsed: boolean };
 
@@ -19,7 +23,13 @@ export function SidebarItem({ item, label, collapsed }: Props) {
       disabled={item.disabled || (!action && href === undefined)}
       collapsed={collapsed}
       collapseOnSmall
-      onNavigate={action ? () => run(action) : item.target ? () => run({ type: 'navigate', target: item.target as string }) : undefined}
+      onNavigate={
+        action
+          ? () => run(action)
+          : item.target
+            ? () => run({ type: 'navigate', target: item.target as string })
+            : undefined
+      }
     />
   );
 }

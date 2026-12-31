@@ -1,8 +1,34 @@
-import type { ComponentExportModel } from '@product/portal-sdk';
-import { TRACK_SHIPMENT_CONFIGURATION } from './track-shipment.configuration';
-import { TrackShipment } from './track-shipment.component';
+import type {
+  ComponentExportModel,
+  ConfigurationExportModel,
+  DatasourceExportModel,
+  TranslationExportModel,
+} from '@product/portal-sdk';
+import { trackShipmentFallbackConfig } from './track-shipment.configuration';
+import fallbackTranslations from './track-shipment.translations.json';
 import { trackPublicShipment } from './track-shipment.datasource';
-import translations from './track-shipment.translations.json';
+import { TrackShipment } from './track-shipment.component';
+
+export const TRACK_SHIPMENT_CONFIGURATION: ConfigurationExportModel = {
+  type: 'CONFIGURATION',
+  id: 'LandingHome.TrackShipment.Configuration',
+  displayName: 'Track Shipment',
+  value: trackShipmentFallbackConfig,
+};
+
+export const TRACK_SHIPMENT_DATASOURCE: DatasourceExportModel = {
+  type: 'DATASOURCE',
+  id: 'LandingHome.TrackShipment.Datasource',
+  value: trackPublicShipment,
+};
+
+export const TRACK_SHIPMENT_TRANSLATIONS: TranslationExportModel = {
+  type: 'TRANSLATION',
+  id: 'LandingHome.TrackShipment.Translations',
+  value: {
+    fallback: fallbackTranslations,
+  },
+};
 
 export const TRACK_SHIPMENT_COMPONENT: ComponentExportModel = {
   type: 'COMPONENT',
@@ -10,7 +36,7 @@ export const TRACK_SHIPMENT_COMPONENT: ComponentExportModel = {
   component: TrackShipment,
   defaults: {
     configuration: TRACK_SHIPMENT_CONFIGURATION,
-    translations: { value: translations },
-    datasource: { type: 'DATASOURCE', id: 'LandingHome.TrackShipment.Datasource', value: trackPublicShipment },
+    datasource: TRACK_SHIPMENT_DATASOURCE,
+    translation: TRACK_SHIPMENT_TRANSLATIONS,
   },
 };

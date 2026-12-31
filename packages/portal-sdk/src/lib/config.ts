@@ -18,19 +18,29 @@ export type LayoutConfig = {
 };
 export type Layouts = Record<string, LayoutConfig>;
 
-export type PortalConfig = { routes: SegmentsType; layouts: Layouts } & ConfigOverrides;
+export type PortalConfig = {
+  routes: SegmentsType;
+  layouts: Layouts;
+} & ConfigOverrides;
 
-export const loadPortalConfig = async (portal: string, fallback: PortalConfig): Promise<PortalConfig> => {
+export const loadPortalConfig = async (
+  portal: string,
+  fallback: PortalConfig,
+): Promise<PortalConfig> => {
   const base = process.env.NEXT_PUBLIC_BACKEND_URL;
   const locale = process.env.NEXT_PUBLIC_LOCALE ?? 'en';
   const bundled: PortalConfig = { ...fallback, locale };
   if (process.env.CONFIG_SOURCE !== 'api' || !base) return bundled;
 
   try {
-    const res = await fetch(`${base}/config/${portal}?locale=${encodeURIComponent(locale)}`, { cache: 'no-store' });
+    const res = await fetch(
+      `${base}/config/${portal}?locale=${encodeURIComponent(locale)}`,
+      { cache: 'no-store' },
+    );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const config = (await res.json()) as Partial<PortalConfig>;
-    if (!config.routes || !config.layouts) throw new Error('response has no routes or layouts');
+    if (!config.routes || !config.layouts)
+      throw new Error('response has no routes or layouts');
     return {
       routes: { ...fallback.routes, ...config.routes },
       layouts: { ...fallback.layouts, ...config.layouts },
@@ -39,20 +49,31 @@ export const loadPortalConfig = async (portal: string, fallback: PortalConfig): 
       configurations: config.configurations ?? fallback.configurations ?? {},
     };
   } catch (error) {
-    logger.warn(`Config API unavailable for "${portal}", using bundled config`, String(error));
+    logger.warn(
+      `Config API unavailable for "${portal}", using bundled config`,
+      String(error),
+    );
     return bundled;
   }
 };
 
-const normalize = (path: string) => (path.split(/[?#]/)[0].replace(/\/$/, '') || '/');
+const normalize = (path: string) =>
+  path.split(/[?#]/)[0].replace(/\/$/, '') || '/';
 
 export const matchRoute = (routes: SegmentsType, path: string) => {
   const target = normalize(path);
-  const id = (routes['root']?.children ?? []).find((childId) => routes[childId] && normalize(routes[childId].path) === target);
+  const id = (routes['root']?.children ?? []).find(
+    (childId) => routes[childId] && normalize(routes[childId].path) === target,
+  );
   return id ? { id, ...routes[id] } : undefined;
 };
 
 export const stripPrefix = (url: string): string => {
-  const prefix = process.env.PATH_BASED === 'true' ? (process.env.PATH_BASED_PREFIX ?? '') : '';
-  return prefix && url.startsWith(prefix) ? url.slice(prefix.length) || '/' : url;
+  const prefix =
+    process.env.PATH_BASED === 'true'
+      ? (process.env.PATH_BASED_PREFIX ?? '')
+      : '';
+  return prefix && url.startsWith(prefix)
+    ? url.slice(prefix.length) || '/'
+    : url;
 };

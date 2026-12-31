@@ -8,7 +8,12 @@ export const useNavigate = () => {
 
 export const usePortalPath = (): { path: string; prefix: string } => {
   const { asPath } = useRouter();
-  const prefix = process.env.PATH_BASED === 'true' ? (process.env.PATH_BASED_PREFIX ?? '') : '';
-  const path = (asPath.split(/[?#]/)[0].replace(prefix, '') || '/').replace(/\/$/, '') || '/';
+  const prefix =
+    process.env.PATH_BASED === 'true'
+      ? (process.env.PATH_BASED_PREFIX ?? '')
+      : '';
+  const path =
+    (asPath.split(/[?#]/)[0].replace(prefix, '') || '/').replace(/\/$/, '') ||
+    '/';
   return { path, prefix };
 };

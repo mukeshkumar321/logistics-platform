@@ -1,1 +1,5 @@
-export default { displayName: 'operations-portal', preset: 'ts-jest', testEnvironment: 'jsdom' };
+export default {
+  displayName: 'operations-portal',
+  preset: 'ts-jest',
+  testEnvironment: 'jsdom',
+};

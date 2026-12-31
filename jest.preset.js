@@ -9,10 +9,20 @@ module.exports = {
     '^.+\\.(ts|tsx)$': [
       'ts-jest',
       {
-        tsconfig: { isolatedModules: true, jsx: 'react-jsx', module: 'commonjs', target: 'es2022', esModuleInterop: true, resolveJsonModule: true, strict: true },
+        tsconfig: {
+          isolatedModules: true,
+          jsx: 'react-jsx',
+          module: 'commonjs',
+          target: 'es2022',
+          esModuleInterop: true,
+          resolveJsonModule: true,
+          strict: true,
+        },
       },
     ],
   },
-  moduleNameMapper: pathsToModuleNameMapper(compilerOptions.paths, { prefix: `${path.join(__dirname)}${path.sep}` }),
+  moduleNameMapper: pathsToModuleNameMapper(compilerOptions.paths, {
+    prefix: `${path.join(__dirname)}${path.sep}`,
+  }),
   testPathIgnorePatterns: ['/node_modules/', '/.next/'],
 };

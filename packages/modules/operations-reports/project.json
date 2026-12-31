@@ -2,10 +2,7 @@
   "name": "operations-reports-module",
   "sourceRoot": "packages/modules/operations-reports/src",
   "projectType": "library",
-  "tags": [
-    "type:module",
-    "scope:operations"
-  ],
+  "tags": ["type:module", "scope:operations"],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",

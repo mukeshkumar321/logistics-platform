@@ -6,9 +6,15 @@ type Params = {
   configurations: Record<string, { value?: unknown }>;
 };
 
-export const generateConfigurationService = ({ layouts, routes, configurations }: Params) => ({
+export const generateConfigurationService = ({
+  layouts,
+  routes,
+  configurations,
+}: Params) => ({
   read: async (keys: string[]) =>
     Object.fromEntries(keys.map((k) => [k, configurations[k]?.value ?? null])),
-  getRoutes: async () => routerUtils.denormalize(['root'], { segments: routes }),
-  getLayout: async (keys: string[]) => Object.fromEntries(keys.map((k) => [k, layouts[k]])),
+  getRoutes: async () =>
+    routerUtils.denormalize(['root'], { segments: routes }),
+  getLayout: async (keys: string[]) =>
+    Object.fromEntries(keys.map((k) => [k, layouts[k]])),
 });

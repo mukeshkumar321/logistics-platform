@@ -1,1 +1,5 @@
-export default { displayName: 'operations-customers-module', preset: 'ts-jest', testEnvironment: 'node' };
+export default {
+  displayName: 'operations-customers-module',
+  preset: 'ts-jest',
+  testEnvironment: 'node',
+};

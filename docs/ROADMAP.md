@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Done
+
 - Nx + Yarn monorepo with two portals (`operations-portal`, `customer-portal`) on a catch-all dynamic route.
 - Configuration packages per portal (`configurations/`, `services.ts`; routes and layouts are bundled JSON in `fallback/`) and the portal registry that renders a route's layout.
 - Shared UI layer: MUI wrappers, `TableRenderer`, `CardRenderer`, and one `ThemeProvider` (brand / font / corner via env).
@@ -15,6 +16,7 @@
 - Docs: architecture, conventions, adding-a-module checklist.
 
 ## Next (in order)
+
 1. Shipment list + detail (operations), tracking page (customer) — built one component at a time.
 2. NestJS + MongoDB backend replacing mock datasources.
 3. Auth (NextAuth) and roles: dispatcher, admin, customer; route guards + per-field permissions.

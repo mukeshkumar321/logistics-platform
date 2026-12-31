@@ -8,7 +8,11 @@ export type CardRendererProps = {
   translations?: Translations;
 };
 
-export function CardRenderer({ configuration, data, translations }: CardRendererProps) {
+export function CardRenderer({
+  configuration,
+  data,
+  translations,
+}: CardRendererProps) {
   return (
     <Card title={configuration.title}>
       <AutoGrid>

@@ -10,7 +10,11 @@ const variants = {
 } as const;
 
 const variantSx = {
-  inverse: { bgcolor: '#fff', color: 'primary.main', '&:hover': { bgcolor: 'grey.100' } },
+  inverse: {
+    bgcolor: '#fff',
+    color: 'primary.main',
+    '&:hover': { bgcolor: 'grey.100' },
+  },
   outlineInverse: {
     color: '#fff',
     borderColor: 'rgba(255,255,255,0.7)',
@@ -18,7 +22,14 @@ const variantSx = {
   },
 } as const;
 
-export function Button({ children, onClick, variant = 'primary', size = 'medium', disabled, href }: ButtonProps) {
+export function Button({
+  children,
+  onClick,
+  variant = 'primary',
+  size = 'medium',
+  disabled,
+  href,
+}: ButtonProps) {
   return (
     <MuiButton
       variant={variants[variant]}
@@ -26,7 +37,13 @@ export function Button({ children, onClick, variant = 'primary', size = 'medium'
       onClick={onClick}
       disabled={disabled}
       href={href}
-      sx={{ textTransform: 'none', fontWeight: 600, ...(variant === 'inverse' || variant === 'outlineInverse' ? variantSx[variant] : {}) }}
+      sx={{
+        textTransform: 'none',
+        fontWeight: 600,
+        ...(variant === 'inverse' || variant === 'outlineInverse'
+          ? variantSx[variant]
+          : {}),
+      }}
     >
       {children}
     </MuiButton>
