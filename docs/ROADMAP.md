@@ -10,7 +10,7 @@
 - Shared libraries: `@product/http`, `@product/logger`, `@product/utils`.
 - Quality gates: Nx `type:*` / `scope:*` tags with ESLint module-boundary rules, typecheck and lint scripts.
 - Plug-and-play runtime (component scope hooks, datasource layer with SWR, action runner, events, permissions, route-id navigation) and a fully config-driven shell: header elements, user menu, collapsible sidebar. Specs: `yarn test` (SDK, utils, sidebar) and `yarn test` in config-product.
-- Operations app shell (`operations-core`): one collapsible sidebar (brand on top, navigation, account menu at the bottom), defined in config with an `Outlet`; no top header.
+- Shell in the shared module (`Shared.*`): one collapsible sidebar (brand on top, navigation, account menu at the bottom) and the route progress bar; each portal's items come from `config-product`, bundled into the portal and overridable from MongoDB. No top header.
 - Operations module skeletons (empty, registered): dispatch, fleet, customers, dashboard, administration, notifications, reports. Built one by one, in the order of the delivery phases.
 - Mock backend (`apps/mock-server`, JSON Server), shared `@product/contracts`, and runtime config overrides (routes, layouts, translations) from MongoDB via the sibling `config-product` repo (`CONFIG_SOURCE=api`), merged over the bundled config.
 - Docs: architecture, conventions, adding-a-module checklist.
