@@ -6,7 +6,6 @@ export class HttpError extends Error {
 
 export type HttpOptions = { baseUrl?: string; getToken?: () => string | undefined | Promise<string | undefined> };
 
-/** Create a client once (per portal) and reuse it in datasources. */
 export const createHttpClient = ({ baseUrl = '', getToken }: HttpOptions = {}) => {
   const request = async <T>(method: string, path: string, body?: unknown, init?: RequestInit): Promise<T> => {
     const token = await getToken?.();

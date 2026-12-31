@@ -1,11 +1,10 @@
 import { Button, Section, Stack, Text } from '@product/shared-components';
-import bundledTranslations from './landing-footer.translations.json';
 import { useTranslations } from '@product/portal-sdk';
 import { interpolate } from '@product/utils';
 import { CUSTOMER_PORTAL_URL, OPERATIONS_PORTAL_URL } from '../../portal-urls';
 
 export function LandingFooter() {
-  const translations = useTranslations('LandingHome.LandingFooter.Component', bundledTranslations);
+  const translations = useTranslations();
   return (
     <Section tone="brand" width="narrow">
       <Stack align="center" gap={3}>

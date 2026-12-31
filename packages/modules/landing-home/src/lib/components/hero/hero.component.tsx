@@ -1,13 +1,9 @@
 import { Button, Section, Stack, Text } from '@product/shared-components';
-import bundledTranslations from './hero.translations.json';
-import deDe from './hero.translations.de-de.json';
 import { useTranslations } from '@product/portal-sdk';
 import { CUSTOMER_PORTAL_URL } from '../../portal-urls';
 
-const localized = { 'de-de': deDe };
-
 export function Hero() {
-  const translations = useTranslations('LandingHome.Hero.Component', bundledTranslations, localized);
+  const translations = useTranslations();
   return (
     <Section tone="brand" width="medium">
       <Stack align="center" gap={3}>

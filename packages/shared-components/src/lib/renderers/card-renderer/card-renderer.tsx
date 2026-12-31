@@ -8,7 +8,6 @@ export type CardRendererProps = {
   translations?: Translations;
 };
 
-/** Config-driven card: a label/value grid for one record. */
 export function CardRenderer({ configuration, data, translations }: CardRendererProps) {
   return (
     <Card title={configuration.title}>

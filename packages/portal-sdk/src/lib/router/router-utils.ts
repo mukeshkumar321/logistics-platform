@@ -9,13 +9,11 @@ export type Segment = {
   children?: string[];
 };
 
-/** Flat map of route segments, keyed by route id. `root` is the entry point. */
 export type SegmentsType = Record<string, Segment>;
 
 export type RouteNode = Omit<Segment, 'children'> & { children?: RouteNode[] };
 
 export const routerUtils = {
-  /** Expands the flat segment map into a tree starting at the given ids. */
   denormalize(
     ids: string[],
     { segments }: { segments: SegmentsType },

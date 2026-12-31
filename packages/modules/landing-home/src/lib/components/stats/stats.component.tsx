@@ -1,12 +1,9 @@
 import { AutoGrid, Section, Stack, Text } from '@product/shared-components';
-import bundledTranslations from './stats.translations.json';
 import { useConfiguration, useTranslations } from '@product/portal-sdk';
-import { STATS_CONFIGURATION } from './stats.configuration';
-
 
 export function Stats() {
-  const { items } = useConfiguration(STATS_CONFIGURATION.id, STATS_CONFIGURATION.value as { items: { key: string; value: string }[] });
-  const labels = useTranslations('LandingHome.Stats.Component', bundledTranslations);
+  const { items } = useConfiguration<{ items: { key: string; value: string }[] }>();
+  const labels = useTranslations();
   return (
     <Section tone="tinted" compact>
       <AutoGrid minColumnWidth={200} gap={3}>

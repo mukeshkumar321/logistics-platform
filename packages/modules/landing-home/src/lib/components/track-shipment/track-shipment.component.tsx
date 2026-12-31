@@ -1,16 +1,15 @@
 import { useState } from 'react';
 import { Button, Card, Section, Stack, StatusBadge, Text, TextField } from '@product/shared-components';
 import type { StatusColor } from '@product/shared-components';
-import bundledTranslations from './track-shipment.translations.json';
-import { useConfiguration, useLocale, useTranslations } from '@product/portal-sdk';
-import { TRACK_SHIPMENT_CONFIGURATION } from './track-shipment.configuration';
-import { type PublicShipment, trackPublicShipment } from './track-shipment.datasource';
+import { useConfiguration, useLocale, useMutation, useTranslations } from '@product/portal-sdk';
+import type { PublicShipment } from './track-shipment.datasource';
 
 export function TrackShipment() {
-  const { statusColors } = useConfiguration(TRACK_SHIPMENT_CONFIGURATION.id, TRACK_SHIPMENT_CONFIGURATION.value as { statusColors: Record<string, StatusColor> });
-  const translations = useTranslations('LandingHome.TrackShipment.Component', bundledTranslations);
+  const { statusColors } = useConfiguration<{ statusColors: Record<string, StatusColor> }>();
+  const translations = useTranslations();
   const locale = useLocale();
   const [query, setQuery] = useState('');
+  const { trigger, reset } = useMutation<PublicShipment | null, string>();
   const [result, setResult] = useState<PublicShipment | null>(null);
   const [error, setError] = useState<string>();
 
@@ -23,10 +22,11 @@ export function TrackShipment() {
   const search = async () => {
     if (!query.trim()) return;
     try {
-      const found = await trackPublicShipment(query);
+      const found = await trigger(query);
       setResult(found);
       setError(found ? undefined : translations.notFound);
     } catch {
+      reset();
       setResult(null);
       setError(translations.unavailable);
     }

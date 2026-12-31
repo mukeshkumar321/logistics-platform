@@ -1,1 +1,1 @@
-export default { displayName: 'portal-sdk', preset: 'ts-jest', testEnvironment: 'node' };
+export default { displayName: 'portal-sdk', preset: '../../jest.preset.js', setupFilesAfterEnv: ['<rootDir>/../../jest.setup.ts'] };

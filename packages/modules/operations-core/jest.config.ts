@@ -1,1 +1,1 @@
-export default { displayName: 'operations-core-module', preset: 'ts-jest', testEnvironment: 'node' };
+export default { displayName: 'operations-core-module', preset: '../../../jest.preset.js', setupFilesAfterEnv: ['<rootDir>/../../../jest.setup.ts'] };

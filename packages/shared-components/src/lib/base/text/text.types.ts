@@ -6,6 +6,5 @@ export type TextProps = {
   muted?: boolean;
   error?: boolean;
   align?: 'left' | 'center' | 'right';
-  /** Slightly transparent text that inherits its colour — for use on dark / brand backgrounds. */
   inverse?: boolean;
 };

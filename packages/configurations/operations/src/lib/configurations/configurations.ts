@@ -10,7 +10,6 @@ import { OperationsAdministrationModule } from '@product/operations-administrati
 import { OperationsNotificationsModule } from '@product/operations-notifications-module';
 import { OperationsReportsModule } from '@product/operations-reports-module';
 
-/** Register each business module (packages/modules/*) here. */
 export const modules: AppModuleModel[] = [OperationsCoreModule, OperationsShipmentsModule, OperationsDispatchModule, OperationsFleetModule, OperationsCustomersModule, OperationsDashboardModule, OperationsAdministrationModule, OperationsNotificationsModule, OperationsReportsModule];
 
 export const configurations = getConfigurations(modules);

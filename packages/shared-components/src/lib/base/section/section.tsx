@@ -2,7 +2,6 @@ import { Box } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import type { SectionProps } from './section.types';
 
-/** Full-width page band with a centred, width-limited content area. */
 export function Section({ children, tone = 'default', id, width = 'wide', compact }: SectionProps) {
   return (
     <Box

@@ -85,6 +85,7 @@ yarn customer-portal:serve       # http://localhost:4201/  (public landing page)
 | `yarn operations-portal:build` / `yarn customer-portal:build` | Production build |
 | `yarn mock-server` | Start the mock backend on :5050 (JSON Server) |
 | `yarn typecheck` | TypeScript check for both portals |
+| `yarn test` | Jest specs (SDK, utils, operations shell) |
 | `yarn lint` | ESLint through Nx (includes module-boundary rules) |
 | `yarn format` | Prettier |
 | `yarn nx reset` | Clear the Nx cache if lint or the project graph looks stale |

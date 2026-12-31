@@ -5,10 +5,8 @@ export type FieldType = 'string' | 'number' | 'currency' | 'date' | 'dateTime' |
 export type FieldConfig = {
   field: string;
   type?: FieldType;
-  /** Fallback header/label when the translations have no entry for `field`. */
   header?: string;
   currency?: string;
-  /** For `type: 'status'` — maps a value to a badge colour. */
   statusMap?: Record<string, StatusColor>;
   align?: 'left' | 'right' | 'center';
 };

@@ -9,7 +9,6 @@ export type TableRendererProps<Row extends Record<string, unknown>> = {
   onRowClick?: (row: Row) => void;
 };
 
-/** Config-driven table: columns, formatting and status colours all come from `configuration`. */
 export function TableRenderer<Row extends Record<string, unknown>>({
   configuration,
   data,

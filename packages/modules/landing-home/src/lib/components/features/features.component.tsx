@@ -1,12 +1,9 @@
 import { AutoGrid, Card, IconBadge, Section, Stack, Text } from '@product/shared-components';
-import bundledTranslations from './features.translations.json';
 import { useConfiguration, useTranslations } from '@product/portal-sdk';
-import { FEATURES_CONFIGURATION } from './features.configuration';
-
 
 export function Features() {
-  const { items } = useConfiguration(FEATURES_CONFIGURATION.id, FEATURES_CONFIGURATION.value as { items: { key: string; icon: string }[] });
-  const t = useTranslations('LandingHome.Features.Component', bundledTranslations);
+  const { items } = useConfiguration<{ items: { key: string; icon: string }[] }>();
+  const t = useTranslations();
   return (
     <Section id="features">
       <Stack gap={5}>

@@ -1,1 +1,1 @@
-export default { displayName: 'utils', preset: 'ts-jest', testEnvironment: 'node' };
+export default { displayName: 'utils', preset: '../../jest.preset.js', testEnvironment: 'node' };

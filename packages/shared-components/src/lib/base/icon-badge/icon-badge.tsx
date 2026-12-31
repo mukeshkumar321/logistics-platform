@@ -2,7 +2,6 @@ import { Box } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import type { IconBadgeProps } from './icon-badge.types';
 
-/** Round tinted badge for an icon, emoji or step number. */
 export function IconBadge({ children, size = 'medium' }: IconBadgeProps) {
   return (
     <Box

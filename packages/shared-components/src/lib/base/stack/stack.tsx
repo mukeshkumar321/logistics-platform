@@ -4,7 +4,6 @@ import type { StackProps } from './stack.types';
 const alignMap = { start: 'flex-start', center: 'center', end: 'flex-end', stretch: 'stretch' } as const;
 const justifyMap = { start: 'flex-start', center: 'center', end: 'flex-end', between: 'space-between' } as const;
 
-/** Flex layout primitive. Styling lives here so consumers never touch a CSS library. */
 export function Stack({
   children,
   direction = 'column',

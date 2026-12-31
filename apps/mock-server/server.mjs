@@ -1,9 +1,3 @@
-// Temporary mock backend (JSON Server). Replace with the real NestJS + MongoDB API later — keep the same URLs.
-//   GET /health
-//   GET /config/:portal[?locale=en] -> { routes, layouts, configurations, translations } override entries (portals merge them over the config bundled in code)
-//                               source: MongoDB when MONGO_URI is set (seeded by config-product `yarn seed`),
-//                               otherwise the JSON files of the sibling config-product repo (CONFIG_REPO_DIR)
-//   /shipments, /trackingEvents -> JSON Server REST (filter, _sort, _order, _limit …); data lives in memory, resets on restart
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +6,6 @@ import { MongoClient } from 'mongodb';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const configRepo = resolve(process.env.CONFIG_REPO_DIR ?? join(here, '..', '..', '..', 'config-product', 'src'));
-// Configurations variant folder on top of `productOob` (same switch as config-product's seed): OVERRIDE_TYPE, default `overrides`.
 const overrideType = (process.env.OVERRIDE_TYPE ?? 'default').trim().toLowerCase();
 const variant = overrideType === 'default' || overrideType === '' ? 'overrides' : overrideType;
 const mongoUri = process.env.MONGO_URI;
@@ -46,7 +39,7 @@ const fromFiles = (portal, locale) => {
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 
 const server = jsonServer.create();
-server.use(jsonServer.defaults({ logger: true })); // includes CORS
+server.use(jsonServer.defaults({ logger: true }));
 
 server.get('/health', (_req, res) => res.json({ status: 'ok' }));
 

@@ -1,32 +1,35 @@
-import { NavLink, Stack, Surface } from '@product/shared-components';
-import { useConfiguration, useNavigate, usePortalPath, useTranslations } from '@product/portal-sdk';
-import bundledTranslations from './sidebar.translations.json';
-import { SIDEBAR_CONFIGURATION } from './sidebar.configuration';
+import { useState } from 'react';
+import { IconButton, Stack, Surface } from '@product/shared-components';
+import { useConfiguration, useCurrentRoute, usePermissions, useTranslations } from '@product/portal-sdk';
+import { SidebarItem } from './sidebar-item';
+import type { SidebarConfiguration } from './sidebar.configuration';
 
-type Item = { key: string; icon?: string; path: string; disabled?: boolean };
-
-/** Left navigation. Items come from configuration, labels from translations. Icons only on small screens. */
 export function Sidebar() {
-  const { items } = useConfiguration(SIDEBAR_CONFIGURATION.id, SIDEBAR_CONFIGURATION.value as { items: Item[] });
-  const t = useTranslations('OperationsCore.Sidebar.Component', bundledTranslations);
-  const { path: current, prefix } = usePortalPath();
-  const navigate = useNavigate();
+  const { collapsible, collapsedByDefault, collapsedOnRoutes, toggleIcons, items } = useConfiguration<SidebarConfiguration>();
+  const t = useTranslations();
+  const { has } = usePermissions();
+  const currentRouteId = useCurrentRoute()?.id;
+  const [collapsed, setCollapsed] = useState(() => collapsedByDefault || (!!currentRouteId && collapsedOnRoutes.includes(currentRouteId)));
+
+  const visible = items.filter((item) => has(item.permissions)).sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
 
   return (
-    <Surface as="aside" tone="subtle" border="right" width={{ xs: 72, md: 240 }} px={1.5} py={2}>
-      <Stack as="nav" gap={0.5}>
-        {items.map((item) => (
-          <NavLink
-            key={item.key}
-            label={t[item.key] ?? item.key}
-            icon={item.icon}
-            href={prefix + item.path}
-            active={current === item.path || current.startsWith(`${item.path}/`)}
-            disabled={item.disabled}
-            onNavigate={() => navigate(item.path)}
-            collapseOnSmall
-          />
-        ))}
+    <Surface as="aside" tone="subtle" border="right" width={{ xs: 72, md: collapsed ? 72 : 240 }} px={1.5} py={2}>
+      <Stack grow justify="between" gap={2}>
+        <Stack as="nav" gap={0.5}>
+          {visible.map((item) => (
+            <SidebarItem key={item.key} item={item} label={t[item.label ?? item.key] ?? item.key} collapsed={collapsed} />
+          ))}
+        </Stack>
+        {collapsible && (
+          <Stack align={collapsed ? 'center' : 'end'}>
+            <IconButton
+              icon={collapsed ? toggleIcons.expand : toggleIcons.collapse}
+              label={collapsed ? t.expand : t.collapse}
+              onClick={() => setCollapsed((value) => !value)}
+            />
+          </Stack>
+        )}
       </Stack>
     </Surface>
   );

@@ -4,7 +4,6 @@ import type { FieldConfig, Translations } from './types';
 
 export const labelFor = (f: FieldConfig, t: Translations = {}) => t[f.field] ?? f.header ?? f.field;
 
-/** Renders one field value according to its `type`. Shared by TableRenderer and CardRenderer. */
 export function formatField(f: FieldConfig, record: Record<string, unknown>): ReactNode {
   const value = record[f.field];
   if (value === null || value === undefined || value === '') return '—';

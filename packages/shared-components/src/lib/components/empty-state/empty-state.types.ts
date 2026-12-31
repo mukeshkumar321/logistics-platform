@@ -1,10 +1,8 @@
-import type { ReactNode } from 'react';
+import type { IconConfig } from '../../base';
 
 export type EmptyStateProps = {
   title: string;
   description?: string;
-  /** Emoji or small icon shown in a round badge above the title. */
-  icon?: ReactNode;
-  /** Small label under the description, e.g. "Coming soon". */
+  icon?: IconConfig;
   badge?: string;
 };

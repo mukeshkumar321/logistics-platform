@@ -1,12 +1,10 @@
 import { Button, Logo, Section, Stack, Text } from '@product/shared-components';
-import bundledTranslations from './landing-header.translations.json';
 import { useConfiguration, useTranslations } from '@product/portal-sdk';
-import { LANDING_HEADER_CONFIGURATION } from './landing-header.configuration';
 import { CUSTOMER_PORTAL_URL } from '../../portal-urls';
 
 export function LandingHeader() {
-  const { logoSrc } = useConfiguration(LANDING_HEADER_CONFIGURATION.id, LANDING_HEADER_CONFIGURATION.value as { logoSrc: string });
-  const translations = useTranslations('LandingHome.LandingHeader.Component', bundledTranslations);
+  const { logoSrc } = useConfiguration<{ logoSrc: string }>();
+  const translations = useTranslations();
   return (
     <Section compact>
       <Stack direction="row" justify="between" align="center" wrap gap={2}>

@@ -2,7 +2,6 @@ import type { AppProps } from 'next/app';
 import { ThemeProvider } from '@product/shared-components';
 import '../styles.css';
 
-/** One theme entry point. Brand / font / corner are picked per deployment via env (see .env.example). */
 export default function CustomApp({ Component, pageProps }: AppProps) {
   return (
     <ThemeProvider

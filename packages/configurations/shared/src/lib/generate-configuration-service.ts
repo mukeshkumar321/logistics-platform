@@ -6,7 +6,6 @@ type Params = {
   configurations: Record<string, { value?: unknown }>;
 };
 
-/** Builds the read/getRoutes/getLayout service that a portal serves its routes + layouts from. */
 export const generateConfigurationService = ({ layouts, routes, configurations }: Params) => ({
   read: async (keys: string[]) =>
     Object.fromEntries(keys.map((k) => [k, configurations[k]?.value ?? null])),

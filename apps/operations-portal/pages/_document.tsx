@@ -5,7 +5,6 @@ export default class CustomDocument extends Document {
     return (
       <Html lang={process.env.NEXT_PUBLIC_LOCALE ?? 'en'}>
         <Head>
-          {/* Versioned so browsers drop an icon cached for this host:port by another app. */}
           <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1" />
         </Head>
         <body>

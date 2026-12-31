@@ -28,7 +28,7 @@ const layerRules = [
 ];
 
 export default [
-  { ignores: ['**/dist', '**/.next', '**/node_modules', '**/*.tsbuildinfo', '**/next-env.d.ts', '**/next.config.js'] },
+  { ignores: ['**/dist', '**/.next', '**/node_modules', '**/*.tsbuildinfo', '**/next-env.d.ts', '**/next.config.js', 'jest.preset.js'] },
   ...tseslint.configs.recommended,
   { plugins: { '@nx': nx } },
   {

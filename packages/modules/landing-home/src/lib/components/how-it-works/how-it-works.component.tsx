@@ -1,12 +1,9 @@
 import { AutoGrid, IconBadge, Section, Stack, Text } from '@product/shared-components';
-import bundledTranslations from './how-it-works.translations.json';
 import { useConfiguration, useTranslations } from '@product/portal-sdk';
-import { HOW_IT_WORKS_CONFIGURATION } from './how-it-works.configuration';
-
 
 export function HowItWorks() {
-  const { steps } = useConfiguration(HOW_IT_WORKS_CONFIGURATION.id, HOW_IT_WORKS_CONFIGURATION.value as { steps: string[] });
-  const t = useTranslations('LandingHome.HowItWorks.Component', bundledTranslations);
+  const { steps } = useConfiguration<{ steps: string[] }>();
+  const t = useTranslations();
   return (
     <Section tone="tinted" id="how">
       <Stack gap={5}>
