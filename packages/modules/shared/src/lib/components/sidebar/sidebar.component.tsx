@@ -1,5 +1,10 @@
-import { useState } from 'react';
-import { IconButton, Container, Surface } from '@product/shared-components';
+import { useEffect, useState } from 'react';
+import {
+  Container,
+  Drawer,
+  IconButton,
+  Surface,
+} from '@product/shared-components';
 import {
   Slot,
   useConfiguration,
@@ -22,6 +27,7 @@ export function Sidebar({ id }: ComponentProps) {
     collapsedByDefault,
     collapsedOnRoutes,
     toggleIcons,
+    menuIcons,
     top,
     bottom,
     items,
@@ -34,6 +40,10 @@ export function Sidebar({ id }: ComponentProps) {
       collapsedByDefault ||
       (!!currentRouteId && collapsedOnRoutes.includes(currentRouteId)),
   );
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const closeDrawer = () => setDrawerOpen(false);
+
+  useEffect(() => setDrawerOpen(false), [currentRouteId]);
 
   const slots = (list: SidebarSlot[]) =>
     list
@@ -41,55 +51,113 @@ export function Sidebar({ id }: ComponentProps) {
       .sort(byPosition)
       .map((slot) => <Slot key={slot.id} element={slot} />);
 
+  const navigation = (isCollapsed: boolean, onActivate?: () => void) =>
+    items
+      .filter((item) => has(item.permissions))
+      .sort(byPosition)
+      .map((item) => (
+        <SidebarItem
+          key={item.key}
+          item={item}
+          label={t[item.label ?? item.key] ?? item.key}
+          collapsed={isCollapsed}
+          onActivate={onActivate}
+        />
+      ));
+
   return (
-    <SidebarStateProvider value={{ collapsed }}>
-      <Surface
-        as="aside"
-        tone="subtle"
-        border="right"
-        width={{ xs: 72, md: collapsed ? 72 : 240 }}
-        px={1.5}
-        py={1.5}
-      >
-        <Container grow justify="between" gap={2}>
-          <Container gap={2}>
-            <Container direction="row" align="center" justify="between" gap={1}>
+    <>
+      <SidebarStateProvider value={{ collapsed }}>
+        <Surface
+          as="aside"
+          visibleFrom="md"
+          tone="subtle"
+          border="right"
+          width={collapsed ? 72 : 240}
+          px={1.5}
+          py={1.5}
+        >
+          <Container grow justify="between" gap={2}>
+            <Container gap={2}>
               <Container
                 direction="row"
                 align="center"
-                justify={collapsed ? 'center' : 'start'}
-                grow
+                justify="between"
+                gap={1}
               >
-                {slots(top)}
-              </Container>
-              {collapsible && (
-                <IconButton
-                  variant={collapsed ? 'floating' : 'plain'}
-                  icon={collapsed ? toggleIcons.expand : toggleIcons.collapse}
-                  label={collapsed ? t.expand : t.collapse}
-                  onClick={() => setCollapsed((value) => !value)}
-                />
-              )}
-            </Container>
-            <Container as="nav" gap={0.5}>
-              {items
-                .filter((item) => has(item.permissions))
-                .sort(byPosition)
-                .map((item) => (
-                  <SidebarItem
-                    key={item.key}
-                    item={item}
-                    label={t[item.label ?? item.key] ?? item.key}
-                    collapsed={collapsed}
+                <Container
+                  direction="row"
+                  align="center"
+                  justify={collapsed ? 'center' : 'start'}
+                  grow
+                >
+                  {slots(top)}
+                </Container>
+                {collapsible && (
+                  <IconButton
+                    variant={collapsed ? 'floating' : 'plain'}
+                    icon={collapsed ? toggleIcons.expand : toggleIcons.collapse}
+                    label={collapsed ? t.expand : t.collapse}
+                    onClick={() => setCollapsed((value) => !value)}
                   />
-                ))}
+                )}
+              </Container>
+              <Container as="nav" gap={0.5}>
+                {navigation(collapsed)}
+              </Container>
+            </Container>
+            <Container divider="top" pt={1.5}>
+              {slots(bottom)}
             </Container>
           </Container>
-          <Container divider="top" pt={1.5}>
-            {slots(bottom)}
-          </Container>
+        </Surface>
+      </SidebarStateProvider>
+
+      <Surface as="header" hiddenFrom="md" border="bottom" px={2} py={1.5}>
+        <Container direction="row" align="center" justify="between">
+          <SidebarStateProvider value={{ collapsed: false }}>
+            {slots(top)}
+          </SidebarStateProvider>
+          <IconButton
+            icon={menuIcons.open}
+            label={t.openMenu}
+            onClick={() => setDrawerOpen(true)}
+          />
         </Container>
       </Surface>
-    </SidebarStateProvider>
+      <Drawer
+        open={drawerOpen}
+        onClose={closeDrawer}
+        label={t.menu}
+        side="right"
+      >
+        <Container px={2} py={2} gap={2}>
+          <Container direction="row" justify="end">
+            <IconButton
+              icon={menuIcons.close}
+              label={t.closeMenu}
+              onClick={closeDrawer}
+            />
+          </Container>
+          <SidebarStateProvider
+            value={{ collapsed: false, mobilePart: 'header' }}
+          >
+            {slots(bottom)}
+          </SidebarStateProvider>
+          <Container as="nav" gap={0.5}>
+            {navigation(false, closeDrawer)}
+          </Container>
+          <SidebarStateProvider
+            value={{
+              collapsed: false,
+              mobilePart: 'items',
+              close: closeDrawer,
+            }}
+          >
+            {slots(bottom)}
+          </SidebarStateProvider>
+        </Container>
+      </Drawer>
+    </>
   );
 }

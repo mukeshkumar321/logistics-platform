@@ -67,6 +67,16 @@
         "value": "»"
       }
     },
+    "menuIcons": {
+      "open": {
+        "type": "emoji",
+        "value": "☰"
+      },
+      "close": {
+        "type": "emoji",
+        "value": "✕"
+      }
+    },
     "top": [
       {
         "id": "Shared.Brand",

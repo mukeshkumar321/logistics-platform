@@ -15,4 +15,7 @@ export type ContainerProps = {
   wrap?: boolean;
   grow?: boolean;
   fullHeight?: boolean;
+  hiddenFrom?: 'md';
+  visibleFrom?: 'md';
+  stackBelow?: 'md';
 };

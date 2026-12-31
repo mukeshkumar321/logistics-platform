@@ -19,6 +19,7 @@ export type SidebarConfiguration = {
   collapsedByDefault: boolean;
   collapsedOnRoutes: string[];
   toggleIcons: { collapse: IconConfig; expand: IconConfig };
+  menuIcons: { open: IconConfig; close: IconConfig };
   top: SidebarSlot[];
   bottom: SidebarSlot[];
   items: SidebarItem[];

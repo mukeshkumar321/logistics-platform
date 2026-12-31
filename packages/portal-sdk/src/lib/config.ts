@@ -15,6 +15,7 @@ export type LayoutConfig = {
   direction?: 'row' | 'column';
   grow?: boolean;
   fullHeight?: boolean;
+  stackBelow?: 'md';
 };
 export type Layouts = Record<string, LayoutConfig>;
 

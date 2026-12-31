@@ -8,4 +8,6 @@ export type SurfaceProps = {
   width?: number | { xs: number; md: number };
   px?: number;
   py?: number;
+  hiddenFrom?: 'md';
+  visibleFrom?: 'md';
 };

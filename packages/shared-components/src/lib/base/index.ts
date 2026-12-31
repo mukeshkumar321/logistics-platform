@@ -3,6 +3,7 @@ export * from './button';
 export * from './card';
 export * from './chip';
 export * from './container';
+export * from './drawer';
 export * from './icon';
 export * from './icon-badge';
 export * from './icon-button';

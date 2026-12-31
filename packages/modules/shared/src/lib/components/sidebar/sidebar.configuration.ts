@@ -8,6 +8,7 @@ export const sidebarFallbackConfig: SidebarConfiguration = {
   collapsedByDefault: false,
   collapsedOnRoutes: [],
   toggleIcons: { collapse: emoji('«'), expand: emoji('»') },
+  menuIcons: { open: emoji('☰'), close: emoji('✕') },
   top: [
     {
       id: 'Shared.Brand',

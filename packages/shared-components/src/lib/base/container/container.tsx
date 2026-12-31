@@ -29,13 +29,20 @@ export function Container({
   wrap,
   grow,
   fullHeight,
+  hiddenFrom,
+  visibleFrom,
+  stackBelow,
 }: ContainerProps) {
   return (
     <Box
       component={as}
       sx={{
-        display: 'flex',
-        flexDirection: direction,
+        display: hiddenFrom
+          ? { xs: 'flex', md: 'none' }
+          : visibleFrom
+            ? { xs: 'none', md: 'flex' }
+            : 'flex',
+        flexDirection: stackBelow ? { xs: 'column', md: direction } : direction,
         gap,
         px,
         py,

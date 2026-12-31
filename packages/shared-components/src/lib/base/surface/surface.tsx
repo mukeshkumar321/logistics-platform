@@ -16,6 +16,8 @@ export function Surface({
   width,
   px,
   py,
+  hiddenFrom,
+  visibleFrom,
 }: SurfaceProps) {
   return (
     <Box
@@ -23,7 +25,11 @@ export function Surface({
       sx={{
         bgcolor: tone === 'subtle' ? 'action.hover' : 'background.paper',
         position: 'relative',
-        display: 'flex',
+        display: hiddenFrom
+          ? { xs: 'flex', md: 'none' }
+          : visibleFrom
+            ? { xs: 'none', md: 'flex' }
+            : 'flex',
         flexDirection: 'column',
         flexShrink: 0,
         transition: 'width 0.2s ease',

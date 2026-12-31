@@ -6,9 +6,14 @@ import {
 } from '@product/portal-sdk';
 import type { SidebarItem as SidebarItemConfig } from './sidebar.types';
 
-type Props = { item: SidebarItemConfig; label: string; collapsed: boolean };
+type Props = {
+  item: SidebarItemConfig;
+  label: string;
+  collapsed: boolean;
+  onActivate?: () => void;
+};
 
-export function SidebarItem({ item, label, collapsed }: Props) {
+export function SidebarItem({ item, label, collapsed, onActivate }: Props) {
   const href = useRouteHref(item.target);
   const current = useCurrentRoute();
   const run = useActionRunner();
@@ -22,13 +27,15 @@ export function SidebarItem({ item, label, collapsed }: Props) {
       active={!!item.target && current?.id === item.target}
       disabled={item.disabled || (!action && href === undefined)}
       collapsed={collapsed}
-      collapseOnSmall
       onNavigate={
-        action
-          ? () => run(action)
-          : item.target
-            ? () => run({ type: 'navigate', target: item.target as string })
-            : undefined
+        action || item.target
+          ? () => {
+              run(
+                action ?? { type: 'navigate', target: item.target as string },
+              );
+              onActivate?.();
+            }
+          : undefined
       }
     />
   );

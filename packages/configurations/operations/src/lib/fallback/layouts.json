@@ -103,6 +103,7 @@
         "type": "Outlet",
         "position": 1
       }
-    ]
+    ],
+    "stackBelow": "md"
   }
 }

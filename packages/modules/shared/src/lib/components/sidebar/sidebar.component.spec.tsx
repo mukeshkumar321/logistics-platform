@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import {
   ConfigOverridesProvider,
   PermissionsProvider,
@@ -168,7 +174,7 @@ describe('Sidebar (configuration driven)', () => {
 
   it('places the brand at the top and the account menu at the bottom, from configuration', () => {
     mount({ items: [] });
-    expect(screen.getByText('Acme Logistics')).toBeInTheDocument();
+    expect(screen.getAllByText('Acme Logistics')).toHaveLength(2);
     expect(
       screen.getByRole('button', { name: 'Account menu' }),
     ).toBeInTheDocument();
@@ -177,7 +183,7 @@ describe('Sidebar (configuration driven)', () => {
 
   it('shows only the logo and avatar when collapsed, and still offers the menu', () => {
     mount({ collapsedByDefault: true, items: [] });
-    expect(screen.queryByText('Acme Logistics')).not.toBeInTheDocument();
+    expect(screen.getAllByText('Acme Logistics')).toHaveLength(1);
     expect(screen.queryByText('Dispatcher')).not.toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: 'Account menu' }),
@@ -226,5 +232,79 @@ describe('Sidebar (configuration driven)', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: /My Profile/ }));
     off();
     expect(seen).toHaveBeenCalled();
+  });
+});
+
+describe('Sidebar on mobile (top bar and drawer)', () => {
+  const items = [
+    { key: 'dashboard', position: 0, target: 'R.Dash' },
+    { key: 'fleet', position: 1, target: 'R.Fleet' },
+  ];
+  const open = () => {
+    mount({ items }, ['authenticated'], {
+      items: [
+        {
+          key: 'profile',
+          position: 0,
+          action: { type: 'event', name: 'profile:open' },
+        },
+        {
+          key: 'logout',
+          position: 1,
+          emphasis: true,
+          action: { type: 'logout' },
+        },
+      ],
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    return screen.getByRole('dialog', { name: 'Main menu' });
+  };
+
+  it('shows a hamburger in the top bar and keeps the drawer closed until it is used', () => {
+    mount({ items });
+    expect(
+      screen.getByRole('button', { name: 'Open menu' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('opens a drawer with the user at the top, then the navigation, then the account items', () => {
+    const drawer = open();
+    const text = drawer.textContent ?? '';
+    expect(text.indexOf('Dispatcher')).toBeLessThan(text.indexOf('Dashboard'));
+    expect(text.indexOf('Fleet')).toBeLessThan(text.indexOf('My Profile'));
+    expect(text.indexOf('My Profile')).toBeLessThan(text.indexOf('Logout'));
+    expect(
+      within(drawer).getByRole('button', { name: 'Logout' }),
+    ).toBeInTheDocument();
+  });
+
+  it('closes the drawer after choosing a page, and goes there client-side', async () => {
+    const drawer = open();
+    fireEvent.click(within(drawer).getByRole('link', { name: 'Dashboard' }));
+    expect(push).toHaveBeenCalledWith('/dashboard');
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+    );
+  });
+
+  it('runs an account item action and closes the drawer', async () => {
+    const seen = jest.fn();
+    const off = subscribe('profile:open', seen);
+    const drawer = open();
+    fireEvent.click(within(drawer).getByRole('link', { name: 'My Profile' }));
+    off();
+    expect(seen).toHaveBeenCalled();
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+    );
+  });
+
+  it('closes from the close button in the drawer', async () => {
+    const drawer = open();
+    fireEvent.click(within(drawer).getByRole('button', { name: 'Close menu' }));
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+    );
   });
 });

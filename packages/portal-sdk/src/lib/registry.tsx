@@ -65,6 +65,7 @@ const renderLayout = (
       direction={layout.direction}
       grow={layout.grow}
       fullHeight={layout.fullHeight}
+      stackBelow={layout.stackBelow}
     >
       {[...(layout.elements ?? [])]
         .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
