@@ -63,6 +63,22 @@ const layerRules = [
     }),
   },
   { files: [layer('renderers')], rules: restrict(noMui) },
+  {
+    // Emotion SSR wiring: the only MUI import apps may have, in exactly these files.
+    files: [
+      'apps/operations-portal/pages/_app.tsx',
+      'apps/operations-portal/pages/_document.tsx',
+      'apps/customer-portal/pages/_app.tsx',
+      'apps/customer-portal/pages/_document.tsx',
+    ],
+    rules: restrict(
+      { ...noMui, group: [...noMui.group, '!@mui/material-nextjs'] },
+      {
+        message: noMui.message,
+        regex: '^@mui/material-nextjs(?!/v15-pagesRouter$)',
+      },
+    ),
+  },
 ];
 
 export default [

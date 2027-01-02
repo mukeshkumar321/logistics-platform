@@ -69,3 +69,13 @@ Rules of thumb: no user-visible text, path, colour, icon or id in the component 
 ## shared-components layers
 
 `theme` ← `base` ← `components` ← `renderers`: a layer only imports the ones before it, and only `base/` and `theme/` may import MUI. One folder per component (`<name>.tsx`, `<name>.types.ts`, `index.ts`). See the package README for where a new component goes.
+
+## Styling
+
+- MUI `styled()` with Emotion is the only styling system. No SCSS, CSS Modules or styled-components.
+- Visual values (colours, spacing, typography, radii, breakpoints) come from the theme tokens, never hard-coded colours or arbitrary pixel sizes.
+- Structured styles live in a colocated `<name>.styles.ts`; small, simple adjustments can stay in `sx`.
+- `base/` components own primitive styling and interaction states (hover, focus, active, disabled). `components/` own reusable component layouts. `renderers/` compose shared components.
+- Modules stay CSS-free. If a module needs a new visual capability, add a typed prop to the right shared component.
+- Filter custom styling props with `shouldForwardProp`, and keep excluding `ownerState`, `theme`, `sx` and `as` alongside them so they never reach the DOM. See [nav-link.styles.ts](../packages/shared-components/src/lib/base/nav-link/nav-link.styles.ts).
+- Apps wire Emotion server rendering through `@mui/material-nextjs/v15-pagesRouter` in `_app.tsx` and `_document.tsx`; ESLint allows that one import in those four files only.
