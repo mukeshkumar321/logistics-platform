@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { logger } from '@product/logger';
 import {
   Button,
   Card,
@@ -46,7 +47,8 @@ export function TrackShipment({ id }: ComponentProps) {
       const found = await trigger(query);
       setResult(found);
       setError(found ? undefined : translations.notFound);
-    } catch {
+    } catch (e) {
+      logger.error('Shipment lookup failed', e);
       reset();
       setResult(null);
       setError(translations.unavailable);

@@ -39,14 +39,14 @@ describe('EmptyState', () => {
     ).toBeInTheDocument();
   });
 
-  it("tints the icon with the theme's error colour for the error type only", () => {
+  it("marks the icon badge as an error for the error type only; the theme owns the colour", () => {
     const error = createPortalTheme().palette.error.main;
-    const { rerender } = render(
+    const { container, rerender } = render(
       <ThemeProvider>
         <EmptyState title="Nothing" icon={{ type: 'svg', name: 'inbox' }} />
       </ThemeProvider>,
     );
-    expect(css().toLowerCase()).not.toContain(`color: ${error}`);
+    expect(container.querySelector('.PortalIconBadge-error')).toBeNull();
     rerender(
       <ThemeProvider>
         <EmptyState
@@ -56,6 +56,7 @@ describe('EmptyState', () => {
         />
       </ThemeProvider>,
     );
+    expect(container.querySelector('.PortalIconBadge-error')).not.toBeNull();
     expect(css().toLowerCase()).toContain(`color: ${error}`);
   });
 });

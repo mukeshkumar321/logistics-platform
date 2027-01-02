@@ -35,8 +35,6 @@ export function Illustration({ illustration }: IllustrationProps) {
       aria-hidden={resolved.alt ? undefined : true}
       sx={{
         color: 'primary.main',
-        // surface colour for the parts of a drawing that mask what is behind them
-        '--illustration-paper': (theme) => theme.palette.background.paper,
         width: layout.illustration,
         maxWidth: '100%',
         '& svg': { display: 'block', width: '100%', height: 'auto' },

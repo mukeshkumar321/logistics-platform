@@ -5,6 +5,8 @@ import {
   ThemeProvider as MuiThemeProvider,
 } from '@mui/material';
 import { logger } from '@product/logger';
+import { portalComponents } from './component-styles';
+import './mui-augmentation';
 import {
   defaultTokens,
   mergeTokens,
@@ -47,12 +49,28 @@ export const createPortalTheme = (tokens: ThemeTokens = defaultTokens) => {
       ...(s.letterSpacing && { letterSpacing: s.letterSpacing }),
     };
   };
+  const palette = {
+    mode: brand.mode ?? 'light',
+    primary: { main: brand.primary },
+    secondary: { main: brand.secondary },
+    background: {
+      default: brand.background,
+      ...(brand.paper && { paper: brand.paper }),
+    },
+    text: {
+      primary: brand.text,
+      ...(brand.textSecondary && { secondary: brand.textSecondary }),
+    },
+    ...(brand.divider && { divider: brand.divider }),
+  } as const;
+  const base = createTheme({ palette });
   return createTheme({
     palette: {
-      primary: { main: brand.primary },
-      secondary: { main: brand.secondary },
-      background: { default: brand.background },
-      text: { primary: brand.text },
+      ...palette,
+      inverse: {
+        main: base.palette.primary.contrastText,
+        contrastText: base.palette.primary.main,
+      },
     },
     spacing: tokens.spacing,
     breakpoints: { values: tokens.breakpoints },
@@ -75,10 +93,10 @@ export const createPortalTheme = (tokens: ThemeTokens = defaultTokens) => {
         tokens.corners[tokens.corner] ?? Object.values(tokens.corners)[0],
     },
     components: {
+      ...portalComponents(base, tokens, brand),
       MuiInputBase: {
         styleOverrides: { root: { fontSize: t.inputSize } },
       },
-      // MUI's small/large buttons set their own fixed sizes.
       MuiButton: {
         styleOverrides: {
           sizeSmall: style('buttonSmall'),

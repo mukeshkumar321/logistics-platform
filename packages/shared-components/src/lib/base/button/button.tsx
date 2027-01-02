@@ -1,14 +1,14 @@
 import { Button as MuiButton } from '@mui/material';
-import { alpha, type Theme } from '@mui/material/styles';
-import { useTokens } from '../../theme';
 import type { ButtonProps } from './button.types';
 
+// Colours come from the theme: "inverse" is the palette slot for things that sit
+// on a brand-coloured surface (see `palette.inverse` in the theme provider).
 const variants = {
-  primary: 'contained',
-  secondary: 'outlined',
-  text: 'text',
-  inverse: 'contained',
-  outlineInverse: 'outlined',
+  primary: { variant: 'contained' },
+  secondary: { variant: 'outlined' },
+  text: { variant: 'text' },
+  inverse: { variant: 'contained', color: 'inverse' },
+  outlineInverse: { variant: 'outlined', color: 'inverse' },
 } as const;
 
 export function Button({
@@ -19,35 +19,13 @@ export function Button({
   disabled,
   href,
 }: ButtonProps) {
-  const { opacity } = useTokens();
-  const inverseSx = (theme: Theme) =>
-    variant === 'inverse'
-      ? {
-          bgcolor: theme.palette.common.white,
-          color: 'primary.main',
-          '&:hover': { bgcolor: 'grey.100' },
-        }
-      : variant === 'outlineInverse'
-        ? {
-            color: theme.palette.common.white,
-            borderColor: alpha(
-              theme.palette.common.white,
-              opacity.inverseBorder,
-            ),
-            '&:hover': {
-              borderColor: theme.palette.common.white,
-              bgcolor: alpha(theme.palette.common.white, opacity.selected),
-            },
-          }
-        : {};
   return (
     <MuiButton
-      variant={variants[variant]}
+      {...variants[variant]}
       size={size}
       onClick={onClick}
       disabled={disabled}
       href={href}
-      sx={inverseSx}
     >
       {children}
     </MuiButton>

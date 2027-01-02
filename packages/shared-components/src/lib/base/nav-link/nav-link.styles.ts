@@ -1,6 +1,6 @@
 import type { ElementType } from 'react';
 import { ButtonBase } from '@mui/material';
-import { alpha, styled } from '@mui/material/styles';
+import { styled } from '@mui/material/styles';
 import type { ThemeTokens } from '../../theme';
 
 type NavLinkRootProps = {
@@ -52,15 +52,9 @@ export const NavLinkRoot = styled(ButtonBase, {
     fontWeight: active
       ? theme.typography.fontWeightBold
       : theme.typography.fontWeightMedium,
-    color: active ? theme.palette.primary.main : theme.palette.text.primary,
-    backgroundColor: active
-      ? alpha(theme.palette.primary.main, opacityTokens.selected)
-      : 'transparent',
+    // colours (normal, hover, current page) come from the theme: portalClasses.navLink
     opacity: isDisabled ? opacityTokens.disabled : 1,
     pointerEvents: isDisabled ? 'none' : 'auto',
-    '&:hover': {
-      backgroundColor: alpha(theme.palette.primary.main, opacityTokens.hover),
-    },
     ...(collapseOnSmall &&
       !collapsed && {
         [theme.breakpoints.up('md')]: { justifyContent: 'flex-start' },

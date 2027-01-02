@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react';
 import { Icon } from '../icon';
-import { useTokens } from '../../theme';
+import { portalClasses, useTokens } from '../../theme';
 import type { NavLinkProps } from './nav-link.types';
 import { NavLinkLabel, NavLinkRoot } from './nav-link.styles';
 
@@ -18,6 +18,7 @@ export function NavLink({
   return (
     <NavLinkRoot
       component="a"
+      className={portalClasses.navLink}
       href={disabled ? undefined : href}
       onClick={(event: MouseEvent<HTMLElement>) => {
         if (

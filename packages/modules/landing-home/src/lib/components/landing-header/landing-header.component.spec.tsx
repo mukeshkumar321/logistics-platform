@@ -68,8 +68,9 @@ describe('LandingHeader', () => {
     ).toHaveAttribute('href', '/tracking');
   });
 
-  it('takes the logo mark in the theme colour by default', () => {
+  it('draws the logo mark as decoration, since the brand name is written next to it', () => {
     mount();
-    expect(screen.getByRole('img', { name: 'ShipFlow' })).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'ShipFlow' })).toBeNull();
+    expect(screen.getByText('ShipFlow')).toBeInTheDocument();
   });
 });

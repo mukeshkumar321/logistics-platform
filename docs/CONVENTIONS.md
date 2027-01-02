@@ -17,7 +17,7 @@
 ## Component folder
 
 ```
-components/<name>/
+src/lib/components/<name>/
   bootstrap.ts                    the ONLY file that wires things (shape below)
   <name>.component.tsx            React component — uses hooks, imports none of its own config/translation/datasource files
   <name>.configuration.ts         the value only, annotated with its type: `export const <name>FallbackConfig: <Name>Configuration = { … }`
@@ -37,7 +37,7 @@ export const X_TRANSLATIONS: TranslationExportModel = { type: 'TRANSLATION', id:
 export const X_COMPONENT: ComponentExportModel = { type: 'COMPONENT', id: '<Ns>.<Name>.Component', component: X, defaults: { configuration: X_CONFIGURATION, datasource: X_DATASOURCE, translation: X_TRANSLATIONS } };
 ```
 
-Only `X_COMPONENT` goes into the module's `exports`.
+Only `X_COMPONENT` goes into the module's `exports`. Omit `datasource` from `defaults` when the component does not load data. Simple components can also omit configuration when none is needed.
 
 ## Plug and play
 
@@ -45,7 +45,7 @@ A component is wired **by id**, never by imports. Inside a component:
 
 ```tsx
 export function Items({ id }: ComponentProps) {
-  // the runtime passes the element id
+  // the runtime passes the component scope id
   const t = useTranslations(id); // bundled strings < locale file < override from config-product
   const { configuration } = useConfiguration<ItemsConfiguration>(id); // type from ./items.types; bundled value, deep-merged with the override
   const { data } = useFetch<Shipment[], Query>(id, q); // or useMutation(id) for button-driven calls (SWR under the hood)

@@ -94,6 +94,32 @@ const data = {
   shipments: readJson(join(here, 'data', 'shipments.json')),
   trackingEvents: readJson(join(here, 'data', 'tracking-events.json')),
 };
+// Public tracking lookup for the landing page: only the fields a visitor may see.
+// (The REST routes below return whole records and are for the portals, behind auth
+// in the real API.)
+server.get('/public/shipments/:reference', (req, res) => {
+  const reference = String(req.params.reference).trim().toUpperCase();
+  if (!/^[A-Z0-9-]{3,40}$/.test(reference))
+    return res.status(400).json({ error: 'invalid reference' });
+  const shipment = data.shipments.find((s) => s.reference === reference);
+  if (!shipment) return res.status(404).json({ error: 'not found' });
+  const latest = data.trackingEvents
+    .filter((e) => e.shipmentId === shipment.id)
+    .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt))[0];
+  res.json({
+    reference: shipment.reference,
+    status: shipment.status,
+    origin: shipment.origin,
+    destination: shipment.destination,
+    plannedDelivery: shipment.plannedDelivery,
+    latest: latest && {
+      status: latest.status,
+      location: latest.location,
+      notes: latest.notes,
+    },
+  });
+});
+
 server.use(jsonServer.router(data));
 
 const port = Number(process.env.PORT ?? 5050);

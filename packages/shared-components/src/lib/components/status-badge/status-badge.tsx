@@ -4,8 +4,5 @@ import type { StatusBadgeProps } from './status-badge.types';
 
 export function StatusBadge({ label, color = 'neutral' }: StatusBadgeProps) {
   const { statusColors } = useTokens();
-  const p = statusColors[color] ?? statusColors.neutral;
-  return (
-    <Chip label={label} textColor={p.color} backgroundColor={p.background} />
-  );
+  return <Chip label={label} status={color in statusColors ? color : 'neutral'} />;
 }

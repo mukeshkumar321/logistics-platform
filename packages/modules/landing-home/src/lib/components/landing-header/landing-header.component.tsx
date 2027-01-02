@@ -31,7 +31,8 @@ export function LandingHeader({ id }: ComponentProps) {
     <HeaderBar>
       <Container direction="row" justify="between" align="center" gap={2}>
         <Container direction="row" align="center" gap={1.5}>
-          <Logo src={logoSrc} icon={logoIcon} alt={translations.brand} />
+          {/* decorative: the brand name is written next to it */}
+          <Logo src={logoSrc} icon={logoIcon} alt="" />
           <Text variant="title" noWrap>
             {translations.brand}
           </Text>

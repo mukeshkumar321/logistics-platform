@@ -1,6 +1,5 @@
 import { Box } from '@mui/material';
-import { alpha } from '@mui/material/styles';
-import { useTokens } from '../../theme';
+import { portalClasses, useTokens } from '../../theme';
 import type { IconBadgeProps } from './icon-badge.types';
 
 export function IconBadge({
@@ -8,10 +7,15 @@ export function IconBadge({
   size = 'medium',
   tone = 'default',
 }: IconBadgeProps) {
-  const { layout, opacity } = useTokens();
+  const { layout } = useTokens();
   const box = layout.avatar[size];
+  const className =
+    tone === 'error'
+      ? `${portalClasses.iconBadge} ${portalClasses.iconBadgeError}`
+      : portalClasses.iconBadge;
   return (
     <Box
+      className={className}
       sx={(theme) => ({
         width: box,
         height: box,
@@ -21,11 +25,6 @@ export function IconBadge({
         justifyContent: 'center',
         fontSize: `calc(${box} / 2)`,
         fontWeight: theme.typography.fontWeightBold,
-        color: theme.palette[tone === 'error' ? 'error' : 'primary'].main,
-        bgcolor: alpha(
-          theme.palette[tone === 'error' ? 'error' : 'primary'].main,
-          opacity.selected,
-        ),
       })}
     >
       {children}

@@ -7,7 +7,7 @@ apps/                         one Next.js app per portal (thin: catch-all route 
   operations-portal/            staff: dispatchers, fleet, warehouse
   customer-portal/              customers: track shipments, invoices, support
 packages/
-  portal-sdk/                 types + runtime (registry, router) — stub today
+  portal-sdk/                 types + runtime (registry, router, scoped hooks)
   shared-components/          the ONLY place that imports MUI — layered: theme / base / components / renderers
   configurations/<portal>/    bundled routes/layouts (fallback/*.json) + configurations/ + services.ts per portal
   configurations/shared/      helpers every configuration package uses
@@ -23,19 +23,18 @@ docs/                         you are here
 3. The segment points at a layout (layouts, bundled or from Mongo) — a list of elements, each naming a component id.
 4. Component ids (`<Namespace>.<Name>.Component`) are exported by modules and registered in the portal's `configurations/configurations.ts`.
 
-Routes and layouts live in the configuration packages today; the plan is to serve them from MongoDB through a NestJS API (see ROADMAP).
+Routes and layouts are bundled in the configuration packages and can be overridden through the config endpoint. A NestJS business API is planned (see ROADMAP).
 
 ## Runtime config and backend
 
-Routes, layouts and translation strings are JSON. The base is bundled in code (config packages' `fallback/*.json`; component `*.translations.json`). The sibling repo `config-product` is seeded into MongoDB and the backend serves it at `/config/<portal>`. Each page's `getServerSideProps` calls `loadPortalConfig(portal, bundled)`: with `CONFIG_SOURCE=api` the Mongo entries override the bundled ones key by key; if the API is down the bundled config is used. `PortalRenderer` renders the merged config; each component is rendered inside its own scope and reads strings, configuration and its datasource through hooks (see Plug and play in CONVENTIONS). The backend is the JSON Server mock today (`apps/mock-server`), the NestJS + MongoDB API later; both share types from `@product/contracts`.
+Routes, layouts and translation strings are JSON. The base is bundled in code (config packages' `fallback/*.json`; component `*.translations.json`). The sibling repo `config-product` holds overrides. The mock backend can read its files directly or serve seeded MongoDB entries at `/config/<portal>` when configured for MongoDB. Each page's `getServerSideProps` calls `loadPortalConfig(portal, bundled)`: with `CONFIG_SOURCE=api` the Mongo entries override the bundled ones key by key; if the API is down the bundled config is used. `PortalRenderer` renders the merged config; each component is rendered inside its own scope and reads strings, configuration and its datasource through hooks (see Plug and play in CONVENTIONS). The backend is the JSON Server mock today (`apps/mock-server`), the NestJS + MongoDB API later; both share types from `@product/contracts`.
 
 ## What portal-sdk is responsible for
 
-The runtime only (the UI kit is `shared-components`, business screens are modules): module registry and `PortalRenderer`; component scope hooks (`useTranslations`, `useConfiguration`, `useFetch`/`useMutation`); route-id helpers (`useRouteHref`, `useCurrentRoute`); the action runner; events; permissions; document title and not-found handling; `loadPortalConfig` (server side). Planned, as in code-life: auth, breadcrumbs, server-side dependency resolver, richer layouts.
+The runtime only (the UI kit is `shared-components`, business screens are modules): module registry and `PortalRenderer`; component scope hooks (`useTranslations`, `useConfiguration`, `useFetch`/`useMutation`); route-id helpers (`useRouteHref`, `useCurrentRoute`); the action runner; events; permissions; document title and not-found handling; `loadPortalConfig` (server side). Planned work includes authentication, breadcrumbs, a server-side dependency resolver and richer layouts.
 
 ## Seeing the config in the browser
 
-In development (never in production builds) the runtime prints a `PAGE PROPS` object to the browser console on every page load and route change, in the same shape as code-life: `router` (matched route, pathname, query, route ids), `dependencies` (every component placed on the page by layout element id, with its component, configuration, datasource and translation ids), `configuration` (the page and shell layouts plus each component's resolved configuration: default merged with the backend override), `translations` (`fallback`, one entry per locale, and the backend `overrides`), `locale`, `permissions` and `unauthorized`. The same object is kept in `window.__PORTAL__`.
 In development (never in production builds) the runtime prints the page's config to the browser console on every page load and route change, and keeps it in `window.__PORTAL__`: the matched route, the page and shell layouts, all routes and layouts, the overrides received from the config backend, and what the code registered (components, datasources, default configurations and translations). In `CONFIG_SOURCE=api` mode the same overrides are also visible as `__NEXT_DATA__.props.pageProps.portalConfig`.
 
 ## App shell

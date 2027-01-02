@@ -21,7 +21,6 @@ export function TextField({
       fullWidth={fullWidth}
       onChange={(e) => onChange(e.target.value)}
       onKeyDown={(e) => e.key === 'Enter' && onEnter?.()}
-      sx={{ bgcolor: 'background.paper' }}
     />
   );
 }

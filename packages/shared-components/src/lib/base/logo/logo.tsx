@@ -24,8 +24,9 @@ export function Logo({ src, icon, alt, height }: LogoProps) {
   if (!Mark) return null;
   return (
     <Box
-      role="img"
-      aria-label={alt}
+      role={alt ? 'img' : undefined}
+      aria-label={alt || undefined}
+      aria-hidden={alt ? undefined : true}
       sx={{
         width: size,
         height: size,

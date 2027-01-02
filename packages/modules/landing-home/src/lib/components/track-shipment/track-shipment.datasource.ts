@@ -1,5 +1,4 @@
-import { createHttpClient } from '@product/http';
-import type { Shipment, TrackingEvent } from '@product/contracts';
+import { createHttpClient, HttpError } from '@product/http';
 
 export type PublicShipment = {
   reference: string;
@@ -14,30 +13,19 @@ const http = createHttpClient({
   baseUrl: process.env.NEXT_PUBLIC_BACKEND_URL ?? 'http://localhost:5050',
 });
 
-// TODO: the real backend should expose a dedicated public endpoint that returns only these fields. /
+/**
+ * Public lookup by tracking number. The backend returns only the fields a
+ * visitor may see, so nothing else reaches the browser. Resolves to null when
+ * the number is unknown.
+ */
 export const trackPublicShipment = async (
   trackingNumber: string,
 ): Promise<PublicShipment | null> => {
   const reference = encodeURIComponent(trackingNumber.trim().toUpperCase());
-  const [shipment] = await http.get<Shipment[]>(
-    `/shipments?reference=${reference}`,
-  );
-  if (!shipment) return null;
-
-  const [latest] = await http.get<TrackingEvent[]>(
-    `/trackingEvents?shipmentId=${shipment.id}&_sort=occurredAt&_order=desc&_limit=1`,
-  );
-
-  return {
-    reference: shipment.reference,
-    status: shipment.status,
-    origin: shipment.origin,
-    destination: shipment.destination,
-    plannedDelivery: shipment.plannedDelivery,
-    latest: latest && {
-      status: latest.status,
-      location: latest.location,
-      notes: latest.notes,
-    },
-  };
+  try {
+    return await http.get<PublicShipment>(`/public/shipments/${reference}`);
+  } catch (error) {
+    if (error instanceof HttpError && error.status === 404) return null;
+    throw error;
+  }
 };

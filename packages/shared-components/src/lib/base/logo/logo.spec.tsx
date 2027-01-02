@@ -34,3 +34,11 @@ describe('Logo', () => {
     expect(container).toBeEmptyDOMElement();
   });
 });
+
+describe('Logo with an empty alt', () => {
+  it('is hidden from assistive technology', () => {
+    const { container } = render(<Logo icon="package" alt="" />);
+    expect(container.querySelector('[role="img"]')).toBeNull();
+    expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull();
+  });
+});

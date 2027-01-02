@@ -9,10 +9,15 @@ export type StatusColor =
   | 'neutral';
 
 export type Brand = {
+  mode?: 'light' | 'dark';
   primary: string;
   secondary: string;
   background: string;
   text: string;
+  paper?: string;
+  textSecondary?: string;
+  divider?: string;
+  backgroundImage?: string;
 };
 
 export type TypeStyle =
@@ -40,6 +45,7 @@ export type ThemeTokens = {
   fonts: Record<string, string>;
   corners: Record<string, number>;
   statusColors: Record<StatusColor, { color: string; background: string }>;
+  darkStatusColors: Record<StatusColor, { color: string; background: string }>;
   spacing: number;
   breakpoints: { xs: number; sm: number; md: number; lg: number; xl: number };
   typography: {
@@ -86,15 +92,29 @@ export type ThemeTokens = {
 };
 
 export const defaultTokens: ThemeTokens = {
-  brand: 'default',
+  brand: 'dark',
   font: 'system',
   corner: 'rounded',
   brands: {
     default: {
-      primary: '#1d4ed8',
+      primary: '#1746a2',
       secondary: '#0f766e',
-      background: '#f8fafc',
-      text: '#0f172a',
+      background: '#f4f7fb',
+      text: '#172b4d',
+      backgroundImage:
+        'radial-gradient(900px circle at 12% -10%, rgba(23, 70, 162, 0.08), transparent 60%), radial-gradient(800px circle at 100% 0%, rgba(15, 118, 110, 0.06), transparent 55%)',
+    },
+    dark: {
+      mode: 'dark',
+      primary: '#7aa7ff',
+      secondary: '#4fd1c5',
+      background: '#0b1220',
+      paper: '#121b2e',
+      text: '#e6edf7',
+      textSecondary: '#9aa8bf',
+      divider: 'rgba(148, 163, 184, 0.16)',
+      backgroundImage:
+        'radial-gradient(900px circle at 12% -10%, rgba(122, 167, 255, 0.18), transparent 60%), radial-gradient(800px circle at 100% 0%, rgba(79, 209, 197, 0.12), transparent 55%), linear-gradient(180deg, #0d1526 0%, #0b1220 45%, #080d19 100%)',
     },
     forest: {
       primary: '#14532d',
@@ -117,14 +137,24 @@ export const defaultTokens: ThemeTokens = {
   },
   corners: { sharp: 0, rounded: 8, pill: 9999 },
   statusColors: {
-    green: { color: '#1a7f37', background: '#dafbe1' },
+    green: { color: '#166534', background: '#dafbe1' },
     red: { color: '#b42318', background: '#fee4e2' },
-    orange: { color: '#c2410c', background: '#ffedd5' },
+    orange: { color: '#9a3412', background: '#ffedd5' },
     yellow: { color: '#8a6100', background: '#fef3c7' },
     purple: { color: '#6d28d9', background: '#ede9fe' },
     blue: { color: '#1d4ed8', background: '#dbeafe' },
     forest: { color: '#14532d', background: '#d1fae5' },
     neutral: { color: '#475569', background: '#e2e8f0' },
+  },
+  darkStatusColors: {
+    green: { color: '#6ee7a0', background: 'rgba(34, 197, 94, 0.16)' },
+    red: { color: '#ff9b94', background: 'rgba(239, 68, 68, 0.18)' },
+    orange: { color: '#fdba74', background: 'rgba(249, 115, 22, 0.18)' },
+    yellow: { color: '#fde68a', background: 'rgba(234, 179, 8, 0.16)' },
+    purple: { color: '#c4b5fd', background: 'rgba(139, 92, 246, 0.20)' },
+    blue: { color: '#93c5fd', background: 'rgba(59, 130, 246, 0.20)' },
+    forest: { color: '#86efac', background: 'rgba(22, 101, 52, 0.35)' },
+    neutral: { color: '#cbd5e1', background: 'rgba(148, 163, 184, 0.16)' },
   },
   spacing: 8,
   breakpoints: { xs: 0, sm: 600, md: 900, lg: 1200, xl: 1536 },

@@ -177,3 +177,76 @@ describe('ThemeProvider with invalid configuration', () => {
     warn.mockRestore();
   });
 });
+
+describe('dark brand', () => {
+  it('uses dark mode and the configured brand colors', () => {
+    const theme = createPortalTheme(mergeTokens({ brand: 'dark' }));
+    expect(theme.palette.mode).toBe('dark');
+    expect(theme.palette.background.default).toBe('#0b1220');
+    expect(theme.palette.background.paper).toBe('#121b2e');
+    expect(theme.palette.text.primary).toBe('#e6edf7');
+    expect(theme.palette.text.secondary).toBe('#9aa8bf');
+    expect(theme.palette.primary.main).toBe('#7aa7ff');
+  });
+  it('keeps existing brands in light mode by default', () => {
+    expect(createPortalTheme(mergeTokens({ brand: 'default' })).palette.mode).toBe('light');
+  });
+});
+
+describe('text on the brand colour, in both modes', () => {
+  const ratio = (a: string, b: string) => {
+    const lum = (hex: string) => {
+      const [r, g, b2] = [1, 3, 5].map((i) => {
+        const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b2;
+    };
+    const [x, y] = [lum(a), lum(b)];
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+  it.each(['default', 'dark', 'forest', 'sapphire'])(
+    '%s: body text, secondary text and primary stay readable on page and surface',
+    (brand) => {
+      const b = defaultTokens.brands[brand];
+      const paper = b.paper ?? '#ffffff';
+      expect(ratio(b.text, b.background)).toBeGreaterThanOrEqual(7);
+      expect(ratio(b.primary, b.background)).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(b.primary, paper)).toBeGreaterThanOrEqual(4.5);
+      if (b.textSecondary)
+        expect(ratio(b.textSecondary, paper)).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+  it('uses dark status colours on the dark brand', () => {
+    expect(defaultTokens.darkStatusColors.green.color).not.toBe(
+      defaultTokens.statusColors.green.color,
+    );
+    expect(Object.keys(defaultTokens.darkStatusColors).sort()).toEqual(
+      Object.keys(defaultTokens.statusColors).sort(),
+    );
+  });
+  it('picks a readable contrast text for the primary in each mode', () => {
+    const light = createPortalTheme(mergeTokens({ brand: 'default' }));
+    const dark = createPortalTheme(mergeTokens({ brand: 'dark' }));
+    expect(light.palette.primary.contrastText).toBe('#fff');
+    expect(dark.palette.primary.contrastText).not.toBe('#fff');
+  });
+});
+describe('colours live in the theme, not in components', () => {
+  it.each(['default', 'dark'])('%s: inverse slot and status variants exist', (brand) => {
+    const theme = createPortalTheme(mergeTokens({ brand }));
+    const primary = theme.palette.primary;
+    expect(theme.palette.inverse.main).toBe(primary.contrastText);
+    expect(theme.palette.inverse.contrastText).toBe(primary.main);
+    const variants = theme.components?.MuiChip?.variants ?? [];
+    expect(variants).toHaveLength(Object.keys(defaultTokens.statusColors).length);
+  });
+  it('switches the status colours with the mode', () => {
+    const colorOf = (brand: string) =>
+      (createPortalTheme(mergeTokens({ brand })).components?.MuiChip?.variants ?? [])
+        .find((v) => (v.props as { variant?: string }).variant === 'status-green')
+        ?.style;
+    expect(colorOf('default')).toMatchObject({ color: '#166534' });
+    expect(colorOf('dark')).toMatchObject({ color: '#6ee7a0' });
+  });
+});

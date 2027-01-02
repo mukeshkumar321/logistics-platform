@@ -20,9 +20,9 @@ yarn g:component --module=operations-fleet --name=banner [--config]            #
 ```
 
 - `module` creates the package files, `src/index.ts`, the path alias and the registration in the portal's configuration package.
-- `component --kind=simple` (default) creates `bootstrap.ts`, the component and its translations; `--config` adds the configuration and types files. It adds the component to the module's `exports`.
+- `component --kind=simple` (default) creates `bootstrap.ts`, the component and its translations; `--config` adds the configuration and types files. The generator adds the component to the module's `exports`.
 - `component --kind=data` shows the shared empty-state card when there are no rows or loading fails (icon and optional button from the `emptyState` block of its configuration, texts from its translations), and also creates `<name>.datasource.ts` (`--resource=shipments`, `--contract=Shipment` from `@product/contracts`), the configuration and types, a table rendered with `TableRenderer` via `useFetch`, and a spec.
-- Add `--dry-run` to preview. Steps 6-8 (layout, route, restart) stay manual, because they span the `config-product` repo. The generator code is in `tools/product-generators`.
+- Add `--dry-run` to the generator command to preview changes. For data components, set `--resource` and `--contract` when the defaults (`shipments` and `Shipment`) do not match the endpoint and exported contract. Steps 6-8 (layout, route, restart) stay manual, because they span the `config-product` repo. The generator code is in `tools/product-generators`.
 
 Walkthrough example: `operations-fleet` with a `vehicles-list` component. For the customer portal, replace
 `operations` with `customer` (e.g. `customer-invoices`) and edit the customer configuration package instead.
@@ -38,4 +38,4 @@ Walkthrough example: `operations-fleet` with a `vehicles-list` component. For th
 9. **Check** — `yarn lint` and `yarn typecheck`.
 
 A module only imports from `@product/portal-sdk` and shared packages — never from another module (ESLint enforces this).
-For a second component in an existing module, only steps 4, 6 and 7 apply (add it to the module's `exports` and the existing layout).
+For a second component in an existing module, generate it with step 4 and add it to the appropriate layout in step 6. Update the route in step 7 only if a new page is needed. Restart after adding a path alias, and run the checks in step 9.
