@@ -72,6 +72,7 @@ export type ThemeTokens = {
     avatar: { small: string; medium: string };
     floatingToggle: { top: string; right: string };
     touchTarget: string;
+    cardHoverLift: string;
   };
   motion: { duration: string; easing: string };
   opacity: {
@@ -187,6 +188,7 @@ export const defaultTokens: ThemeTokens = {
     avatar: { small: '2rem', medium: '2.5rem' },
     floatingToggle: { top: '1.5rem', right: '-1rem' },
     touchTarget: '3rem',
+    cardHoverLift: '0.125rem',
   },
   motion: { duration: '200ms', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
   opacity: {

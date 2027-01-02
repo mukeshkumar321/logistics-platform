@@ -31,7 +31,7 @@ export function Features({ id }: ComponentProps) {
         </Container>
         <AutoGrid minColumn="lg" gap={3}>
           {items.map((f) => (
-            <Card key={f.key}>
+            <Card key={f.key} hover>
               <Container gap={2}>
                 <IconBadge>
                   <Icon icon={f.icon} size="lg" />
