@@ -78,12 +78,10 @@ describe('Icon', () => {
     expect(container.querySelector('svg')).toHaveAttribute('width', '32');
   });
 
-  it('applies size tokens to emoji and image icons too', () => {
-    const { container, rerender } = render(
-      <Icon icon={{ type: 'emoji', value: '📦', size: 'xl' }} />,
+  it('applies size tokens to image icons too', () => {
+    const { container } = render(
+      <Icon icon={{ type: 'image', value: '/a.svg', size: 'sm' }} />,
     );
-    expect(container.firstElementChild).toHaveStyle({ fontSize: '48px' });
-    rerender(<Icon icon={{ type: 'image', value: '/a.svg', size: 'sm' }} />);
     expect(container.querySelector('img')).toHaveStyle({ width: '20px' });
   });
 
@@ -96,12 +94,15 @@ describe('Icon', () => {
     expect(container.querySelector('svg')).toHaveAttribute('width', '40');
   });
 
-  it('still renders emoji and image icons', () => {
-    const { container, rerender } = render(
-      <Icon icon={{ type: 'emoji', value: '📦' }} />,
-    );
-    expect(container).toHaveTextContent('📦');
-    rerender(<Icon icon={{ type: 'image', value: '/a.svg', alt: 'A' }} />);
+  it('renders image icons', () => {
+    render(<Icon icon={{ type: 'image', value: '/a.svg', alt: 'A' }} />);
     expect(screen.getByAltText('A')).toHaveAttribute('src', '/a.svg');
+  });
+
+  it('draws nothing for an old emoji icon left in configuration', () => {
+    const { container } = render(
+      <Icon icon={{ type: 'emoji', value: 'x' } as never} />,
+    );
+    expect(container).toBeEmptyDOMElement();
   });
 });

@@ -11,10 +11,11 @@ export function NotFound({ id }: ComponentProps) {
   const { configuration } = useConfiguration<NotFoundConfiguration>(id);
   const t = useTranslations(id);
   const run = useActionRunner();
-  const { icon, action } = configuration;
+  const { icon, illustration, action } = configuration;
   return (
     <EmptyState
       icon={icon}
+      illustration={illustration}
       title={t.title}
       description={t.description}
       action={action && <Button onClick={() => run(action)}>{t.action}</Button>}

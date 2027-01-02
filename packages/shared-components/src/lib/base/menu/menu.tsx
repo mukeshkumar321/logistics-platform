@@ -21,6 +21,9 @@ const origins = {
   },
 } as const;
 
+const link = (href?: string) =>
+  href ? ({ component: 'a', href } as const) : {};
+
 export function Menu({
   trigger,
   label,
@@ -28,7 +31,7 @@ export function Menu({
   placement = 'bottom-end',
   fullWidth,
 }: MenuProps) {
-  const { typography } = useTokens();
+  const { typography, layout } = useTokens();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const id = useId();
   const close = () => setAnchor(null);
@@ -36,9 +39,9 @@ export function Menu({
     setAnchor(event.currentTarget);
   const regular = items.filter((item) => !item.emphasis);
   const emphasised = items.filter((item) => item.emphasis);
-  const select = (onSelect: () => void) => () => {
+  const select = (onSelect?: () => void) => () => {
     close();
-    onSelect();
+    onSelect?.();
   };
 
   return (
@@ -53,6 +56,9 @@ export function Menu({
           borderRadius: 1,
           px: 1,
           py: 0.5,
+          minWidth: layout.touchTarget,
+          minHeight: layout.touchTarget,
+          justifyContent: 'center',
           ...(fullWidth && { width: '100%', justifyContent: 'flex-start' }),
         }}
       >
@@ -71,6 +77,7 @@ export function Menu({
             key={item.key}
             disabled={item.disabled}
             onClick={select(item.onSelect)}
+            {...link(item.href)}
           >
             {item.icon && (
               <ListItemIcon>
@@ -86,6 +93,7 @@ export function Menu({
             key={item.key}
             disabled={item.disabled}
             onClick={select(item.onSelect)}
+            {...link(item.href)}
             sx={{
               mx: 1.5,
               mt: 1,

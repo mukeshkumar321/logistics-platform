@@ -12,7 +12,7 @@ export function AutoGrid({
     <Box
       sx={{
         display: 'grid',
-        gridTemplateColumns: `repeat(auto-fill, minmax(${layout.gridColumn[minColumn]}, 1fr))`,
+        gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${layout.gridColumn[minColumn]}), 1fr))`,
         gap,
       }}
     >

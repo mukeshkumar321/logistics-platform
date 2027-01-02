@@ -32,10 +32,12 @@ export function Container({
   hiddenFrom,
   visibleFrom,
   stackBelow,
+  label,
 }: ContainerProps) {
   return (
     <Box
       component={as}
+      aria-label={label}
       sx={{
         display: hiddenFrom
           ? { xs: 'flex', md: 'none' }
@@ -48,7 +50,13 @@ export function Container({
         py,
         pt,
         pb,
-        ...(align && { alignItems: alignMap[align] }),
+        // Stacked children fill the width (a full-width button under a field);
+        // side by side they keep the requested alignment.
+        ...(align && {
+          alignItems: stackBelow
+            ? { xs: 'stretch', md: alignMap[align] }
+            : alignMap[align],
+        }),
         ...(justify && { justifyContent: justifyMap[justify] }),
         ...(wrap && { flexWrap: 'wrap' }),
         ...(grow && { flex: 1, minWidth: 0 }),

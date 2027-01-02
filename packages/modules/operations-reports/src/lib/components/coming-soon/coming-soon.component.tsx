@@ -8,11 +8,12 @@ import type { ComingSoonConfiguration } from './coming-soon.types';
 
 export function ComingSoon({ id }: ComponentProps) {
   const { configuration } = useConfiguration<ComingSoonConfiguration>(id);
-  const { icon } = configuration;
+  const { icon, illustration } = configuration;
   const t = useTranslations(id);
   return (
     <EmptyState
       icon={icon}
+      illustration={illustration}
       title={t.title}
       description={t.description}
       badge={t.badge}

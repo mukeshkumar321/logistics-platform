@@ -45,6 +45,44 @@ const mount = (overrides: ConfigOverrides = {}) =>
 beforeEach(() => push.mockReset());
 
 describe('Shared.NotFound', () => {
+  it('shows the page illustration, not the icon, by default', () => {
+    const { container } = mount();
+    expect(
+      container.querySelector('svg[viewBox="0 0 240 160"]'),
+    ).toBeInTheDocument();
+    expect(
+      container.querySelector('svg[viewBox="0 0 24 24"]'),
+    ).not.toBeInTheDocument();
+  });
+
+  it('falls back to the icon when the configured illustration name is unknown', () => {
+    const { container } = mount({
+      configurations: {
+        'Shared.NotFound.Configuration': { illustration: { name: 'nope' } },
+      },
+    });
+    expect(
+      container.querySelector('svg[viewBox="0 0 240 160"]'),
+    ).not.toBeInTheDocument();
+    expect(
+      container.querySelector('svg[viewBox="0 0 24 24"]'),
+    ).toBeInTheDocument();
+  });
+
+  it('falls back to the icon when configuration removes the illustration', () => {
+    const { container } = mount({
+      configurations: {
+        'Shared.NotFound.Configuration': { illustration: null },
+      },
+    });
+    expect(
+      container.querySelector('svg[viewBox="0 0 240 160"]'),
+    ).not.toBeInTheDocument();
+    expect(
+      container.querySelector('svg[viewBox="0 0 24 24"]'),
+    ).toBeInTheDocument();
+  });
+
   it('shows the message and no button by default', () => {
     const { container } = mount();
     expect(screen.getByText('Page not found')).toBeInTheDocument();

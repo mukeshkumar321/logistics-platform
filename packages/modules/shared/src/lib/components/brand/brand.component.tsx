@@ -10,12 +10,12 @@ import type { BrandConfiguration } from './brand.types';
 // TODO: company logo and name come from the tenant (session) once auth exists.
 export function Brand({ id }: ComponentProps) {
   const { configuration } = useConfiguration<BrandConfiguration>(id);
-  const { logoSrc } = configuration;
+  const { logoSrc, logoIcon } = configuration;
   const t = useTranslations(id);
   const collapsed = useSidebarCollapsed();
   return (
     <Container direction="row" align="center" gap={1.5}>
-      <Logo src={logoSrc} alt={t.brand} />
+      <Logo src={logoSrc} icon={logoIcon} alt={t.brand} />
       {!collapsed && (
         <Text variant="title" noWrap>
           {t.brand}

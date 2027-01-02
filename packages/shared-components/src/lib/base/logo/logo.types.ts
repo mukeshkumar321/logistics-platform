@@ -1,5 +1,10 @@
+import type { IconName } from '../icon';
+
 export type LogoProps = {
-  src: string;
+  /** An image (a tenant's own logo). Wins over `icon`. */
+  src?: string;
+  /** A named icon drawn white on a rounded square in the theme's primary colour. */
+  icon?: IconName;
   alt: string;
   /** CSS length; default from the theme (`layout.logoHeight`). */
   height?: string;

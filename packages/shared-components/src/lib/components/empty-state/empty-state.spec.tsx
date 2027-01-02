@@ -25,6 +25,20 @@ describe('EmptyState', () => {
     expect(screen.getByRole('button', { name: 'Add' })).toBeInTheDocument();
   });
 
+  it('falls back to the icon when the illustration name is unknown', () => {
+    const { container } = render(
+      <EmptyState
+        title="Nothing"
+        icon={{ type: 'svg', name: 'inbox' }}
+        illustration={{ name: 'nope' as never }}
+      />,
+    );
+    expect(container.querySelector('svg[viewBox="0 0 240 160"]')).toBeNull();
+    expect(
+      container.querySelector('svg[viewBox="0 0 24 24"]'),
+    ).toBeInTheDocument();
+  });
+
   it("tints the icon with the theme's error colour for the error type only", () => {
     const error = createPortalTheme().palette.error.main;
     const { rerender } = render(

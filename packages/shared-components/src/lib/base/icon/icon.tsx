@@ -47,13 +47,6 @@ export function Icon({ icon, size: defaultSize }: IconProps) {
       </Box>
     );
   }
-  return (
-    <Box
-      component="span"
-      aria-hidden
-      sx={{ fontSize: size, lineHeight: 1, display: 'inline-flex' }}
-    >
-      {icon.value}
-    </Box>
-  );
+  // Unknown type (old configuration, e.g. an emoji icon): nothing to draw.
+  return null;
 }

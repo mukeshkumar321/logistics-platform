@@ -1,54 +1,78 @@
 {
   "OperationsAdministration.ComingSoon.Configuration": {
+    "illustration": {
+      "name": "administration"
+    },
     "icon": {
-      "type": "emoji",
-      "value": "⚙️"
+      "type": "svg",
+      "name": "settings"
     }
   },
   "OperationsCustomers.ComingSoon.Configuration": {
+    "illustration": {
+      "name": "customers"
+    },
     "icon": {
-      "type": "emoji",
-      "value": "👥"
+      "type": "svg",
+      "name": "users"
     }
   },
   "OperationsDashboard.ComingSoon.Configuration": {
+    "illustration": {
+      "name": "dashboard"
+    },
     "icon": {
-      "type": "emoji",
-      "value": "📊"
+      "type": "svg",
+      "name": "layout-dashboard"
     }
   },
   "OperationsDispatch.ComingSoon.Configuration": {
+    "illustration": {
+      "name": "tracking"
+    },
     "icon": {
-      "type": "emoji",
-      "value": "🧭"
+      "type": "svg",
+      "name": "route"
     }
   },
   "OperationsFleet.ComingSoon.Configuration": {
+    "illustration": {
+      "name": "delivery"
+    },
     "icon": {
-      "type": "emoji",
-      "value": "🚚"
+      "type": "svg",
+      "name": "truck"
     }
   },
   "OperationsNotifications.ComingSoon.Configuration": {
+    "illustration": {
+      "name": "no-notifications"
+    },
     "icon": {
-      "type": "emoji",
-      "value": "🔔"
+      "type": "svg",
+      "name": "bell"
     }
   },
   "OperationsReports.ComingSoon.Configuration": {
+    "illustration": {
+      "name": "reports"
+    },
     "icon": {
-      "type": "emoji",
-      "value": "📈"
+      "type": "svg",
+      "name": "chart-no-axes-combined"
     }
   },
   "OperationsShipments.ComingSoon.Configuration": {
+    "illustration": {
+      "name": "shipment"
+    },
     "icon": {
-      "type": "emoji",
-      "value": "📦"
+      "type": "svg",
+      "name": "package"
     }
   },
   "Shared.Brand.Configuration": {
-    "logoSrc": "/favicon.svg"
+    "logoIcon": "package"
   },
   "Shared.ProgressBar.Configuration": {},
   "Shared.Sidebar.Configuration": {
@@ -220,6 +244,9 @@
     ]
   },
   "Shared.NotFound.Configuration": {
+    "illustration": {
+      "name": "not-found"
+    },
     "icon": {
       "type": "svg",
       "name": "search-x"
@@ -230,6 +257,9 @@
     }
   },
   "Shared.EmptyPage.Configuration": {
+    "illustration": {
+      "name": "empty"
+    },
     "icon": {
       "type": "svg",
       "name": "inbox"

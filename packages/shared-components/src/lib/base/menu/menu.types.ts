@@ -5,7 +5,10 @@ export type MenuItemProps = {
   key: string;
   label: string;
   icon?: IconConfig;
-  onSelect: () => void;
+  /** Runs when the item is chosen (optional for link items). */
+  onSelect?: () => void;
+  /** Makes the item a native link (anchor, middle click and right click work). */
+  href?: string;
   disabled?: boolean;
   emphasis?: boolean;
 };

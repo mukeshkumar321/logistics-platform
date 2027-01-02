@@ -64,7 +64,7 @@ export function TrackShipment({ id }: ComponentProps) {
             {translations.subtitle}
           </Text>
         </Container>
-        <Container direction="row" gap={2} align="start">
+        <Container direction="row" stackBelow="md" gap={2} align="start">
           <TextField
             fullWidth
             label={translations.label}

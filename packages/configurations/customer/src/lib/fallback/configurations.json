@@ -1,35 +1,56 @@
 {
   "CustomerTracking.ComingSoon.Configuration": {
+    "illustration": {
+      "name": "tracking"
+    },
     "icon": {
-      "type": "emoji",
-      "value": "📍"
+      "type": "svg",
+      "name": "route"
     }
   },
   "LandingHome.Features.Configuration": {
     "items": [
       {
         "key": "tracking",
-        "icon": "📍"
+        "icon": {
+          "type": "svg",
+          "name": "map-pin"
+        }
       },
       {
         "key": "dispatch",
-        "icon": "🚚"
+        "icon": {
+          "type": "svg",
+          "name": "truck"
+        }
       },
       {
         "key": "tenants",
-        "icon": "🏢"
+        "icon": {
+          "type": "svg",
+          "name": "building-2"
+        }
       },
       {
         "key": "alerts",
-        "icon": "🔔"
+        "icon": {
+          "type": "svg",
+          "name": "bell"
+        }
       },
       {
         "key": "documents",
-        "icon": "📄"
+        "icon": {
+          "type": "svg",
+          "name": "file-text"
+        }
       },
       {
         "key": "branding",
-        "icon": "🎨"
+        "icon": {
+          "type": "svg",
+          "name": "palette"
+        }
       }
     ]
   },
@@ -43,7 +64,7 @@
   },
   "LandingHome.LandingFooter.Configuration": {},
   "LandingHome.LandingHeader.Configuration": {
-    "logoSrc": "/favicon.svg"
+    "logoIcon": "package"
   },
   "LandingHome.Stats.Configuration": {
     "items": [
@@ -80,6 +101,9 @@
   },
   "Shared.ProgressBar.Configuration": {},
   "Shared.NotFound.Configuration": {
+    "illustration": {
+      "name": "not-found"
+    },
     "icon": {
       "type": "svg",
       "name": "search-x"
@@ -90,6 +114,9 @@
     }
   },
   "Shared.EmptyPage.Configuration": {
+    "illustration": {
+      "name": "empty"
+    },
     "icon": {
       "type": "svg",
       "name": "inbox"

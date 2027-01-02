@@ -18,4 +18,6 @@ export type ContainerProps = {
   hiddenFrom?: 'md';
   visibleFrom?: 'md';
   stackBelow?: 'md';
+  /** Accessible name (useful for `as="nav"`). */
+  label?: string;
 };

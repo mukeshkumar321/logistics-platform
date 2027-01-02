@@ -1,7 +1,9 @@
 {
-  "brand": "📦 ShipFlow",
+  "brand": "ShipFlow",
   "features": "Features",
   "how": "How it works",
   "track": "Track",
-  "login": "Customer login"
+  "login": "Customer login",
+  "menu": "Menu",
+  "navigation": "Main navigation"
 }

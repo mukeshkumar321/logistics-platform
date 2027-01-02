@@ -1,6 +1,7 @@
 import {
   AutoGrid,
   Card,
+  Icon,
   IconBadge,
   Section,
   Container,
@@ -32,7 +33,9 @@ export function Features({ id }: ComponentProps) {
           {items.map((f) => (
             <Card key={f.key}>
               <Container gap={2}>
-                <IconBadge>{f.icon}</IconBadge>
+                <IconBadge>
+                  <Icon icon={f.icon} size="lg" />
+                </IconBadge>
                 <Text variant="title">{t[`${f.key}Title`]}</Text>
                 <Text muted>{t[`${f.key}Body`]}</Text>
               </Container>
