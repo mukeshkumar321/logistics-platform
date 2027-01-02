@@ -1,0 +1,27 @@
+import { render, screen } from '@testing-library/react';
+import {
+  RegistryContext,
+  Slot,
+  type ComponentRegistry,
+} from '@product/portal-sdk';
+import { <%= upper %>_COMPONENT, <%= upper %>_DATASOURCE } from './bootstrap';
+
+const registry: ComponentRegistry = {
+  components: { [<%= upper %>_COMPONENT.id]: <%= upper %>_COMPONENT },
+  configurations: {},
+  datasources: {
+    [<%= upper %>_DATASOURCE.id]: async () => [<% if (contract === 'Shipment') { %>{ id: 'row-1', reference: 'SHP-1' }<% } else { %>{ id: 'row-1' }<% } %>],
+  },
+};
+
+describe('<%= className %>', () => {
+  it('renders its title and the loaded rows', async () => {
+    render(
+      <RegistryContext.Provider value={registry}>
+        <Slot element={{ id: 'e', type: <%= upper %>_COMPONENT.id }} />
+      </RegistryContext.Provider>,
+    );
+    expect(screen.getByText('<%= title %>')).toBeInTheDocument();
+    expect(await screen.findByText('<% if (contract === 'Shipment') { %>SHP-1<% } else { %>row-1<% } %>')).toBeInTheDocument();
+  });
+});

@@ -8,7 +8,8 @@ export const useRouteHref = (
 ): string | undefined => {
   const { routes } = useContext(OverridesContext);
   const { prefix } = usePortalPath();
-  const path = routeId ? routes?.[routeId]?.path : undefined;
+  const route = routeId ? routes?.[routeId] : undefined;
+  const path = route?.isActive === false ? undefined : route?.path;
   return path === undefined ? undefined : prefix + path;
 };
 

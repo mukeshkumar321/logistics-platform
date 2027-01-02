@@ -44,6 +44,16 @@ export function Sidebar({ id }: ComponentProps) {
   const closeDrawer = () => setDrawerOpen(false);
 
   useEffect(() => setDrawerOpen(false), [currentRouteId]);
+  // The page layout persists across navigation, so re-apply the configured
+  // collapse rule when the route changes (a manual toggle lasts until then).
+  useEffect(
+    () =>
+      setCollapsed(
+        collapsedByDefault ||
+          (!!currentRouteId && collapsedOnRoutes.includes(currentRouteId)),
+      ),
+    [currentRouteId],
+  );
 
   const slots = (list: SidebarSlot[]) =>
     list

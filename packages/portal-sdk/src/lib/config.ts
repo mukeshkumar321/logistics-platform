@@ -36,7 +36,39 @@ const mergeConfigurations = (
 
 type ApiConfig = Partial<PortalConfig>;
 const configCache = new Map<string, { at: number; config: ApiConfig }>();
-export const clearConfigCache = () => configCache.clear();
+const inflight = new Map<string, Promise<ApiConfig>>();
+/** After a failed refresh, retry the API at most this often (seconds-scale, not per request). */
+const RETRY_AFTER_FAILURE_MS = 10_000;
+export const clearConfigCache = () => {
+  configCache.clear();
+  inflight.clear();
+};
+
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/** Reject a malformed API body so the portal falls back instead of crashing while rendering. */
+function assertShape(config: unknown): asserts config is ApiConfig {
+  if (!isRecord(config)) throw new Error('response is not an object');
+  const { routes, layouts, translations, configurations } = config;
+  if (!isRecord(routes) || !isRecord(layouts))
+    throw new Error('response has no routes or layouts');
+  for (const [id, r] of Object.entries(routes))
+    if (!isRecord(r) || typeof r.path !== 'string')
+      throw new Error(`route "${id}" has no path`);
+  for (const [key, l] of Object.entries(layouts))
+    if (
+      !isRecord(l) ||
+      (l.elements !== undefined && !Array.isArray(l.elements))
+    )
+      throw new Error(`layout "${key}" is malformed`);
+  for (const [name, value] of [
+    ['translations', translations],
+    ['configurations', configurations],
+  ] as const)
+    if (value !== undefined && !isRecord(value))
+      throw new Error(`${name} is malformed`);
+}
 
 const fetchApiConfig = async (url: string): Promise<ApiConfig> => {
   const timeoutMs = Number(process.env.CONFIG_TIMEOUT_MS) || 3000;
@@ -49,9 +81,18 @@ const fetchApiConfig = async (url: string): Promise<ApiConfig> => {
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const config = (await res.json()) as ApiConfig;
-  if (!config.routes || !config.layouts)
-    throw new Error('response has no routes or layouts');
+  assertShape(config);
   return config;
+};
+
+// One request per URL at a time: concurrent page renders share the same fetch.
+const fetchShared = (url: string): Promise<ApiConfig> => {
+  let pending = inflight.get(url);
+  if (!pending) {
+    pending = fetchApiConfig(url).finally(() => inflight.delete(url));
+    inflight.set(url, pending);
+  }
+  return pending;
 };
 
 export const loadPortalConfig = async (
@@ -76,7 +117,7 @@ export const loadPortalConfig = async (
 
   try {
     if (!config) {
-      config = await fetchApiConfig(url);
+      config = await fetchShared(url);
       if (ttlMs) configCache.set(url, { at: Date.now(), config });
     }
   } catch (error) {
@@ -93,6 +134,11 @@ export const loadPortalConfig = async (
       String(error),
     );
     config = cached.config;
+    // Keep serving it without re-hitting a dead API on every request.
+    configCache.set(url, {
+      at: Date.now() - ttlMs + Math.min(RETRY_AFTER_FAILURE_MS, ttlMs),
+      config,
+    });
   }
   return {
     routes: { ...fallback.routes, ...config.routes },

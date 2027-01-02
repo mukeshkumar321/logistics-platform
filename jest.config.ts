@@ -3,5 +3,7 @@ export default {
     '<rootDir>/packages/utils',
     '<rootDir>/packages/portal-sdk',
     '<rootDir>/packages/modules/shared',
+    '<rootDir>/packages/shared-components',
+    '<rootDir>/tools/product-generators',
   ],
 };

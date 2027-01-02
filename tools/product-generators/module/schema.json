@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "ProductModule",
+  "type": "object",
+  "properties": {
+    "portal": {
+      "type": "string",
+      "enum": ["operations", "customer"],
+      "description": "Portal the module belongs to (folder prefix, scope tag, configuration package)",
+      "x-prompt": "Which portal?"
+    },
+    "name": {
+      "type": "string",
+      "description": "Domain in kebab-case; the folder becomes <portal>-<name> (e.g. fleet -> operations-fleet)",
+      "$default": { "$source": "argv", "index": 0 },
+      "x-prompt": "Module domain (kebab-case)?"
+    },
+    "description": {
+      "type": "string",
+      "description": "One-line description shown in the module export"
+    }
+  },
+  "required": ["portal", "name"]
+}

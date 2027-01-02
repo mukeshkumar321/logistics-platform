@@ -11,6 +11,19 @@ Pick the portal first — it decides the folder prefix, the scope tag and which 
 
 The public landing page is the `landing-home` module registered in the customer portal (`scope:customer`); its routes (`/`) are in the customer config with `navigation: false` / `fullWidth: true` route props.
 
+## Generators (steps 1-5 and the component files)
+
+```
+yarn g:module    --portal=operations --name=fleet          # steps 1, 2, 3 and 5
+yarn g:component --module=operations-fleet --name=vehicles-list --kind=data   # step 4
+yarn g:component --module=operations-fleet --name=banner [--config]            # simple component
+```
+
+- `module` creates the package files, `src/index.ts`, the path alias and the registration in the portal's configuration package.
+- `component --kind=simple` (default) creates `bootstrap.ts`, the component and its translations; `--config` adds the configuration and types files. It adds the component to the module's `exports`.
+- `component --kind=data` also creates `<name>.datasource.ts` (`--resource=shipments`, `--contract=Shipment` from `@product/contracts`), the configuration and types, a table rendered with `TableRenderer` via `useFetch`, and a spec.
+- Add `--dry-run` to preview. Steps 6-8 (layout, route, restart) stay manual, because they span the `config-product` repo. The generator code is in `tools/product-generators`.
+
 Walkthrough example: `operations-fleet` with a `vehicles-list` component. For the customer portal, replace
 `operations` with `customer` (e.g. `customer-invoices`) and edit the customer configuration package instead.
 

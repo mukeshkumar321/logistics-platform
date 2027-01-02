@@ -31,7 +31,7 @@ export function TableRenderer<Row extends Record<string, unknown>>({
       columns={columns}
       rows={data}
       getRowKey={(row, i) =>
-        String(row[configuration.rowKey ?? fields[0].field] ?? i)
+        String(row[configuration.rowKey ?? fields[0]?.field ?? ''] ?? i)
       }
       renderCell={(row, col) =>
         formatField(

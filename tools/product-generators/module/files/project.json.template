@@ -1,0 +1,14 @@
+{
+  "name": "<%= folder %>-module",
+  "sourceRoot": "packages/modules/<%= folder %>/src",
+  "projectType": "library",
+  "tags": ["type:module", "scope:<%= scope %>"],
+  "targets": {
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "packages/modules/<%= folder %>/jest.config.ts"
+      }
+    }
+  }
+}

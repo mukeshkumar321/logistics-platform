@@ -1,5 +1,5 @@
 export default {
   displayName: 'shared-components',
-  preset: 'ts-jest',
-  testEnvironment: 'jsdom',
+  preset: '../../jest.preset.js',
+  setupFilesAfterEnv: ['<rootDir>/../../jest.setup.ts'],
 };

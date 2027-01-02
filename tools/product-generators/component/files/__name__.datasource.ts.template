@@ -1,0 +1,9 @@
+import { createHttpClient } from '@product/http';
+import type { <%= contract %> } from '@product/contracts';
+
+const http = createHttpClient({
+  baseUrl: process.env.NEXT_PUBLIC_BACKEND_URL ?? 'http://localhost:5050',
+});
+
+export const load<%= className %> = (): Promise<<%= contract %>[]> =>
+  http.get<<%= contract %>[]>('/<%= resource %>');

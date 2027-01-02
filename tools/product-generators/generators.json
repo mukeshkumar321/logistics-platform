@@ -1,0 +1,16 @@
+{
+  "name": "product-generators",
+  "version": "0.0.1",
+  "generators": {
+    "module": {
+      "factory": "./module/index",
+      "schema": "./module/schema.json",
+      "description": "Create a business module package and register it in the portal's configuration package"
+    },
+    "component": {
+      "factory": "./component/index",
+      "schema": "./component/schema.json",
+      "description": "Add a simple or data-driven component to an existing business module"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+import type {
+  ComponentExportModel,
+<% if (config) { %>  ConfigurationExportModel,
+<% } %><% if (data) { %>  DatasourceExportModel,
+<% } %>  TranslationExportModel,
+} from '@product/portal-sdk';
+<% if (config) { %>import { <%= camel %>FallbackConfig } from './<%= name %>.configuration';
+<% } %>import fallbackTranslations from './<%= name %>.translations.json';
+<% if (data) { %>import { load<%= className %> } from './<%= name %>.datasource';
+<% } %>import { <%= className %> } from './<%= name %>.component';
+<% if (config) { %>
+export const <%= upper %>_CONFIGURATION: ConfigurationExportModel = {
+  type: 'CONFIGURATION',
+  id: '<%= namespace %>.<%= className %>.Configuration',
+  displayName: '<%= title %>',
+  value: <%= camel %>FallbackConfig,
+};
+<% } %><% if (data) { %>
+export const <%= upper %>_DATASOURCE: DatasourceExportModel = {
+  type: 'DATASOURCE',
+  id: '<%= namespace %>.<%= className %>.Datasource',
+  value: load<%= className %>,
+};
+<% } %>
+export const <%= upper %>_TRANSLATIONS: TranslationExportModel = {
+  type: 'TRANSLATION',
+  id: '<%= namespace %>.<%= className %>.Translations',
+  value: {
+    fallback: fallbackTranslations,
+  },
+};
+
+export const <%= upper %>_COMPONENT: ComponentExportModel = {
+  type: 'COMPONENT',
+  id: '<%= namespace %>.<%= className %>.Component',
+  component: <%= className %>,
+  defaults: {
+<% if (config) { %>    configuration: <%= upper %>_CONFIGURATION,
+<% } %><% if (data) { %>    datasource: <%= upper %>_DATASOURCE,
+<% } %>    translation: <%= upper %>_TRANSLATIONS,
+  },
+};

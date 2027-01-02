@@ -1,0 +1,3 @@
+# @product/<%= folder %>-module
+
+Namespace `<%= namespace %>`. <%- description %>. Components are added one by one.

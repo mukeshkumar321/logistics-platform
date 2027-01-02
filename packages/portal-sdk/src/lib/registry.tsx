@@ -134,10 +134,9 @@ export const registry = () => {
     componentRegistry ??= buildRegistry(state.modules);
 
     const root = routeMap['root'];
-    const routes = (root?.children ?? []).map((id) => ({
-      id,
-      ...routeMap[id],
-    }));
+    const routes = (root?.children ?? [])
+      .map((id) => ({ id, ...routeMap[id] }))
+      .filter((r) => r.isActive !== false);
     const match = matchRoute(routeMap, path);
 
     const pageProps = { ...root?.props, ...match?.props };

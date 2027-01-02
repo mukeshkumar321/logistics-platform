@@ -47,32 +47,32 @@ const registry = {
   datasources: {},
 };
 
-const mount = (
+const ui = (
   configuration: unknown,
   permissions = ['authenticated'],
   userMenu?: unknown,
-) =>
-  render(
-    <RegistryContext.Provider value={registry}>
-      <PermissionsProvider permissions={permissions}>
-        <ConfigOverridesProvider
-          overrides={
-            {
-              routes,
-              configurations: {
-                'Shared.Sidebar.Configuration': configuration,
-                ...(userMenu
-                  ? { 'Shared.UserMenu.Configuration': userMenu }
-                  : {}),
-              },
-            } satisfies ConfigOverrides
-          }
-        >
-          <Slot element={{ id: 's', type: SIDEBAR_COMPONENT.id }} />
-        </ConfigOverridesProvider>
-      </PermissionsProvider>
-    </RegistryContext.Provider>,
-  );
+) => (
+  <RegistryContext.Provider value={registry}>
+    <PermissionsProvider permissions={permissions}>
+      <ConfigOverridesProvider
+        overrides={
+          {
+            routes,
+            configurations: {
+              'Shared.Sidebar.Configuration': configuration,
+              ...(userMenu
+                ? { 'Shared.UserMenu.Configuration': userMenu }
+                : {}),
+            },
+          } satisfies ConfigOverrides
+        }
+      >
+        <Slot element={{ id: 's', type: SIDEBAR_COMPONENT.id }} />
+      </ConfigOverridesProvider>
+    </PermissionsProvider>
+  </RegistryContext.Provider>
+);
+const mount = (...args: Parameters<typeof ui>) => render(ui(...args));
 
 const items = () =>
   within(screen.getByRole('navigation'))
@@ -170,6 +170,29 @@ describe('Sidebar (configuration driven)', () => {
     expect(
       screen.queryByRole('button', { name: /(Collapse|Expand) menu/ }),
     ).not.toBeInTheDocument();
+  });
+
+  it('re-applies collapsedOnRoutes when the route changes', () => {
+    const config = {
+      collapsible: true,
+      collapsedOnRoutes: ['R.Fleet'],
+      items: [],
+    };
+    asPath = '/dashboard';
+    const view = mount(config);
+    expect(
+      screen.getByRole('button', { name: 'Collapse menu' }),
+    ).toBeInTheDocument();
+    asPath = '/fleet';
+    view.rerender(ui(config));
+    expect(
+      screen.getByRole('button', { name: 'Expand menu' }),
+    ).toBeInTheDocument();
+    asPath = '/dashboard';
+    view.rerender(ui(config));
+    expect(
+      screen.getByRole('button', { name: 'Collapse menu' }),
+    ).toBeInTheDocument();
   });
 
   it('places the brand at the top and the account menu at the bottom, from configuration', () => {

@@ -1,0 +1,5 @@
+<% if (data) { %>import type { TableConfiguration } from '@product/shared-components';
+
+export type <%= className %>Configuration = { table: TableConfiguration };
+<% } else { %>export type <%= className %>Configuration = Record<string, never>;
+<% } %>

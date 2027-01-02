@@ -1,18 +1,18 @@
 import type { UserMenuConfiguration } from './user-menu.types';
 
 export const userMenuFallbackConfig: UserMenuConfiguration = {
-  kebabIcon: { type: 'emoji', value: '⋮' },
+  kebabIcon: { type: 'svg', name: 'ellipsis-vertical' },
   items: [
     {
       key: 'profile',
       position: 0,
-      icon: { type: 'emoji', value: '👤' },
+      icon: { type: 'svg', name: 'user' },
       action: { type: 'event', name: 'profile:open' },
     },
     {
       key: 'faq',
       position: 1,
-      icon: { type: 'emoji', value: '❓' },
+      icon: { type: 'svg', name: 'circle-help' },
       action: { type: 'event', name: 'faq:open' },
     },
     {

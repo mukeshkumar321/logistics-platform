@@ -126,6 +126,27 @@ describe('loadPortalConfig', () => {
   });
 
   it.each([
+    ['routes that are not objects', { routes: [], layouts: {} }],
+    [
+      'a route without a path',
+      { routes: { 'A.X.Route': { type: 'RowLayout' } }, layouts: {} },
+    ],
+    [
+      'layout elements that are not a list',
+      { routes, layouts: { x: { elements: 1 } } },
+    ],
+    [
+      'translations that are not an object',
+      { routes, layouts: {}, translations: 'x' },
+    ],
+  ])('falls back to the bundled config on %s', async (_name, body) => {
+    fetchMock.mockResolvedValue({ ok: true, json: async () => body });
+    const config = await loadPortalConfig('ops', fallback);
+    expect(config.routes).toBe(routes);
+    expect(config.layouts).toBe(fallback.layouts);
+  });
+
+  it.each([
     ['a network error', () => fetchMock.mockRejectedValue(new Error('down'))],
     [
       'an HTTP error',
@@ -180,6 +201,27 @@ describe('loadPortalConfig', () => {
       const config = await loadPortalConfig('ops', fallback);
       expect(fetchMock).toHaveBeenCalledTimes(2);
       expect(config.routes['A.Fleet.Route'].name).toBe('Vehicles');
+    });
+    it('does not hit a dead API on every request after a failed refresh', async () => {
+      process.env.CACHE_TIME = '60';
+      const now = jest.spyOn(Date, 'now');
+      now.mockReturnValue(1_000);
+      fetchMock.mockResolvedValueOnce(ok);
+      await loadPortalConfig('ops', fallback);
+      now.mockReturnValue(1_000 + 61_000);
+      fetchMock.mockRejectedValue(new Error('down'));
+      await loadPortalConfig('ops', fallback);
+      now.mockReturnValue(1_000 + 63_000);
+      await loadPortalConfig('ops', fallback);
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
+    it('shares one fetch between concurrent requests', async () => {
+      fetchMock.mockResolvedValue(ok);
+      await Promise.all([
+        loadPortalConfig('ops', fallback),
+        loadPortalConfig('ops', fallback),
+      ]);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
     });
   });
 });

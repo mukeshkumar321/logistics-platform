@@ -59,22 +59,22 @@
     "collapsedOnRoutes": [],
     "toggleIcons": {
       "collapse": {
-        "type": "emoji",
-        "value": "«"
+        "type": "svg",
+        "name": "chevrons-left"
       },
       "expand": {
-        "type": "emoji",
-        "value": "»"
+        "type": "svg",
+        "name": "chevrons-right"
       }
     },
     "menuIcons": {
       "open": {
-        "type": "emoji",
-        "value": "☰"
+        "type": "svg",
+        "name": "menu"
       },
       "close": {
-        "type": "emoji",
-        "value": "✕"
+        "type": "svg",
+        "name": "x"
       }
     },
     "top": [
@@ -99,8 +99,8 @@
         "key": "dashboard",
         "position": 0,
         "icon": {
-          "type": "emoji",
-          "value": "📊"
+          "type": "svg",
+          "name": "layout-dashboard"
         },
         "target": "OperationsDashboard.Dashboard.Route"
       },
@@ -108,8 +108,8 @@
         "key": "shipments",
         "position": 1,
         "icon": {
-          "type": "emoji",
-          "value": "📦"
+          "type": "svg",
+          "name": "package"
         },
         "target": "OperationsShipments.Shipments.Route"
       },
@@ -117,8 +117,8 @@
         "key": "dispatch",
         "position": 2,
         "icon": {
-          "type": "emoji",
-          "value": "🧭"
+          "type": "svg",
+          "name": "route"
         },
         "target": "OperationsDispatch.Dispatch.Route"
       },
@@ -126,8 +126,8 @@
         "key": "fleet",
         "position": 3,
         "icon": {
-          "type": "emoji",
-          "value": "🚚"
+          "type": "svg",
+          "name": "truck"
         },
         "target": "OperationsFleet.Fleet.Route"
       },
@@ -135,8 +135,8 @@
         "key": "customers",
         "position": 4,
         "icon": {
-          "type": "emoji",
-          "value": "👥"
+          "type": "svg",
+          "name": "users"
         },
         "target": "OperationsCustomers.Customers.Route"
       },
@@ -144,8 +144,8 @@
         "key": "reports",
         "position": 5,
         "icon": {
-          "type": "emoji",
-          "value": "📈"
+          "type": "svg",
+          "name": "chart-no-axes-combined"
         },
         "target": "OperationsReports.Reports.Route"
       },
@@ -153,8 +153,8 @@
         "key": "notifications",
         "position": 6,
         "icon": {
-          "type": "emoji",
-          "value": "🔔"
+          "type": "svg",
+          "name": "bell"
         },
         "target": "OperationsNotifications.Notifications.Route"
       },
@@ -162,8 +162,8 @@
         "key": "administration",
         "position": 7,
         "icon": {
-          "type": "emoji",
-          "value": "⚙️"
+          "type": "svg",
+          "name": "settings"
         },
         "target": "OperationsAdministration.Administration.Route"
       }
@@ -171,16 +171,16 @@
   },
   "Shared.UserMenu.Configuration": {
     "kebabIcon": {
-      "type": "emoji",
-      "value": "⋮"
+      "type": "svg",
+      "name": "ellipsis-vertical"
     },
     "items": [
       {
         "key": "settings",
         "position": 0,
         "icon": {
-          "type": "emoji",
-          "value": "⚙️"
+          "type": "svg",
+          "name": "settings"
         },
         "action": {
           "type": "navigate",
@@ -191,8 +191,8 @@
         "key": "profile",
         "position": 1,
         "icon": {
-          "type": "emoji",
-          "value": "👤"
+          "type": "svg",
+          "name": "user"
         },
         "action": {
           "type": "event",
@@ -203,8 +203,8 @@
         "key": "faq",
         "position": 2,
         "icon": {
-          "type": "emoji",
-          "value": "❓"
+          "type": "svg",
+          "name": "circle-help"
         },
         "action": {
           "type": "event",

@@ -1,0 +1,10 @@
+<% if (data) { %>{
+  "title": "<%= title %>",
+  "loading": "Loading…",
+  "error": "Could not load data.",
+  "empty": "Nothing to show yet."
+}
+<% } else { %>{
+  "title": "<%= title %>"
+}
+<% } %>

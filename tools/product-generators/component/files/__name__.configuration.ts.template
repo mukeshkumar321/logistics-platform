@@ -1,0 +1,15 @@
+import type { <%= className %>Configuration } from './<%= name %>.types';
+
+export const <%= camel %>FallbackConfig: <%= className %>Configuration = <% if (data) { %>{
+  table: {
+    rowKey: 'id',
+    columns: [
+<% if (contract === 'Shipment') { %>      { field: 'reference' },
+      { field: 'customerName' },
+      { field: 'origin' },
+      { field: 'destination' },
+      { field: 'status', type: 'status', statusMap: {} },
+<% } else { %>      { field: 'id' },
+<% } %>    ],
+  },
+}<% } else { %>{}<% } %>;

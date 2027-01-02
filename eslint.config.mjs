@@ -141,4 +141,13 @@ export default [
     },
   },
   ...layerRules,
+  {
+    // Nx loads local generator plugins with require(), so they must stay CommonJS.
+    files: ['tools/**/*.js'],
+    languageOptions: { sourceType: 'commonjs' },
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+      'no-console': 'off',
+    },
+  },
 ];

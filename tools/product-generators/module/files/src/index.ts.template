@@ -1,0 +1,8 @@
+import type { AppModuleModel } from '@product/portal-sdk';
+
+export const <%= namespace %>Module: AppModuleModel = {
+  id: '<%= namespace %>',
+  title: '<%= title %>',
+  description: '<%- descriptionTs %>',
+  exports: [],
+};

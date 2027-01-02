@@ -1,0 +1,45 @@
+<% if (data) { %>import { Container, TableRenderer, Text } from '@product/shared-components';
+import type { <%= contract %> } from '@product/contracts';
+import {
+  useConfiguration,
+  useFetch,
+  useTranslations,
+  type ComponentProps,
+} from '@product/portal-sdk';
+import type { <%= className %>Configuration } from './<%= name %>.types';
+
+export function <%= className %>({ id }: ComponentProps) {
+  const { configuration } = useConfiguration<<%= className %>Configuration>(id);
+  const t = useTranslations(id);
+  const { data, error, isLoading } = useFetch<<%= contract %>[]>(id, undefined);
+
+  return (
+    <Container gap={2}>
+      <Text variant="heading">{t.title}</Text>
+      {isLoading && <Text muted>{t.loading}</Text>}
+      {error && <Text error>{t.error}</Text>}
+      {data && (
+        <TableRenderer
+          configuration={{ ...configuration.table, emptyMessage: t.empty }}
+          data={data}
+          translations={t}
+        />
+      )}
+    </Container>
+  );
+}
+<% } else { %>import { Text } from '@product/shared-components';
+import {
+<% if (config) { %>  useConfiguration,
+<% } %>  useTranslations,
+  type ComponentProps,
+} from '@product/portal-sdk';
+<% if (config) { %>import type { <%= className %>Configuration } from './<%= name %>.types';
+<% } %>
+export function <%= className %>({ id }: ComponentProps) {
+<% if (config) { %>  const { configuration } = useConfiguration<<%= className %>Configuration>(id);
+<% } %>  const t = useTranslations(id);
+<% if (config) { %>  void configuration; // read options from `configuration`
+<% } %>  return <Text variant="heading">{t.title}</Text>;
+}
+<% } %>

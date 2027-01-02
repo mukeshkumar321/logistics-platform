@@ -23,6 +23,18 @@ Each component has its own folder: `<name>.tsx`, `<name>.types.ts`, `index.ts` (
 | rendered from a configuration object (FormRenderer, ListRenderer)                | `renderers/`                                                             |
 | used by one module only                                                          | that module's `components/` — promote here when a second module needs it |
 
+## Icons
+
+`IconConfig` (configuration JSON) has three forms:
+
+```json
+{ "type": "svg", "name": "truck", "alt": "Fleet" }      // named Lucide icon, recommended
+{ "type": "emoji", "value": "📦" }
+{ "type": "image", "value": "/icons/logo.svg", "alt": "Logo" }
+```
+
+`svg` icons are inline and use `currentColor`, so they follow the theme and active states; `size` is in pixels (default 20). Names come from `ICONS` in `base/icon/icon-registry.ts`: to use another Lucide icon, import it there and add a kebab-case name. An unknown name renders an empty same-size space and logs one warning; `yarn validate` in `config-product` rejects it. Lucide is ISC-licensed (see `THIRD-PARTY-NOTICES.md`).
+
 ## Field config (shared by both renderers)
 
 ```ts
