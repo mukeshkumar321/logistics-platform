@@ -33,7 +33,13 @@ Each component has its own folder: `<name>.tsx`, `<name>.types.ts`, `index.ts` (
 { "type": "image", "value": "/icons/logo.svg", "alt": "Logo" }
 ```
 
-`svg` icons are inline and use `currentColor`, so they follow the theme and active states; `size` is in pixels (default 20). Names come from `ICONS` in `base/icon/icon-registry.ts`: to use another Lucide icon, import it there and add a kebab-case name. An unknown name renders an empty same-size space and logs one warning; `yarn validate` in `config-product` rejects it. Lucide is ISC-licensed (see `THIRD-PARTY-NOTICES.md`).
+`svg` icons are inline and use `currentColor`, so they follow the theme and active states. Names come from `ICONS` in `base/icon/icon-registry.ts`: to use another Lucide icon, import it there and add a kebab-case name. An unknown name renders an empty same-size space and logs one warning; `yarn validate` in `config-product` rejects it. Lucide is ISC-licensed (see `THIRD-PARTY-NOTICES.md`).
+
+Sizes are tokens: `{ "type": "svg", "name": "truck", "size": "lg" }` with `xs` 16 · `sm` 20 · `md` 24 (default) · `lg` 32 · `xl` 48 px. The pixel value of each token is `iconSizes` in the theme configuration. A `size` in an icon's configuration wins over the calling component's default (`<Icon size="sm" />`, or a pixel number for exceptional cases).
+
+## Theme tokens
+
+No component hardcodes a size, weight, width, radius, opacity or duration: they read `useTokens()`. Defaults are in `theme/tokens.ts` (market standards: 8px spacing grid, 16px body, 24px icons, 256px sidebar, 80px rail, 64px app bar, Tailwind content widths, Material state opacities); override any of them in `Core.Theme.Configuration` (`config-product`, `yarn export-theme` regenerates the full defaults file, `yarn validate` checks keys and types). Spacing props such as `gap={2}` are multiples of `spacing`.
 
 ## Field config (shared by both renderers)
 

@@ -27,7 +27,7 @@ export function HowItWorks({ id }: ComponentProps) {
             {t.subtitle}
           </Text>
         </Container>
-        <AutoGrid minColumnWidth={260} gap={4}>
+        <AutoGrid minColumn="md" gap={4}>
           {steps.map((step, i) => (
             <Container key={step} gap={2}>
               <IconBadge>{i + 1}</IconBadge>

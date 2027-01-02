@@ -195,6 +195,25 @@ describe('Sidebar (configuration driven)', () => {
     ).toBeInTheDocument();
   });
 
+  it('keeps a sidebar the user collapsed when navigating between other routes', () => {
+    const config = {
+      collapsible: true,
+      collapsedOnRoutes: ['R.Fleet'],
+      items: [],
+    };
+    asPath = '/dashboard';
+    const view = mount(config);
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse menu' }));
+    expect(
+      screen.getByRole('button', { name: 'Expand menu' }),
+    ).toBeInTheDocument();
+    asPath = '/admin';
+    view.rerender(ui(config));
+    expect(
+      screen.getByRole('button', { name: 'Expand menu' }),
+    ).toBeInTheDocument();
+  });
+
   it('places the brand at the top and the account menu at the bottom, from configuration', () => {
     mount({ items: [] });
     expect(screen.getAllByText('Acme Logistics')).toHaveLength(2);

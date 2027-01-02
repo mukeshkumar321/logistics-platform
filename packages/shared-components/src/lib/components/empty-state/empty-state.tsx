@@ -12,7 +12,7 @@ export function EmptyState({
       <Container align="center" gap={2} py={6}>
         {icon && (
           <IconBadge>
-            <Icon icon={icon} size={24} />
+            <Icon icon={icon} size="lg" />
           </IconBadge>
         )}
         <Text variant="heading" align="center">

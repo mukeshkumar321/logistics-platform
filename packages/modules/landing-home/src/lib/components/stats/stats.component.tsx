@@ -12,7 +12,7 @@ export function Stats({ id }: ComponentProps) {
   const labels = useTranslations(id);
   return (
     <Section tone="tinted" compact>
-      <AutoGrid minColumnWidth={200} gap={3}>
+      <AutoGrid minColumn="sm" gap={3}>
         {items.map((s) => (
           <Container key={s.key} align="center" gap={0.5}>
             <Text variant="heading" align="center">

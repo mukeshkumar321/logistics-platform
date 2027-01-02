@@ -28,7 +28,7 @@ export function Features({ id }: ComponentProps) {
             {t.subtitle}
           </Text>
         </Container>
-        <AutoGrid minColumnWidth={300} gap={3}>
+        <AutoGrid minColumn="lg" gap={3}>
           {items.map((f) => (
             <Card key={f.key}>
               <Container gap={2}>

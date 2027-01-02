@@ -7,6 +7,7 @@ import {
   TableRow,
   Paper,
 } from '@mui/material';
+import { useTokens } from '../../theme';
 import type { TableProps } from './table.types';
 
 export function Table<Row>({
@@ -17,13 +18,18 @@ export function Table<Row>({
   onRowClick,
   emptyMessage,
 }: TableProps<Row>) {
+  const { typography } = useTokens();
   return (
     <TableContainer component={Paper} variant="outlined">
       <MuiTable size="small">
         <TableHead>
           <TableRow>
             {columns.map((c) => (
-              <TableCell key={c.key} align={c.align} sx={{ fontWeight: 600 }}>
+              <TableCell
+                key={c.key}
+                align={c.align}
+                sx={{ fontWeight: typography.weights.semibold }}
+              >
                 {c.header}
               </TableCell>
             ))}

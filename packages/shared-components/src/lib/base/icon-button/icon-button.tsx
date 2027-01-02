@@ -1,5 +1,6 @@
 import { Badge, IconButton as MuiIconButton } from '@mui/material';
 import { Icon } from '../icon';
+import { useTokens } from '../../theme';
 import type { IconButtonProps } from './icon-button.types';
 
 export function IconButton({
@@ -9,6 +10,7 @@ export function IconButton({
   badge,
   variant = 'plain',
 }: IconButtonProps) {
+  const { layout } = useTokens();
   return (
     <MuiIconButton
       aria-label={label}
@@ -19,15 +21,15 @@ export function IconButton({
         variant === 'floating'
           ? {
               position: 'absolute',
-              top: 20,
-              right: -14,
+              top: layout.floatingToggle.top,
+              right: layout.floatingToggle.right,
               zIndex: 'appBar',
               bgcolor: 'primary.main',
               color: 'primary.contrastText',
               boxShadow: 1,
               '&:hover': { bgcolor: 'primary.dark' },
             }
-          : undefined
+          : { minWidth: layout.touchTarget, minHeight: layout.touchTarget }
       }
     >
       <Badge color="error" badgeContent={badge} invisible={!badge}>

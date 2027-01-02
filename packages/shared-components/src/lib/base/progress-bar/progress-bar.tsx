@@ -1,12 +1,14 @@
 import { Box } from '@mui/material';
+import { useTokens } from '../../theme';
 import type { ProgressBarProps } from './progress-bar.types';
 
 export function ProgressBar({
   label,
   value,
   visible,
-  height = 3,
+  height,
 }: ProgressBarProps) {
+  const { layout, motion } = useTokens();
   return (
     <Box
       sx={{
@@ -29,7 +31,7 @@ export function ProgressBar({
           top: 0,
           left: 0,
           right: 0,
-          height,
+          height: height ?? layout.progressHeight,
           overflow: 'hidden',
           pointerEvents: 'none',
         }}
@@ -39,9 +41,12 @@ export function ProgressBar({
             height: '100%',
             width: `${value}%`,
             bgcolor: 'primary.main',
+            '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
             opacity: visible ? 1 : 0,
             transition:
-              value === 0 ? 'none' : 'width 0.2s ease-out, opacity 0.25s ease',
+              value === 0
+                ? 'none'
+                : `width ${motion.duration} ${motion.easing}, opacity ${motion.duration} ${motion.easing}`,
           }}
         />
       </Box>

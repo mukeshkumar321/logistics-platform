@@ -5,7 +5,7 @@ export type SurfaceProps = {
   as?: 'div' | 'header' | 'aside' | 'nav' | 'footer' | 'section';
   tone?: 'default' | 'subtle';
   border?: 'bottom' | 'right' | 'top' | 'left';
-  width?: number | { xs: number; md: number };
+  width?: string | { xs: string; md: string };
   px?: number;
   py?: number;
   hiddenFrom?: 'md';

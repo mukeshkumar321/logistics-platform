@@ -50,9 +50,7 @@
   "Shared.Brand.Configuration": {
     "logoSrc": "/favicon.svg"
   },
-  "Shared.ProgressBar.Configuration": {
-    "height": 3
-  },
+  "Shared.ProgressBar.Configuration": {},
   "Shared.Sidebar.Configuration": {
     "collapsible": true,
     "collapsedByDefault": false,

@@ -2,6 +2,7 @@ import type { MouseEvent } from 'react';
 import { Box, ButtonBase } from '@mui/material';
 import { Icon } from '../icon';
 import { alpha } from '@mui/material/styles';
+import { useTokens } from '../../theme';
 import type { NavLinkProps } from './nav-link.types';
 
 export function NavLink({
@@ -14,6 +15,7 @@ export function NavLink({
   collapseOnSmall,
   onNavigate,
 }: NavLinkProps) {
+  const { opacity } = useTokens();
   return (
     <ButtonBase
       component="a"
@@ -50,18 +52,22 @@ export function NavLink({
         px: 2,
         py: 1.25,
         borderRadius: 1,
-        fontSize: 14,
-        fontWeight: active ? 700 : 500,
+        fontSize: theme.typography.body2.fontSize,
+        fontWeight: active
+          ? theme.typography.fontWeightBold
+          : theme.typography.fontWeightMedium,
         color: active ? theme.palette.primary.main : theme.palette.text.primary,
         bgcolor: active
-          ? alpha(theme.palette.primary.main, 0.12)
+          ? alpha(theme.palette.primary.main, opacity.selected)
           : 'transparent',
-        opacity: disabled ? 0.45 : 1,
+        opacity: disabled ? opacity.disabled : 1,
         pointerEvents: disabled ? 'none' : 'auto',
-        '&:hover': { bgcolor: alpha(theme.palette.primary.main, 0.08) },
+        '&:hover': {
+          bgcolor: alpha(theme.palette.primary.main, opacity.hover),
+        },
       })}
     >
-      {icon && <Icon icon={icon} size={18} />}
+      {icon && <Icon icon={icon} size="md" />}
       <Box
         component="span"
         sx={{

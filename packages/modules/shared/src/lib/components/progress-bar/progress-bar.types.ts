@@ -1,1 +1,1 @@
-export type ProgressBarConfiguration = { height: number };
+export type ProgressBarConfiguration = { height?: string };

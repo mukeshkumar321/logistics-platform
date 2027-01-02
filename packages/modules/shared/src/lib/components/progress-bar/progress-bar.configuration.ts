@@ -1,5 +1,3 @@
 import type { ProgressBarConfiguration } from './progress-bar.types';
 
-export const progressBarFallbackConfig: ProgressBarConfiguration = {
-  height: 3,
-};
+export const progressBarFallbackConfig: ProgressBarConfiguration = {};

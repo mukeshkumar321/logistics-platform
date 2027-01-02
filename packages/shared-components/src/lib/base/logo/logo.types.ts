@@ -1,5 +1,6 @@
 export type LogoProps = {
   src: string;
   alt: string;
-  height?: number;
+  /** CSS length; default from the theme (`layout.logoHeight`). */
+  height?: string;
 };

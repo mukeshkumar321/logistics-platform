@@ -1,4 +1,5 @@
 import { Drawer as MuiDrawer } from '@mui/material';
+import { useTokens } from '../../theme';
 import type { DrawerProps } from './drawer.types';
 
 export function Drawer({
@@ -6,9 +7,10 @@ export function Drawer({
   onClose,
   label,
   side = 'right',
-  width = 300,
+  width,
   children,
 }: DrawerProps) {
+  const { layout } = useTokens();
   return (
     <MuiDrawer
       anchor={side}
@@ -18,7 +20,10 @@ export function Drawer({
         role: 'dialog',
         'aria-modal': true,
         'aria-label': label,
-        sx: { width, maxWidth: '85vw' },
+        sx: {
+          width: width ?? layout.drawerWidth,
+          maxWidth: layout.drawerMaxWidth,
+        },
       }}
     >
       {children}

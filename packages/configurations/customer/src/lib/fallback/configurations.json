@@ -78,7 +78,5 @@
       "Cancelled": "neutral"
     }
   },
-  "Shared.ProgressBar.Configuration": {
-    "height": 3
-  }
+  "Shared.ProgressBar.Configuration": {}
 }

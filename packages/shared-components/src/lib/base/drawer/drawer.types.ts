@@ -5,6 +5,7 @@ export type DrawerProps = {
   onClose: () => void;
   label: string;
   side?: 'left' | 'right';
-  width?: number;
+  /** CSS length; default from the theme (`layout.drawerWidth`). */
+  width?: string;
   children: ReactNode;
 };

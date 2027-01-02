@@ -2,5 +2,6 @@ export type ProgressBarProps = {
   label: string;
   value: number;
   visible: boolean;
-  height?: number;
+  /** CSS length; default from the theme (`layout.progressHeight`). */
+  height?: string;
 };

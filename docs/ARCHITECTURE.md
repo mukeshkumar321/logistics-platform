@@ -57,5 +57,4 @@ Each project declares one `type:*` and one `scope:*` tag in its `project.json`.
 
 ## Multi-tenancy / branding
 
-Theme is chosen per deployment through `NEXT_PUBLIC_THEME_BRAND|FONT|CORNER`; add a brand in
-`shared-components/src/lib/theme/themes.ts`. Tenant-specific routes/layouts come from the configuration selected by `CONFIGURATION=<portal>`.
+Branding and every size (text scale, icon sizes, sidebar/drawer/content widths, spacing unit, breakpoints, radius, weights, opacities, motion) are **design tokens**. The code defaults in `shared-components/src/lib/theme/tokens.ts` follow market standards (Material Design, Tailwind, Bootstrap); each can be overridden from `config-product` (`Core.Theme.Configuration`, per portal) with no rebuild. Tenant-specific routes/layouts come from the configuration selected by `CONFIGURATION=<portal>`.

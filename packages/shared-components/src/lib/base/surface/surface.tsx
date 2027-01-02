@@ -1,4 +1,5 @@
 import { Box } from '@mui/material';
+import { useTokens } from '../../theme';
 import type { SurfaceProps } from './surface.types';
 
 const borderSide = {
@@ -19,6 +20,7 @@ export function Surface({
   hiddenFrom,
   visibleFrom,
 }: SurfaceProps) {
+  const { motion } = useTokens();
   return (
     <Box
       component={as}
@@ -32,7 +34,8 @@ export function Surface({
             : 'flex',
         flexDirection: 'column',
         flexShrink: 0,
-        transition: 'width 0.2s ease',
+        transition: `width ${motion.duration} ${motion.easing}`,
+        '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
         boxSizing: 'border-box',
         px,
         py,

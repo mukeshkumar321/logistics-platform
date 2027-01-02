@@ -1,10 +1,15 @@
 import { Box } from '@mui/material';
+import { logger } from '@product/logger';
 import { ICONS } from './icon-registry';
+import { useTokens } from '../../theme';
+import { resolveIconSize } from './icon-sizes';
 import type { IconProps } from './icon.types';
 
 const warned = new Set<string>();
 
-export function Icon({ icon, size = 20 }: IconProps) {
+export function Icon({ icon, size: defaultSize }: IconProps) {
+  const { iconSizes } = useTokens();
+  const size = resolveIconSize(icon.size, defaultSize, iconSizes);
   if (icon.type === 'image') {
     return (
       <Box
@@ -17,12 +22,12 @@ export function Icon({ icon, size = 20 }: IconProps) {
   }
   if (icon.type === 'svg') {
     // Config is JSON, so the name can be anything at runtime.
-    const Svg = (ICONS as Record<string, (typeof ICONS)[keyof typeof ICONS]>)[
-      icon.name
-    ];
+    const Svg = Object.prototype.hasOwnProperty.call(ICONS, icon.name)
+      ? ICONS[icon.name]
+      : undefined;
     if (!Svg && !warned.has(icon.name)) {
       warned.add(icon.name);
-      console.warn(`Unknown icon "${icon.name}"; rendering an empty space`);
+      logger.warn(`Unknown icon "${icon.name}"; rendering an empty space`);
     }
     return (
       <Box

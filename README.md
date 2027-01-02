@@ -99,9 +99,6 @@ yarn customer-portal:serve       # http://localhost:4201/  (public landing page)
 | `NEXT_PUBLIC_BACKEND_URL`                                              | Backend base URL (used by `@product/http` datasources and the config API), e.g. `http://localhost:5050`                                                                                                                      |
 | `CONFIG_SOURCE`                                                        | `api` = on every request fetch `GET <backend>/config/<portal>` and let it override the bundled config key by key (routes, layouts, translation strings). Unset = bundled only. If the API is down the bundled config is used |
 | `PATH_BASED`, `PATH_BASED_PREFIX`                                      | Serve the portal under a path prefix                                                                                                                                                                                         |
-| `NEXT_PUBLIC_THEME_BRAND`                                              | `default` \| `forest` \| `sapphire` (add brands in `shared-components/src/lib/theme/themes.ts`)                                                                                                                              |
-| `NEXT_PUBLIC_THEME_FONT`                                               | `system` \| `poppins` \| `serif` \| `mono`                                                                                                                                                                                   |
-| `NEXT_PUBLIC_THEME_CORNER`                                             | `sharp` \| `rounded` \| `pill`                                                                                                                                                                                               |
 
 ## Backend and runtime config
 

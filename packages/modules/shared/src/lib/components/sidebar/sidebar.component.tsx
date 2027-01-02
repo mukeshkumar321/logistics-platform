@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Container,
   Drawer,
   IconButton,
   Surface,
+  useTokens,
 } from '@product/shared-components';
 import {
   Slot,
@@ -33,6 +34,7 @@ export function Sidebar({ id }: ComponentProps) {
     items,
   } = configuration;
   const t = useTranslations(id);
+  const { layout } = useTokens();
   const { has } = usePermissions();
   const currentRouteId = useCurrentRoute()?.id;
   const [collapsed, setCollapsed] = useState(
@@ -44,16 +46,20 @@ export function Sidebar({ id }: ComponentProps) {
   const closeDrawer = () => setDrawerOpen(false);
 
   useEffect(() => setDrawerOpen(false), [currentRouteId]);
-  // The page layout persists across navigation, so re-apply the configured
-  // collapse rule when the route changes (a manual toggle lasts until then).
-  useEffect(
-    () =>
-      setCollapsed(
-        collapsedByDefault ||
-          (!!currentRouteId && collapsedOnRoutes.includes(currentRouteId)),
-      ),
-    [currentRouteId],
-  );
+  // The page layout persists across navigation, so the collapse rule is applied
+  // when the route changes, but only around routes listed in collapsedOnRoutes:
+  // entering one collapses the sidebar, leaving one restores the default. On any
+  // other navigation the sidebar keeps the state the user chose.
+  const previousRouteId = useRef(currentRouteId);
+  useEffect(() => {
+    const before = previousRouteId.current;
+    previousRouteId.current = currentRouteId;
+    if (before === currentRouteId) return;
+    if (currentRouteId && collapsedOnRoutes.includes(currentRouteId))
+      setCollapsed(true);
+    else if (before && collapsedOnRoutes.includes(before))
+      setCollapsed(collapsedByDefault);
+  }, [currentRouteId]);
 
   const slots = (list: SidebarSlot[]) =>
     list
@@ -83,7 +89,7 @@ export function Sidebar({ id }: ComponentProps) {
           visibleFrom="md"
           tone="subtle"
           border="right"
-          width={collapsed ? 72 : 240}
+          width={collapsed ? layout.sidebarCollapsedWidth : layout.sidebarWidth}
           px={1.5}
           py={1.5}
         >

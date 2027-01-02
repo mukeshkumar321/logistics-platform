@@ -7,6 +7,7 @@ import {
   MenuItem,
 } from '@mui/material';
 import { Icon } from '../icon';
+import { useTokens } from '../../theme';
 import type { MenuProps } from './menu.types';
 
 const origins = {
@@ -27,6 +28,7 @@ export function Menu({
   placement = 'bottom-end',
   fullWidth,
 }: MenuProps) {
+  const { typography } = useTokens();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const id = useId();
   const close = () => setAnchor(null);
@@ -92,7 +94,7 @@ export function Menu({
               borderColor: 'primary.main',
               borderRadius: 1,
               color: 'primary.main',
-              fontWeight: 600,
+              fontWeight: typography.weights.semibold,
               justifyContent: 'center',
             }}
           >
