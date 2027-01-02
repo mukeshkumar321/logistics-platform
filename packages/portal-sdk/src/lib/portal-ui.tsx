@@ -9,7 +9,9 @@ export const PORTAL_TRANSLATIONS_ID = 'Core.Portal';
 
 const usePortalMessages = (): Record<string, string> => {
   const { translations } = useContext(OverridesContext);
-  const override = translations?.[PORTAL_TRANSLATIONS_ID];
+  const override =
+    translations?.[`${PORTAL_TRANSLATIONS_ID}.Translations`] ??
+    translations?.[PORTAL_TRANSLATIONS_ID];
   return useMemo(() => ({ ...bundledTranslations, ...override }), [override]);
 };
 

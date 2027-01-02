@@ -73,6 +73,13 @@ describe('component scope (plug and play)', () => {
     });
     expect(screen.getByText('Servus|red')).toBeInTheDocument();
   });
+  it('also applies a backend override keyed by the translation id', () => {
+    mount({
+      locale: 'de-de',
+      translations: { 'T.Probe.Translations': { title: 'Moin' } },
+    });
+    expect(screen.getByText('Moin|blue')).toBeInTheDocument();
+  });
   it('lets a layout element point at another configuration id', () => {
     mount({ configurations: { 'T.Other.Configuration': { color: 'green' } } }, {
       id: 'e',

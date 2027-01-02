@@ -2,7 +2,6 @@ export type Segment = {
   path: string;
   type: string;
   isActive?: boolean;
-  guard?: unknown[];
   props?: Record<string, unknown>;
   name?: string;
   id?: string;

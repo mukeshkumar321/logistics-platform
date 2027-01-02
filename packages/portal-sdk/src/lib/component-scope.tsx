@@ -64,7 +64,10 @@ export const useTranslations = (id: string): Record<string, string> => {
   const { id: componentId, model } = useScope(id);
   const { locale = 'en', translations } = useContext(OverridesContext);
   const bundled = model?.defaults?.translation?.value;
-  const override = translations?.[componentId];
+  const translationId = model?.defaults?.translation?.id;
+  const override =
+    (translationId ? translations?.[translationId] : undefined) ??
+    translations?.[componentId];
   return useMemo(
     () => ({ ...bundled?.fallback, ...bundled?.[locale], ...override }),
     [bundled, locale, override],

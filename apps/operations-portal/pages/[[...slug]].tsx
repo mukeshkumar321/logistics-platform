@@ -7,9 +7,9 @@ import {
 } from '@product/configurations-operations';
 import { portalRegistry } from '../portal-registry';
 
-export default (await portalRegistry)?.PortalRenderer;
+export default portalRegistry.PortalRenderer;
 
-// TODO: session, permissions, resolvePortalData (see code-life portals).
+// TODO: session, permissions, resolvePortalData.
 export const getServerSideProps: GetServerSideProps = async ({
   resolvedUrl,
   res,

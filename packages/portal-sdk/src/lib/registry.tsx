@@ -1,5 +1,6 @@
 import { Fragment, useMemo } from 'react';
 import Link from 'next/link';
+import { logger } from '@product/logger';
 import { Container } from '@product/shared-components';
 import {
   RegistryContext,
@@ -51,6 +52,13 @@ const hasOutlet = (
         hasOutlet(layouts, el.configuration, depth + 1)),
   );
 
+const warned = new Set<string>();
+const warnOnce = (message: string) => {
+  if (warned.has(message)) return;
+  warned.add(message);
+  logger.warn(message);
+};
+
 const renderLayout = (
   layouts: Layouts,
   key: string | undefined,
@@ -58,7 +66,14 @@ const renderLayout = (
   depth = 0,
 ): JSX.Element | null => {
   const layout = key ? layouts[key] : undefined;
-  if (!layout || depth > 5) return null;
+  if (depth > 5) {
+    warnOnce(`Layout nesting deeper than 5 at "${key}", skipped`);
+    return null;
+  }
+  if (!layout) {
+    if (key) warnOnce(`Layout "${key}" not found in config`);
+    return null;
+  }
   return (
     <Container
       gap={layout.gap === 'none' ? 0 : 2}

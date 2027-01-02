@@ -1,4 +1,5 @@
 import {
+  clearConfigCache,
   loadPortalConfig,
   matchRoute,
   stripPrefix,
@@ -43,6 +44,14 @@ describe('matchRoute', () => {
     expect(matchRoute(routes, '/fleet/?a=1#x')?.id).toBe('A.Fleet.Route');
     expect(matchRoute(routes, '/')?.id).toBe('A.Home.Route');
   });
+  it('skips routes that are not active', () => {
+    const inactive = {
+      ...routes,
+      'A.Fleet.Route': { ...routes['A.Fleet.Route'], isActive: false },
+    };
+    expect(matchRoute(inactive, '/fleet')).toBeUndefined();
+    expect(matchRoute(inactive, '/')?.id).toBe('A.Home.Route');
+  });
   it('returns undefined for unknown paths', () =>
     expect(matchRoute(routes, '/nope')).toBeUndefined());
 });
@@ -71,6 +80,7 @@ describe('loadPortalConfig', () => {
     process.env.NEXT_PUBLIC_BACKEND_URL = 'http://backend';
     process.env.CONFIG_SOURCE = 'api';
     process.env.NEXT_PUBLIC_LOCALE = 'de-de';
+    clearConfigCache();
     jest.spyOn(console, 'warn').mockImplementation(() => undefined);
   });
   afterEach(() => {
@@ -101,7 +111,7 @@ describe('loadPortalConfig', () => {
     const config = await loadPortalConfig('ops', fallback);
     expect(fetchMock).toHaveBeenCalledWith(
       'http://backend/config/ops?locale=de-de',
-      { cache: 'no-store' },
+      expect.objectContaining({ cache: 'no-store' }),
     );
     expect(config.routes['A.Fleet.Route'].name).toBe('Vehicles');
     expect(config.routes['A.Home.Route'].name).toBe('Home');
@@ -130,5 +140,46 @@ describe('loadPortalConfig', () => {
     const config = await loadPortalConfig('ops', fallback);
     expect(config.routes).toBe(routes);
     expect(config.layouts).toBe(fallback.layouts);
+  });
+
+  describe('CACHE_TIME', () => {
+    const ok = {
+      ok: true,
+      json: async () => ({ routes, layouts: fallback.layouts }),
+    };
+    it('reuses the API response within the TTL', async () => {
+      process.env.CACHE_TIME = '60';
+      fetchMock.mockResolvedValue(ok);
+      await loadPortalConfig('ops', fallback);
+      await loadPortalConfig('ops', fallback);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+    it('fetches every time when CACHE_TIME is unset', async () => {
+      delete process.env.CACHE_TIME;
+      fetchMock.mockResolvedValue(ok);
+      await loadPortalConfig('ops', fallback);
+      await loadPortalConfig('ops', fallback);
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
+    it('serves the stale API response when a refresh fails', async () => {
+      process.env.CACHE_TIME = '60';
+      const now = jest.spyOn(Date, 'now');
+      now.mockReturnValue(1_000);
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          routes: {
+            'A.Fleet.Route': { ...routes['A.Fleet.Route'], name: 'Vehicles' },
+          },
+          layouts: {},
+        }),
+      });
+      await loadPortalConfig('ops', fallback);
+      now.mockReturnValue(1_000 + 61_000);
+      fetchMock.mockRejectedValueOnce(new Error('down'));
+      const config = await loadPortalConfig('ops', fallback);
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(config.routes['A.Fleet.Route'].name).toBe('Vehicles');
+    });
   });
 });
