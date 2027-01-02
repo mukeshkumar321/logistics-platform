@@ -218,5 +218,21 @@
         }
       }
     ]
+  },
+  "Shared.NotFound.Configuration": {
+    "icon": {
+      "type": "svg",
+      "name": "search-x"
+    },
+    "action": {
+      "type": "navigate",
+      "target": "OperationsDashboard.Dashboard.Route"
+    }
+  },
+  "Shared.EmptyPage.Configuration": {
+    "icon": {
+      "type": "svg",
+      "name": "inbox"
+    }
   }
 }

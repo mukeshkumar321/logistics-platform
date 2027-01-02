@@ -12,7 +12,11 @@ import type { AppModuleModel } from './module';
 import { usePortalPath } from './navigation';
 import { ConfigOverridesProvider } from './overrides';
 import { usePortalDebug } from './portal-debug';
-import { DocumentTitle, NotFoundMessage } from './portal-ui';
+import {
+  DocumentTitle,
+  NOT_FOUND_LAYOUT_KEY,
+  NotFoundMessage,
+} from './portal-ui';
 import type { SegmentsType } from './router';
 
 const buildRegistry = (modules: AppModuleModel[]): ComponentRegistry => {
@@ -170,6 +174,8 @@ export const registry = () => {
         match.props?.configuration as string | undefined,
         null,
       )
+    ) : layouts[NOT_FOUND_LAYOUT_KEY] ? (
+      renderLayout(layouts, NOT_FOUND_LAYOUT_KEY, null)
     ) : (
       <NotFoundMessage />
     );

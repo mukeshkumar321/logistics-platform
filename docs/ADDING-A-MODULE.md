@@ -21,7 +21,7 @@ yarn g:component --module=operations-fleet --name=banner [--config]            #
 
 - `module` creates the package files, `src/index.ts`, the path alias and the registration in the portal's configuration package.
 - `component --kind=simple` (default) creates `bootstrap.ts`, the component and its translations; `--config` adds the configuration and types files. It adds the component to the module's `exports`.
-- `component --kind=data` also creates `<name>.datasource.ts` (`--resource=shipments`, `--contract=Shipment` from `@product/contracts`), the configuration and types, a table rendered with `TableRenderer` via `useFetch`, and a spec.
+- `component --kind=data` shows the shared empty-state card when there are no rows or loading fails (icon and optional button from the `emptyState` block of its configuration, texts from its translations), and also creates `<name>.datasource.ts` (`--resource=shipments`, `--contract=Shipment` from `@product/contracts`), the configuration and types, a table rendered with `TableRenderer` via `useFetch`, and a spec.
 - Add `--dry-run` to preview. Steps 6-8 (layout, route, restart) stay manual, because they span the `config-product` repo. The generator code is in `tools/product-generators`.
 
 Walkthrough example: `operations-fleet` with a `vehicles-list` component. For the customer portal, replace

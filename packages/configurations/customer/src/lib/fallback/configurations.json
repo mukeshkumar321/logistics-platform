@@ -78,5 +78,21 @@
       "Cancelled": "neutral"
     }
   },
-  "Shared.ProgressBar.Configuration": {}
+  "Shared.ProgressBar.Configuration": {},
+  "Shared.NotFound.Configuration": {
+    "icon": {
+      "type": "svg",
+      "name": "search-x"
+    },
+    "action": {
+      "type": "navigate",
+      "target": "LandingHome.Home.Route"
+    }
+  },
+  "Shared.EmptyPage.Configuration": {
+    "icon": {
+      "type": "svg",
+      "name": "inbox"
+    }
+  }
 }

@@ -5,6 +5,7 @@ export * from './overrides';
 export * from './component-scope';
 export * from './datasource';
 export * from './actions';
+export * from './data-state';
 export * from './events';
 export * from './permissions';
 export * from './route-progress';

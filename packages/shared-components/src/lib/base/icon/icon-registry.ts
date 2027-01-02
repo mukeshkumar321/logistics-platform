@@ -7,24 +7,22 @@ import {
   CircleHelp,
   Contact,
   EllipsisVertical,
+  Inbox,
   LayoutDashboard,
   Menu,
   Package,
   PanelLeftClose,
   PanelLeftOpen,
   Route,
+  SearchX,
   Settings,
   Truck,
+  TriangleAlert,
   User,
   Users,
   X,
 } from 'lucide-react';
 
-/**
- * Named icons available to configuration (`{ type: 'svg', name }`).
- * Source: Lucide (https://lucide.dev, ISC). Import each icon explicitly so only
- * these ship in the bundle, and add a name here before using it in config.
- */
 export const ICONS = {
   bell: Bell,
   car: Car,
@@ -34,14 +32,17 @@ export const ICONS = {
   'circle-help': CircleHelp,
   contact: Contact,
   'ellipsis-vertical': EllipsisVertical,
+  inbox: Inbox,
   'layout-dashboard': LayoutDashboard,
   menu: Menu,
   package: Package,
   'panel-left-close': PanelLeftClose,
   'panel-left-open': PanelLeftOpen,
   route: Route,
+  'search-x': SearchX,
   settings: Settings,
   truck: Truck,
+  'triangle-alert': TriangleAlert,
   user: User,
   users: Users,
   x: X,

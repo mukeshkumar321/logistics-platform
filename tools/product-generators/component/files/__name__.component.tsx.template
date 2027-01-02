@@ -1,9 +1,17 @@
-<% if (data) { %>import { Container, TableRenderer, Text } from '@product/shared-components';
+<% if (data) { %>import {
+  Button,
+  Container,
+  EmptyState,
+  TableRenderer,
+  Text,
+} from '@product/shared-components';
 import type { <%= contract %> } from '@product/contracts';
 import {
+  useActionRunner,
   useConfiguration,
   useFetch,
   useTranslations,
+  type ActionConfig,
   type ComponentProps,
 } from '@product/portal-sdk';
 import type { <%= className %>Configuration } from './<%= name %>.types';
@@ -11,16 +19,40 @@ import type { <%= className %>Configuration } from './<%= name %>.types';
 export function <%= className %>({ id }: ComponentProps) {
   const { configuration } = useConfiguration<<%= className %>Configuration>(id);
   const t = useTranslations(id);
+  const run = useActionRunner();
   const { data, error, isLoading } = useFetch<<%= contract %>[]>(id, undefined);
+  const { emptyState } = configuration;
+  const button = (action: ActionConfig | undefined, label: string) =>
+    action && <Button onClick={() => run(action)}>{label}</Button>;
 
+  // SWR keeps the last data when a refresh fails, so both can be set at once:
+  // rows stay visible and the error card is shown next to them; the no-data
+  // card only appears when there is no error.
   return (
     <Container gap={2}>
       <Text variant="heading">{t.title}</Text>
-      {isLoading && <Text muted>{t.loading}</Text>}
-      {error && <Text error>{t.error}</Text>}
-      {data && (
+      {isLoading && !data && <Text muted>{t.loading}</Text>}
+      {error && (
+        <EmptyState
+          type="error"
+          icon={emptyState?.error?.icon}
+          title={t.errorTitle}
+          description={t.errorDescription}
+          action={button(emptyState?.error?.action, t.errorAction)}
+        />
+      )}
+      {!error && data?.length === 0 && (
+        <EmptyState
+          type="no-data"
+          icon={emptyState?.noData?.icon}
+          title={t.noDataTitle}
+          description={t.noDataDescription}
+          action={button(emptyState?.noData?.action, t.noDataAction)}
+        />
+      )}
+      {!!data?.length && (
         <TableRenderer
-          configuration={{ ...configuration.table, emptyMessage: t.empty }}
+          configuration={configuration.table}
           data={data}
           translations={t}
         />

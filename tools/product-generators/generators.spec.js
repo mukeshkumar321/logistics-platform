@@ -3,7 +3,9 @@ const moduleGenerator = require('./module');
 const componentGenerator = require('./component');
 
 // formatFiles warns when an optional formatter is missing; keep test output clean.
-beforeAll(() => jest.spyOn(console, 'warn').mockImplementation(() => undefined));
+beforeAll(() =>
+  jest.spyOn(console, 'warn').mockImplementation(() => undefined),
+);
 
 const REGISTRY =
   'packages/configurations/operations/src/lib/configurations/configurations.ts';
@@ -141,6 +143,17 @@ describe('component generator', () => {
     expect(read(tree, `${dir}/vehicles-list/bootstrap.ts`)).toContain(
       'VEHICLES_LIST_DATASOURCE',
     );
+    // empty and error states, driven by the `emptyState` configuration
+    const component = read(
+      tree,
+      `${dir}/vehicles-list/vehicles-list.component.tsx`,
+    );
+    expect(component).toContain('<EmptyState');
+    expect(component).toContain('emptyState?.noData');
+    expect(component).toContain('emptyState?.error');
+    expect(
+      read(tree, `${dir}/vehicles-list/vehicles-list.translations.json`),
+    ).toContain('noDataTitle');
   });
 
   it('adds a second component without losing the first', async () => {

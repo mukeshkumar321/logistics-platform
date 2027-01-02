@@ -6,6 +6,8 @@ import { OverridesContext } from './overrides';
 import bundledTranslations from './portal.translations.json';
 
 export const PORTAL_TRANSLATIONS_ID = 'Core.Portal';
+/** Layout key rendered for an unknown URL; without it a plain text message is shown. */
+export const NOT_FOUND_LAYOUT_KEY = 'Core.NotFoundLayout.Configuration';
 
 const usePortalMessages = (): Record<string, string> => {
   const { translations } = useContext(OverridesContext);

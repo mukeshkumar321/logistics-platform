@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { SWRConfig, type SWRConfiguration } from 'swr';
 import {
   RegistryContext,
   Slot,
@@ -6,22 +7,66 @@ import {
 } from '@product/portal-sdk';
 import { <%= upper %>_COMPONENT, <%= upper %>_DATASOURCE } from './bootstrap';
 
-const registry: ComponentRegistry = {
-  components: { [<%= upper %>_COMPONENT.id]: <%= upper %>_COMPONENT },
-  configurations: {},
-  datasources: {
-    [<%= upper %>_DATASOURCE.id]: async () => [<% if (contract === 'Shipment') { %>{ id: 'row-1', reference: 'SHP-1' }<% } else { %>{ id: 'row-1' }<% } %>],
-  },
+// Actions navigate through the Next router.
+jest.mock('next/router', () => ({
+  useRouter: () => ({ push: jest.fn(), asPath: '/' }),
+}));
+
+const mount = (
+  datasource: () => Promise<unknown[]>,
+  swr: SWRConfiguration = {},
+) => {
+  const registry: ComponentRegistry = {
+    components: { [<%= upper %>_COMPONENT.id]: <%= upper %>_COMPONENT },
+    configurations: {},
+    datasources: { [<%= upper %>_DATASOURCE.id]: datasource },
+  };
+  return render(
+    // A fresh cache per test, so results do not leak between them.
+    <SWRConfig
+      value={{
+        provider: () => new Map(),
+        shouldRetryOnError: false,
+        ...swr,
+      }}
+    >
+      <RegistryContext.Provider value={registry}>
+        <Slot element={{ id: 'e', type: <%= upper %>_COMPONENT.id }} />
+      </RegistryContext.Provider>
+    </SWRConfig>,
+  );
 };
 
 describe('<%= className %>', () => {
   it('renders its title and the loaded rows', async () => {
-    render(
-      <RegistryContext.Provider value={registry}>
-        <Slot element={{ id: 'e', type: <%= upper %>_COMPONENT.id }} />
-      </RegistryContext.Provider>,
-    );
+    mount(async () => [<% if (contract === 'Shipment') { %>{ id: 'row-1', reference: 'SHP-1' }<% } else { %>{ id: 'row-1' }<% } %>]);
     expect(screen.getByText('<%= title %>')).toBeInTheDocument();
     expect(await screen.findByText('<% if (contract === 'Shipment') { %>SHP-1<% } else { %>row-1<% } %>')).toBeInTheDocument();
+  });
+
+  it('shows the no-data state when there are no rows', async () => {
+    mount(async () => []);
+    expect(await screen.findByText('Nothing to show yet')).toBeInTheDocument();
+  });
+
+  it('shows the error state when loading fails', async () => {
+    mount(async () => {
+      throw new Error('down');
+    });
+    expect(await screen.findByText('Something went wrong')).toBeInTheDocument();
+  });
+
+  it('keeps the rows and shows the error when a refresh fails', async () => {
+    let calls = 0;
+    mount(
+      async () => {
+        if (++calls > 1) throw new Error('down');
+        return [<% if (contract === 'Shipment') { %>{ id: 'row-1', reference: 'SHP-1' }<% } else { %>{ id: 'row-1' }<% } %>];
+      },
+      { refreshInterval: 20, dedupingInterval: 0 },
+    );
+    expect(await screen.findByText('Something went wrong')).toBeInTheDocument();
+    expect(screen.getByText('<% if (contract === 'Shipment') { %>SHP-1<% } else { %>row-1<% } %>')).toBeInTheDocument();
+    expect(screen.queryByText('Nothing to show yet')).not.toBeInTheDocument();
   });
 });

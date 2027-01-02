@@ -37,6 +37,10 @@ Each component has its own folder: `<name>.tsx`, `<name>.types.ts`, `index.ts` (
 
 Sizes are tokens: `{ "type": "svg", "name": "truck", "size": "lg" }` with `xs` 16 · `sm` 20 · `md` 24 (default) · `lg` 32 · `xl` 48 px. The pixel value of each token is `iconSizes` in the theme configuration. A `size` in an icon's configuration wins over the calling component's default (`<Icon size="sm" />`, or a pixel number for exceptional cases).
 
+## Empty and error states
+
+`EmptyState` takes `type="no-data"` (default) or `type="error"` (error-coloured icon), an `icon`, and an optional `action` node such as a `Button`. Data-driven components configure it with an `emptyState` block (`noData` and `error`, each with an `icon` and optional `action`); see `DataStatesConfig` in the SDK.
+
 ## Theme tokens
 
 No component hardcodes a size, weight, width, radius, opacity or duration: they read `useTokens()`. Defaults are in `theme/tokens.ts` (market standards: 8px spacing grid, 16px body, 24px icons, 256px sidebar, 80px rail, 64px app bar, Tailwind content widths, Material state opacities); override any of them in `Core.Theme.Configuration` (`config-product`, `yarn export-theme` regenerates the full defaults file, `yarn validate` checks keys and types). Spacing props such as `gap={2}` are multiples of `spacing`.

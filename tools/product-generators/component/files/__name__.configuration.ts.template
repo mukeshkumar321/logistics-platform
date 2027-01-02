@@ -12,4 +12,8 @@ export const <%= camel %>FallbackConfig: <%= className %>Configuration = <% if (
 <% } else { %>      { field: 'id' },
 <% } %>    ],
   },
+  emptyState: {
+    noData: { icon: { type: 'svg', name: 'inbox' } },
+    error: { icon: { type: 'svg', name: 'triangle-alert' } },
+  },
 }<% } else { %>{}<% } %>;

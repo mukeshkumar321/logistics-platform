@@ -6,12 +6,14 @@ export function EmptyState({
   description,
   icon,
   badge,
+  action,
+  type = 'no-data',
 }: EmptyStateProps) {
   return (
     <Card>
       <Container align="center" gap={2} py={6}>
         {icon && (
-          <IconBadge>
+          <IconBadge tone={type === 'error' ? 'error' : 'default'}>
             <Icon icon={icon} size="lg" />
           </IconBadge>
         )}
@@ -24,6 +26,7 @@ export function EmptyState({
           </Text>
         )}
         {badge && <Chip label={badge} />}
+        {action}
       </Container>
     </Card>
   );

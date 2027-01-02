@@ -1,5 +1,10 @@
 <% if (data) { %>import type { TableConfiguration } from '@product/shared-components';
+import type { DataStatesConfig } from '@product/portal-sdk';
 
-export type <%= className %>Configuration = { table: TableConfiguration };
+export type <%= className %>Configuration = {
+  table: TableConfiguration;
+  /** Icon and optional button shown when there are no rows or loading failed. */
+  emptyState?: DataStatesConfig;
+};
 <% } else { %>export type <%= className %>Configuration = Record<string, never>;
 <% } %>

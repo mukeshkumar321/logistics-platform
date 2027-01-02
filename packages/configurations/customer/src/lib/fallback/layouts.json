@@ -57,5 +57,14 @@
         "position": 6
       }
     ]
+  },
+  "Core.NotFoundLayout.Configuration": {
+    "elements": [
+      {
+        "id": "Shared.NotFound",
+        "type": "Shared.NotFound.Component",
+        "position": 0
+      }
+    ]
   }
 }

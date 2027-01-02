@@ -1,8 +1,12 @@
 <% if (data) { %>{
   "title": "<%= title %>",
   "loading": "Loading…",
-  "error": "Could not load data.",
-  "empty": "Nothing to show yet."
+  "noDataTitle": "Nothing to show yet",
+  "noDataDescription": "There is no data to display.",
+  "noDataAction": "Refresh",
+  "errorTitle": "Something went wrong",
+  "errorDescription": "Please try again later.",
+  "errorAction": "Try again"
 }
 <% } else { %>{
   "title": "<%= title %>"
